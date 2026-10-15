@@ -104,7 +104,7 @@
 
   function badges(p) { return '<span class="chip chip-role">' + esc(p.role) + '</span>' + p.tools.split(', ').slice(0, 3).map(function (t) { return '<span class="chip chip-tool">' + esc(t) + '</span>'; }).join(''); }
   function kicker(p) { return '<p class="label eyebrow-up">' + esc(p.type) + ' — ' + esc(p.name) + ' · ' + esc(p.year) + '</p>'; }
-  var cta = '<span class="card-cta"><span class="u">View case study</span><span class="arrow" aria-hidden="true">→</span></span>';
+  var cta = '<span class="card-cta"><span class="u">View project</span><span class="arrow" aria-hidden="true">→</span></span>';
 
   function cardWide(p) {
     return '<a class="card" href="#/work/' + p.slug + '"><div class="card-body">' + kicker(p) +
@@ -242,7 +242,7 @@
   function render() {
     var r = parse();
     app.innerHTML = r.route === 'detail' ? views.detail(r.project) : views[r.route]();
-    document.title = r.route === 'detail' ? r.project.name + ' case study · Maria Keleki' : TITLES[r.route];
+    document.title = r.route === 'detail' ? r.project.name + ' project · Maria Keleki' : TITLES[r.route];
     var active = r.route === 'detail' ? 'projects' : r.route;
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       if (a.getAttribute('data-nav') === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
