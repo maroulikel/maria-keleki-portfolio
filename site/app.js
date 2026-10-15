@@ -14,6 +14,18 @@
       highlight: ['From zero to 30k+ applications, 10k+ approved and active members, and 50k+ drinks sent, across 5 cities in under 2 years.', 'The idea and traction was compelling enough to back: $2M raised at a $20M valuation in summer 2025.'],
       challenge: ['Leading product in a fast-moving startup means making consequential decisions before the picture is clear.', 'Prioritising the right features, aligning engineering around a shifting roadmap, and keeping quality high under pressure, all at the same time.', 'Add to that mentoring two junior designers who needed real guidance, not just oversight, and every week demanded something different.'],
       shots: [['dion-3.png', 'Drinks Tab: Pending drinks awaiting acceptance & drinks ready to enjoy & Drink details screen.'], ['dion-4.png', 'Map discovery and user profile.'], ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.']] },
+    { slug: 'moving-doors', name: 'Mooving Doors', year: '2026', cat: 'Product Design', tl: '3 months', tools: 'Figma', img: 'moving-doors-1.png', photo: 'moving-doors-2.jpg',
+      type: 'Web app', role: 'Product Designer',
+      headline: 'One place for everything about your stay',
+      blurb: 'A tenant web app for furnished apartment stays: booking details, access info, payments and requests, from the day before move-in to check-out.',
+      desc: 'The Mooving Doors Tenants’ app gives tenants one place to manage their stay, from move-in details to payments and requests.',
+      problem: ['A stay involves a lot of small, time-sensitive information: when to arrive, how to get in, what is due and when. Tenants end up searching through emails and messages to find it.', 'Each question to the support team costs time on both sides, especially around move-in day.'],
+      solution: ['A tenant web app built around the stay itself. The home screen changes with where you are in the stay, from moving in soon to now staying to ending soon.', 'Access details, Wi-Fi, booking details, a payment timeline and requests for issues or extensions all sit one tap away.'],
+      approach: 'The My Stays screen adapts to the moment. The day before move-in it leads with check-in and access details. During the stay it surfaces the next payment and the actions tenants reach for most, like reporting an issue or requesting an extension. Past stays stay available once the stay is over.',
+      story: ['I designed the Mooving Doors Tenants’ app in Figma, covering the full set of states a stay moves through.', 'Each state has its own screens: pre-move-in, 24 hours before, now staying, ending soon and past stays, plus the empty states in between.', 'Payments got the same care. Tenants can see the balance, the full payment timeline and choose how to pay, with clear labels for what is paid, due now and upcoming.'],
+      highlight: ['A complete tenant experience designed end to end, from booking details and access information to payments and requests.', 'Case study details are being added.'],
+      challenge: ['The same screen has to work for someone who has not moved in yet and for someone halfway through a long stay.', 'The challenge was deciding what to show first in each state, so tenants find what they need without searching.'],
+      shots: [['moving-doors-3.png', 'My Stays before move-in, and booking details.'], ['moving-doors-4.png', 'Payment timeline and balance.']] },
     { slug: 'prosperty', name: 'Prosperty', year: '2024', cat: 'UI/UX', tl: '2 months', tools: 'Figma', img: 'prosperty-1.png', photo: 'prosperty-2.jpg',
       type: 'Web', role: 'UI/UX Designer',
       headline: 'Transparency and data for real estate in Greece and Cyprus',
@@ -105,6 +117,10 @@
       '<div class="card-body">' + kicker(p) + '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3>' + cta + '</div></a>';
   }
 
+  function zoomImg(src, alt, lazy) {
+    return '<button class="zoom" type="button" data-src="' + A + esc(src) + '" data-alt="' + esc(alt) + '" aria-label="View ' + esc(alt) + ' full screen"><img src="' + A + esc(src) + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + '></button>';
+  }
+
   var ctaBlock = function (noRule) {
     return '<section class="cta' + (noRule ? ' no-rule' : '') + '"><p class="label">say hello</p><h2>Always happy to connect, exchange ideas, or just talk design.</h2><a class="btn btn-ghost btn-sm" href="#/contact">contact me</a></section>';
   };
@@ -138,16 +154,16 @@
       var next = PROJECTS[(i + 1) % PROJECTS.length];
       var meta = [['year', p.year], ['timeframe', p.tl], ['tools', p.tools], ['category', p.cat]].map(function (m) { return '<div><span class="label">' + m[0] + '</span><span>' + esc(m[1]) + '</span></div>'; }).join('');
       var shots = p.shots.map(function (s, n) {
-        return '<figure><p class="label">0' + (n + 1) + '</p><div class="frame"><img src="' + A + s[0] + '" alt="' + esc(s[1]) + '" loading="lazy"></div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
+        return '<figure><p class="label">0' + (n + 1) + '</p><div class="frame">' + zoomImg(s[0], s[1], true) + '</div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
       }).join('');
       var also = PROJECTS.filter(function (o) { return o !== p; }).map(function (o) { return '<a href="#/work/' + o.slug + '"><b>' + esc(o.name) + '</b><span>' + esc(o.cat) + '</span></a>'; }).join('');
       return '<a class="back" href="#/projects">← projects</a>' +
         '<section class="d-head"><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></section>' +
         '<div class="meta">' + meta + '</div>' +
-        '<div class="frame"><img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens"></div>' +
+        '<div class="frame">' + zoomImg(p.img, p.name + ' screens', false) + '</div>' +
         '<div class="two"><div><p class="label">problem</p>' + paras(p.problem, 't-body') + '</div><div><p class="label">solution</p>' + paras(p.solution, 't-body') + '</div></div>' +
         '<div class="approach"><p>' + esc(p.approach) + '</p></div>' +
-        '<div class="two wide-gap"><div>' + paras(p.story, 't-soft') + '</div><div class="frame"><img src="' + A + p.photo + '" alt="' + esc(p.name) + '" loading="lazy"></div></div>' +
+        '<div class="two wide-gap"><div>' + paras(p.story, 't-soft') + '</div><div class="frame">' + zoomImg(p.photo, p.name, true) + '</div></div>' +
         '<div class="two wide-gap"><div><p class="label">highlight</p>' + paras(p.highlight, 't-lead') + '</div><div><p class="label">the challenge</p>' + paras(p.challenge, 't-soft') + '</div></div>' +
         '<div class="shots">' + shots + '</div>' +
         '<section class="next"><p class="label">next project</p><div class="stack">' + cardWide(next) + '</div></section>' +
@@ -247,6 +263,22 @@
   document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
   window.addEventListener('hashchange', render);
+
+  // full-screen image viewer, native dialog
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  var lbOpener = null;
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('.zoom');
+    if (!b) return;
+    lbOpener = b;
+    lbImg.src = b.getAttribute('data-src');
+    lbImg.alt = b.getAttribute('data-alt');
+    lb.showModal();
+  });
+  lb.addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('close', function () { lbImg.removeAttribute('src'); if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true }); lbOpener = null; });
+  window.addEventListener('hashchange', function () { if (lb.open) lb.close(); });
 
   // cursor spotlight, pointer devices only
   var spot = document.getElementById('spot');
