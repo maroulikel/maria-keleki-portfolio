@@ -1,0 +1,264 @@
+(function () {
+  'use strict';
+
+  var PROJECTS = [
+    { slug: 'dion', name: 'Dion', year: '2024-2026', cat: 'Product & Design', tl: '2 years', tools: 'Figma, UXcam, Mixpanel, Notion', img: 'dion-1.png', photo: 'dion-2.png',
+      type: 'iOS app', role: 'Product & Founding Designer',
+      headline: 'A drink that turns into a real-world connection',
+      blurb: 'Members send a prepaid drink or experience, and the recipient redeems it at a partner venue, on their own terms. From zero to 30k+ applications and 50k+ drinks sent across 5 cities in under 2 years.',
+      desc: 'Dion turns a simple gesture, sending a drink, into a real-world connection.',
+      problem: ['Modern social platforms are built for engagement, not connection. They optimise for volume, more follows, more messages, more notifications, while meaningful relationships become harder to form.', 'The gap between online interaction and real-life connection keeps growing, and nothing in the market was designed to close it.'],
+      solution: ['Dion bridges the digital and physical.', 'Dion members discover people, send a prepaid drink or experience, and the recipient redeems it at a partner venue, on their own terms, in their own time.', 'A single gesture that moves a conversation off a screen and into the real world, making connection feel intentional rather than algorithmic.'],
+      approach: 'Instead of likes, swipes, or DMs, users initiate connections by sending a prepaid gesture — a drink, a coffee, a curated experience. The recipient redeems it at any participating venue, whenever they choose. It’s a new social primitive: one that requires a small act of generosity to start a conversation, without the pressure of a planned meetup.',
+      story: ['I joined Dion in July 2024. One month later, the first MVP was live.', 'We launched in Dubai, leaning into its hospitality culture and high density of early adopters. Traction came fast. Expansion followed — New York, Miami, Los Angeles, Mexico City.', 'I led Product and Design, working directly with the founders to define what the experience should be and how it should feel. I set direction for a team of engineers, mentored two junior designers, and made the calls that shaped the core product, often with limited data and tight timelines.', 'We built around real user behaviour. Features were tested, questioned, and cut if they didn’t earn their place. It was the most demanding work of my career and the most rewarding.'],
+      highlight: ['From zero to 30k+ applications, 10k+ approved and active members, and 50k+ drinks sent, across 5 cities in under 2 years.', 'The idea and traction was compelling enough to back: $2M raised at a $20M valuation in summer 2025.'],
+      challenge: ['Leading product in a fast-moving startup means making consequential decisions before the picture is clear.', 'Prioritising the right features, aligning engineering around a shifting roadmap, and keeping quality high under pressure, all at the same time.', 'Add to that mentoring two junior designers who needed real guidance, not just oversight, and every week demanded something different.'],
+      shots: [['dion-3.png', 'Drinks Tab: Pending drinks awaiting acceptance & drinks ready to enjoy & Drink details screen.'], ['dion-4.png', 'Map discovery and user profile.'], ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.']] },
+    { slug: 'prosperty', name: 'Prosperty', year: '2024', cat: 'UI/UX', tl: '2 months', tools: 'Figma', img: 'prosperty-1.png', photo: 'prosperty-2.jpg',
+      type: 'Web', role: 'UI/UX Designer',
+      headline: 'Transparency and data for real estate in Greece and Cyprus',
+      blurb: 'Users enter a location or property and get a tailored marketability report in seconds. A two-month contract designing the full flow, from the input page to the results.',
+      desc: 'Prosperty is bringing transparency and data to one of the most opaque markets in Greece and Cyprus: real estate.',
+      problem: ['Buying property in Greece is a leap of faith. Data on neighbourhoods, market trends, and pricing is scattered, unreliable, or simply unavailable.', 'Without clear information, prospective buyers, local and international, stall, second-guess, and often walk away from purchases they would have otherwise made.'],
+      solution: ['A dynamic investment insights tool where users input their requirements or a specific property they’re interested in, and instantly get a detailed picture of the area, demographics, market highlights, pricing trends, and more. Clear, accessible data that turns uncertainty into confidence.'],
+      approach: 'Users enter a location or property details and receive a tailored marketability report, covering everything from demographic breakdowns and land use to price per square metre by floor and property type. The kind of data that used to require a broker, a consultant, and weeks of back-and-forth, now available in seconds.',
+      story: ['A two-month contract, June to July 2024, working directly with Prosperty’s product team to design a new feature from end to end.', 'I designed the full flow, from the input page where users define their search, to the results experience where complex market data becomes something anyone can read and act on.', 'The work required balancing depth with clarity: the data was rich, the interface had to make it feel effortless.'],
+      highlight: ['A two-month contract, for a platform that manages over €900M in active property portfolio and serves 500,000+ monthly users — one of Greece’s most funded proptech companies with €9.9M raised.'],
+      challenge: ['Data visualisation is hard to get right. Too much and it overwhelms; too little and it loses credibility.', 'The challenge was designing a results page dense enough to be genuinely useful for investment decisions, without requiring users to already understand the market to interpret it.'],
+      shots: [['prosperty-3.png', 'Marketability report output'], ['prosperty-4.png', 'Marketability reporting input']] },
+    { slug: 'billys', name: 'Billys', year: '2022-2024', cat: 'Product & Design', tl: '2 years', tools: 'Figma, ClickUp, Hotjar', img: 'billys-1.png', photo: 'billys-2.jpg',
+      type: 'Web', role: 'Founding Product Designer',
+      headline: 'Greek building management, out of the paperwork era',
+      blurb: 'Shared expenses, digital payments, building communications and financial reporting in one place. From MVP to a fully revamped production platform in under a year.',
+      desc: 'Billys brings Greek building management out of the paperwork era and into one digital platform.',
+      problem: ['Building management in Greece still runs on cash, paperwork, and in-person visits. Property managers are buried in time-consuming processes, manual money handling, and legal obligations, so most hand it off to management companies that are expensive and offer zero transparency to everyone involved: managers, owners, and tenants alike.'],
+      solution: ['Billys centralises everything: shared expenses, digital payments, building communications, and financial reporting, all in one place.', 'It removes the manual back-and-forth between managers and tenants, replacing it with automated workflows and full transparency for everyone involved.'],
+      approach: 'Billys gives every building its own digital space. Managers log expenses, send notifications, and collect payments in one place. Owners track exactly where their money goes. Tenants receive their charges digitally and pay without showing up in person. No middleman required.',
+      story: ['I joined Billys in August 2022 as the founding product designer, working directly with the CEO and CPO to take the platform from a rough MVP to something production-ready.', 'I ran user interviews and ongoing feedback sessions to keep every design decision grounded in real behaviour, not assumptions. To kick off the full platform revamp, I led usability tests that shaped the direction early, then used Hotjar recordings and heatmaps post-launch to validate what was working and catch what wasn’t.', 'Beyond design execution, I contributed to product strategy and roadmap prioritisation, helping the team focus on what actually mattered to managers, owners, and tenants.'],
+      highlight: ['From MVP to a fully revamped production platform in under a year, designed around how Greek property managers actually work.', 'During that time, Billys raised €805k in its first funding round, expanded to Cyprus, and grew to thousands of properties on the platform. Total funding has since surpassed €3M.'],
+      challenge: ['Building for a market where the status quo is deeply entrenched, cash, paper, and distrust of digital tools, meant the product had to earn trust before it could change behaviour.', 'Every feature had to be simpler than the manual process it replaced, or it wouldn’t get used.'],
+      shots: [['billys-3.png', 'Building details and shared expenses issued.']] },
+    { slug: 'workable', name: 'Workable', year: '2022', cat: 'Product Design', tl: '6 months', tools: 'Figma, Jira, Usertesting.com', img: 'workable-1.png', photo: 'workable-2.jpg',
+      type: 'Android & iOS apps', role: 'Product Designer',
+      headline: 'Job post creation, now on mobile',
+      blurb: 'The end-to-end mobile experience for creating, editing and publishing job posts on iOS and Android, previously desktop-only. Validated with unmoderated usability tests before it shipped.',
+      desc: 'Workable streamlines hiring for companies worldwide. Job post creation intro & ai suggested content.',
+      problem: ['Recruiters don’t sit at a desk all day. But creating and editing job posts on Workable was desktop-only and users had been asking for mobile access for a long time.', 'The functionality simply didn’t exist in the app yet.'],
+      solution: ['We built the end-to-end mobile experience for job post creation on iOS and Android, bringing a previously desktop-only workflow fully into the app.', 'Recruiters could now create, edit, and publish job posts from anywhere, without breaking their flow.'],
+      approach: 'The feature mirrors the full desktop capability, (title, description, requirements, screening questions) rebuilt for a native mobile experience. Every interaction was designed for speed and clarity, knowing recruiters would use it in moments between other tasks, not at a desk with full focus.',
+      story: ['I joined Workable in January 2022 as the dedicated product designer for the native mobile apps on iOS and Android.', 'The job post creation project was the centrepiece of my time there, taking a core recruiter workflow that had never existed on mobile and designing it from scratch.', 'I ran unmoderated usability tests via UserTesting.com to validate the flow before it shipped, using real user behaviour to guide iterations rather than assumptions.'],
+      highlight: ['Designing for a platform trusted by 30,000+ companies across 100+ countries, with $85M raised and $69.5M in annual revenue and bringing one of its most-used workflows to mobile for the first time.'],
+      challenge: ['Translating a complex, form-heavy desktop workflow into a native mobile experience without losing functionality or overwhelming the user.', 'The job post creation flow had a lot of fields — the challenge was making it feel effortless on a small screen, for someone already in the middle of their day.', 'All of this within an established design system that had to be respected, not reinvented.'],
+      shots: [['workable-3.png', 'Text editor'], ['workable-4.png', 'Job post creation, publish status.']] },
+    { slug: 'skroutz', name: 'Skroutz', year: '2020-2021', cat: 'Product Design', tl: '2 years', tools: 'Figma, Sketch, Hotjar', img: 'skroutz-1.png', photo: 'skroutz-2.jpg',
+      type: 'Web', role: 'Product Designer',
+      headline: 'Greece’s #1 marketplace, open to small shops',
+      blurb: 'A manual product upload flow within the Skroutz Partners platform, for merchants without technical resources. In 2020, 4,000 new stores joined and order volume tripled.',
+      desc: 'Skroutz opened Greece’s #1 marketplace to thousands of small shops for the first time.',
+      problem: ['Skroutz had been running its marketplace for years, but joining required technical know-how, XML feeds, organised product catalogues, digital infrastructure.', 'When Covid hit and physical retail shut down, thousands of small and medium shops needed to get online fast. The existing tools weren’t built for them.'],
+      solution: ['We built a manual product upload flow within the Skroutz Partners platform, giving merchants without technical resources a way to add and manage their products themselves.', 'Search Skroutz’s existing catalogue to match your product, fill in your price and availability, and you’re live. If the product doesn’t exist yet, create it from scratch through a guided step-by-step flow.'],
+      approach: 'Merchants search the Skroutz catalogue by product name, MPN, EAN, or ISBN. If it exists, they simply select it and add their shop-specific details — availability, price, quantity. If it doesn’t, a three-step creation flow guides them through category, product information, and pricing. No spreadsheets, no integrations, no technical knowledge required.',
+      story: ['I joined Skroutz in March 2020 on the Core Product team, working on a mix of product features and a lot of design maintenance work, the unglamorous but necessary kind that keeps a large product consistent.', 'My love for Figma made me a natural fit when the team decided to migrate from Sketch, including rebuilding the design system from the ground up in Figma.', 'A few months later I moved to the Partners Product team, the merchant-facing platform shops use to manage their catalogues and orders. Having spent time on the consumer side first gave me a clearer sense of how the two connect and that context stayed with me when I started working on the manual upload project.'],
+      highlight: ['In 2020, 4,000 new stores joined Skroutz and order volume tripled, many of them getting online for the first time.', 'The manual upload flow we built was a key part of making that possible, on a platform whose GMV grew nearly 50% during the pandemic.'],
+      challenge: ['Every product category on Skroutz has its own unique attributes and logic. A coffee machine and a pair of running shoes have almost nothing in common.', 'Designing one upload flow that felt simple and guided regardless of what you were selling, without losing the flexibility each category needed, required careful thinking about structure, progressive disclosure, and category-specific logic.'],
+      shots: [['skroutz-3.png', 'Manual product creation flow.'], ['skroutz-4.png', 'Product added successfully.']] }
+  ];
+
+  var CLIENTS = [
+    ['Dion', 1, 114, 48, 'https://dionapp.com', 42], ['Prosperty', 6, 225, 46, 'https://theprosperty.com', 30],
+    ['Billys', 2, 91, 44, 'https://billys.gr', 40], ['Skroutz', 4, 158, 52, 'https://www.skroutz.gr', 38],
+    ['Workable', 3, 246, 46, 'https://www.workable.com', 0], ['Moving Doors', 5, 331, 27, 'https://movingdoors.com', 0]
+  ];
+
+  var EXPERIENCE = [
+    { years: '2024 — 2026', co: 'Dion', role: 'Product & Founding Designer', lines: ['Joined Dion as a founding designer, driving both product strategy and design execution to shape the app’s growth and evolution.', 'Led the ideation and design of new features, aligning user insights with business goals to shape the roadmap.', 'Owned and refined the product backlog, prioritizing features and translating business needs and member feedback into actionable design and development tasks.', 'Mentored two junior designers, supporting their growth and reviewing their work.', 'Analyzed UXCam session recordings, uncovering friction points and validating user flows to inform product decisions.'] },
+    { years: '2022 — 2024', co: 'Billys', role: 'Founding Product Designer', lines: ['Joined as founding designer, partnering with the product owner to revamp the entire platform from MVP to production-ready.', 'Led user interviews and continuous feedback sessions, ensuring product direction was grounded in real customer needs.', 'Designed and facilitated remote usability tests as part of the full platform revamp, uncovering friction points and validating new features before release.', 'Used Hotjar session recordings and heatmaps to identify usability issues and back design decisions with behavioral data.', 'Contributed actively to product strategy, shaping the roadmap and prioritizing features based on user insights and business goals.'] },
+    { years: '2022', co: 'Workable', role: 'Product Designer', lines: ['Dedicated designer for Workable\'s native mobile apps on iOS and Android.', 'Led the design of a major new feature, job post creation on mobile (previously web-only), expanding functionality and improving recruiter workflows.', 'Ran unmoderated usability tests via UserTesting.com, collecting offline user insights that guided iterations and validated the job post creation flow.'] },
+    { years: '2020 — 2021', co: 'Skroutz', role: 'Product Designer', lines: ['Designed the manual product upload flow (in addition to XML imports), empowering small shops to join the platform more easily.', 'Participated in moderated usability tests and user interviews, uncovering barriers for smaller shops and informing design iterations.', 'Streamlined the product uploading experience, reducing errors and onboarding time for merchants.'] },
+    { years: '2018 — 2019', co: 'Perfect Square Games', role: 'C-Founder & Designer', lines: ['Co-founded a small indie game studio and designed the entire UI/UX of a 2D mobile platform puzzle game.', 'Created all game assets, illustrations, and visual elements, ensuring a cohesive look and feel.', 'Built intuitive user flows and in-game interfaces, improving playability and overall user experience.', 'Balanced creative design with technical constraints, collaborating closely with a team of 3 developers to bring the game to life.'] }
+  ];
+
+  var STACK = [['Claude', 'everything'], ['Figma', 'product design'], ['Notion', 'productivity'], ['Slack', 'communication'], ['Discord', 'communication'], ['ChatGPT', 'ux writing'], ['Mixpanel', 'data'], ['Hotjar', 'data'], ['UXcam', 'user recordings'], ['Steam', 'fun'], ['Spotify', 'music']];
+
+  var app = document.getElementById('app');
+  var menu = document.getElementById('menu');
+  var menuBtn = document.getElementById('menu-btn');
+  var A = '/assets/';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function paras(list, cls) { return list.map(function (t) { return '<p class="' + cls + '">' + esc(t) + '</p>'; }).join(''); }
+
+  function badges(p) { return '<span class="chip chip-role">' + esc(p.role) + '</span>' + p.tools.split(', ').slice(0, 3).map(function (t) { return '<span class="chip chip-tool">' + esc(t) + '</span>'; }).join(''); }
+  function kicker(p) { return '<p class="label eyebrow-up">' + esc(p.type) + ' — ' + esc(p.name) + ' · ' + esc(p.year) + '</p>'; }
+  var cta = '<span class="card-cta"><span class="u">View case study</span><span class="arrow" aria-hidden="true">→</span></span>';
+
+  function cardWide(p) {
+    return '<a class="card" href="#/work/' + p.slug + '"><div class="card-body">' + kicker(p) +
+      '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3><p class="card-blurb">' + esc(p.blurb) + '</p>' +
+      '<div class="chips">' + badges(p) + '</div>' + cta + '</div>' +
+      '<div class="card-media"><img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens" loading="lazy"></div></a>';
+  }
+  function cardSmall(p) {
+    return '<a class="card card-sm" href="#/work/' + p.slug + '"><div class="card-media"><img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens" loading="lazy"></div>' +
+      '<div class="card-body">' + kicker(p) + '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3>' + cta + '</div></a>';
+  }
+
+  var ctaBlock = function (noRule) {
+    return '<section class="cta' + (noRule ? ' no-rule' : '') + '"><p class="label">say hello</p><h2>Always happy to connect, exchange ideas, or just talk design.</h2><a class="btn btn-ghost btn-sm" href="#/contact">contact me</a></section>';
+  };
+
+  var views = {
+    home: function () {
+      return '<section class="hero"><div class="chips"><span class="chip">mobile apps</span><span class="chip">SaaS products</span><span class="chip">user research</span><span class="chip">user testing</span><span class="chip">data-informed designs</span></div>' +
+        '<h1>Product design with the structure of <em>architecture</em> and the instincts of a <em>gamer</em>.</h1>' +
+        '<div class="btn-row"><a class="btn btn-primary" href="#/projects">projects</a><a class="btn btn-ghost" href="#/contact">contact me</a></div></section>' +
+        '<div class="stack">' + cardWide(PROJECTS[0]) + '</div>' +
+        '<div class="grid-2">' + PROJECTS.slice(1, 3).map(cardSmall).join('') + '</div>' +
+        '<div class="center"><a class="btn btn-ghost btn-sm" href="#/projects">all projects</a></div>' +
+        '<hr class="rule"><section class="split"><div><p class="label">about</p>' +
+        '<h2>With a background in architecture and a passion for video games, I bring a balance of structure, aesthetics, and a collaborative, playful approach to my work.</h2>' +
+        '<a class="btn btn-ghost btn-sm" href="#/about">about me</a></div>' +
+        '<div class="frame frame-about"><img src="' + A + 'about.png" alt="Maria Keleki" loading="lazy"></div></section>' + ctaBlock(false);
+    },
+    projects: function () {
+      var clients = CLIENTS.map(function (c) {
+        var wide = c[0] === 'Workable' || c[0] === 'Moving Doors';
+        var w = c[0] === 'Moving Doors' ? 205 : c[0] === 'Workable' ? 170 : Math.round((c[2] / c[3]) * c[5]);
+        return '<a class="client' + (c[0] === 'Moving Doors' ? ' wide' : '') + (wide ? ' is-wide' : '') + '" href="' + c[4] + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c[0]) + '"><img src="' + A + 'logos/client-' + c[1] + '.svg" alt="" width="' + w + '"></a>';
+      }).join('');
+      return '<section class="page-head"><h1>projects</h1><p>Blending architecture, video games, and 8 years of product design experience.</p></section>' +
+        '<div class="stack">' + PROJECTS.map(cardWide).join('') + '</div>' +
+        '<p class="label" style="margin-top:clamp(64px,9vw,120px)">clients</p><div class="clients">' + clients + '</div>' +
+        '<div style="height:clamp(64px,9vw,120px)"></div>' + ctaBlock(true);
+    },
+    detail: function (p) {
+      var i = PROJECTS.indexOf(p);
+      var next = PROJECTS[(i + 1) % PROJECTS.length];
+      var meta = [['year', p.year], ['timeframe', p.tl], ['tools', p.tools], ['category', p.cat]].map(function (m) { return '<div><span class="label">' + m[0] + '</span><span>' + esc(m[1]) + '</span></div>'; }).join('');
+      var shots = p.shots.map(function (s, n) {
+        return '<figure><p class="label">0' + (n + 1) + '</p><div class="frame"><img src="' + A + s[0] + '" alt="' + esc(s[1]) + '" loading="lazy"></div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
+      }).join('');
+      var also = PROJECTS.filter(function (o) { return o !== p; }).map(function (o) { return '<a href="#/work/' + o.slug + '"><b>' + esc(o.name) + '</b><span>' + esc(o.cat) + '</span></a>'; }).join('');
+      return '<a class="back" href="#/projects">← projects</a>' +
+        '<section class="d-head"><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></section>' +
+        '<div class="meta">' + meta + '</div>' +
+        '<div class="frame"><img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens"></div>' +
+        '<div class="two"><div><p class="label">problem</p>' + paras(p.problem, 't-body') + '</div><div><p class="label">solution</p>' + paras(p.solution, 't-body') + '</div></div>' +
+        '<div class="approach"><p>' + esc(p.approach) + '</p></div>' +
+        '<div class="two wide-gap"><div>' + paras(p.story, 't-soft') + '</div><div class="frame"><img src="' + A + p.photo + '" alt="' + esc(p.name) + '" loading="lazy"></div></div>' +
+        '<div class="two wide-gap"><div><p class="label">highlight</p>' + paras(p.highlight, 't-lead') + '</div><div><p class="label">the challenge</p>' + paras(p.challenge, 't-soft') + '</div></div>' +
+        '<div class="shots">' + shots + '</div>' +
+        '<section class="next"><p class="label">next project</p><div class="stack">' + cardWide(next) + '</div></section>' +
+        '<section class="also"><p class="label">see also</p><div class="also-grid">' + also + '</div></section>';
+    },
+    about: function () {
+      var exp = EXPERIENCE.map(function (e) {
+        return '<div class="exp-row"><div><div class="exp-co">' + esc(e.co) + '</div><div class="exp-role">' + esc(e.role) + '</div><span class="exp-years">' + esc(e.years) + '</span></div><div class="exp-lines">' + e.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div></div>';
+      }).join('');
+      var stack = STACK.map(function (s) { return '<li><img src="' + A + 'logos/' + s[0].toLowerCase() + '.png" alt="" width="24" height="24"><span>' + esc(s[0]) + ' <small>· ' + esc(s[1]) + '</small></span></li>'; }).join('');
+      return '<section class="page-head"><h1>about</h1><p>I design products, think in systems, and do my best work at the intersection of product thinking and design craft.</p></section>' +
+        '<div class="facts"><div><span class="label">experience</span><span>8 years</span></div><div><span class="label">location</span><span>Athens (ATH)</span></div><div><span class="label">role</span><span>Product Designer</span></div></div>' +
+        '<div class="about-grid"><div class="copy">' +
+        '<p>I love working across the full product lifecycle, from figuring out the right problem to shipping the solution. I care about the ‘why’ behind design decisions, and I’m most useful in environments where design and product strategy overlap.</p>' +
+        '<p>I’ve worked on a wide range of products: a social app, a proptech platform, building management software, hiring tools, a marketplace and a mobile game. Each one taught me something different, and that breadth helps me spot patterns quickly and adapt to new domains.</p>' +
+        '<p>Two traits shape how I work. I’m curious, so I ask questions until the problem makes sense. I also overthink, which means I’ve usually run through the edge cases and “what if” scenarios before anything reaches production.</p>' +
+        '<p>When I’m not working, you’ll find me playing video games, making candles, working out or dancing Lindy Hop.</p></div>' +
+        '<div class="frame about-photo"><img src="' + A + 'about-page.png" alt="Maria Keleki" loading="lazy"></div></div>' +
+        '<p class="label" style="margin-bottom:8px">work experience</p><div class="exp">' + exp + '</div>' +
+        '<p class="label" style="margin:clamp(56px,8vw,96px) 0 20px">stack</p><ul class="tools">' + stack + '</ul>' + ctaBlock(false);
+    },
+    contact: function () {
+      return '<section class="contact"><div class="contact-copy"><div><h1>say hello</h1><p class="contact-lede">I’m always curious to hear new ideas. Feel free to drop me a line or connect with me on LinkedIn.</p></div>' +
+        '<div class="find"><span class="label">find me on</span><a href="https://www.linkedin.com/in/maria-keleki/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></div>' +
+        '<div class="panel" id="panel">' + formHtml() + '</div></section>';
+    }
+  };
+
+  function formHtml() {
+    return '<form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">' +
+      '<input type="hidden" name="form-name" value="contact">' +
+      '<p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>' +
+      '<div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Your name"></div>' +
+      '<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>' +
+      '<div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required rows="6" placeholder="What would you like to talk about?"></textarea></div>' +
+      '<p class="err" id="form-err" role="alert" hidden>Your message did not send. Try again, or reach out on LinkedIn.</p>' +
+      '<div><button class="btn btn-primary" type="submit" id="send">Send message</button></div></form>';
+  }
+
+  function bindForm() {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var btn = document.getElementById('send');
+    var err = document.getElementById('form-err');
+    var busy = false;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      err.hidden = true;
+      btn.setAttribute('aria-busy', 'true');
+      var t = setTimeout(function () { btn.textContent = 'Sending message'; }, 200);
+      var body = new URLSearchParams(new FormData(form)).toString();
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+        .then(function (r) { if (!r.ok) throw new Error('bad status'); return r; })
+        .then(function () {
+          document.getElementById('panel').innerHTML = '<div class="sent"><b>Message sent</b><span>Thanks for writing. I will get back to you soon.</span><button class="btn btn-line btn-sm" type="button" id="again">Send another message</button></div>';
+          document.getElementById('again').addEventListener('click', function () { document.getElementById('panel').innerHTML = formHtml(); bindForm(); });
+        })
+        .catch(function () { err.hidden = false; })
+        .then(function () { clearTimeout(t); busy = false; btn.removeAttribute('aria-busy'); btn.textContent = 'Send message'; });
+    });
+  }
+
+  function parse() {
+    var h = (location.hash || '#/').replace(/^#\/?/, '').split('/');
+    if (h[0] === 'work') {
+      var p = PROJECTS.filter(function (x) { return x.slug === h[1]; })[0];
+      if (p) return { route: 'detail', project: p };
+    }
+    return { route: ['projects', 'about', 'contact'].indexOf(h[0]) > -1 ? h[0] : 'home' };
+  }
+
+  var TITLES = { home: 'Maria Keleki · Product designer', projects: 'Projects · Maria Keleki', about: 'About · Maria Keleki', contact: 'Contact · Maria Keleki' };
+
+  function render() {
+    var r = parse();
+    app.innerHTML = r.route === 'detail' ? views.detail(r.project) : views[r.route]();
+    document.title = r.route === 'detail' ? r.project.name + ' case study · Maria Keleki' : TITLES[r.route];
+    var active = r.route === 'detail' ? 'projects' : r.route;
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    setMenu(false);
+    window.scrollTo(0, 0);
+    app.focus({ preventScroll: true });
+    if (r.route === 'contact') bindForm();
+  }
+
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  var menuScrollY = 0;
+  menuBtn.addEventListener('click', function () { menuScrollY = window.scrollY; setMenu(menu.hidden); });
+  window.addEventListener('scroll', function () { if (!menu.hidden && Math.abs(window.scrollY - menuScrollY) > 8) setMenu(false); }, { passive: true });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+  window.addEventListener('hashchange', render);
+
+  // cursor spotlight, pointer devices only
+  var spot = document.getElementById('spot');
+  var hot = document.getElementById('gridhot');
+  if (window.matchMedia('(hover: hover)').matches) {
+    window.addEventListener('mousemove', function (e) {
+      hot.style.setProperty('--sy', -window.scrollY + 'px');
+      [spot, hot].forEach(function (el) { el.style.setProperty('--x', e.clientX + 'px'); el.style.setProperty('--y', e.clientY + 'px'); el.style.opacity = 1; });
+    });
+    window.addEventListener('scroll', function () { hot.style.setProperty('--sy', -window.scrollY + 'px'); }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { spot.style.opacity = 0; hot.style.opacity = 0; });
+  }
+
+  render();
+})();
