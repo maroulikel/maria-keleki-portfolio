@@ -204,7 +204,7 @@
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
         .then(function (r) { if (!r.ok) throw new Error('bad status'); return r; })
         .then(function () {
-          document.getElementById('panel').innerHTML = '<div class="sent"><b>Message sent</b><span>Thanks for writing. I will get back to you soon.</span><button class="btn btn-line btn-sm" type="button" id="again">Send another message</button></div>';
+          document.getElementById('panel').innerHTML = '<div class="sent"><svg class="tick" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b>Message sent</b><span>Thanks for writing. I will get back to you soon.</span><button class="btn btn-line btn-sm" type="button" id="again">Send another message</button></div>';
           document.getElementById('again').addEventListener('click', function () { document.getElementById('panel').innerHTML = formHtml(); bindForm(); });
         })
         .catch(function () { err.hidden = false; })

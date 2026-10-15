@@ -313,7 +313,8 @@ form { display: flex; flex-direction: column; gap: 20px; }
 .sent { display: flex; flex-direction: column; gap: 12px; padding: 24px 0; align-items: flex-start; }
 .sent b { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
 .sent span { font-size: 15px; line-height: 1.6; color: var(--muted); }
-.btn-line { border: 1px solid var(--border); background: var(--bg); color: var(--fg); margin-top: 12px; }
+.btn-line { border: 1px solid var(--glass-line-hi); background: transparent; color: var(--fg); margin-top: 12px; }
+.sent .tick { color: var(--fg); margin-bottom: 4px; }
 
 /* cta + footer */
 .cta { border-top: 1px solid var(--border); padding: clamp(64px, 9vw, 120px) 0; }
