@@ -260,6 +260,8 @@
 
   function render() {
     var r = parse();
+    // home lives at the bare domain, so drop the "#/" a home link adds
+    if (r.route === 'home' && location.hash) history.replaceState(null, '', location.pathname + location.search);
     app.innerHTML = r.route === 'detail' ? views.detail(r.project) : views[r.route]();
     document.title = r.route === 'detail' ? r.project.name + ' project · Maria Keleki' : TITLES[r.route];
     var active = r.route === 'detail' ? 'projects' : r.route;
