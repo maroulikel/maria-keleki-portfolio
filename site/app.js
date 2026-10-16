@@ -108,7 +108,7 @@
 
   // the Dion card shows the same two-phone demo as its project page, playing only while hovered
   function cardMedia(p) {
-    return p.slug === 'dion' ? DionDemo.html() : '<img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens" loading="lazy">';
+    return p.slug === 'dion' ? DionDemo.html() : '<img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens"' + dim(p.img) + ' loading="lazy" decoding="async">';
   }
   function cardWide(p) {
     return '<a class="card" href="#/work/' + p.slug + '"><div class="card-body">' + kicker(p) +
@@ -121,8 +121,12 @@
       '<div class="card-body">' + kicker(p) + '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3>' + cta + '</div></a>';
   }
 
+  // intrinsic sizes, so the browser reserves space before an image loads
+  var SIZES = {'about-page.png': [1323,1874], 'about.png': [989,793], 'billys-1.png': [3039,1890], 'billys-2.jpg': [4000,2668], 'billys-3.png': [3039,1890], 'dion-1.png': [2026,1260], 'dion-2.png': [2913,2150], 'dion-3.png': [2026,1260], 'dion-4.png': [2026,1260], 'dion-6.png': [2000,1245], 'moving-doors-1.png': [2026,1260], 'moving-doors-2.jpg': [1816,1211], 'moving-doors-3.png': [2026,1260], 'moving-doors-4.png': [2026,1260], 'prosperty-1.png': [2026,1260], 'prosperty-2.jpg': [6000,4000], 'prosperty-3.png': [2026,1260], 'prosperty-4.png': [2026,1260], 'skroutz-1.png': [2026,1260], 'skroutz-2.jpg': [3000,2000], 'skroutz-3.png': [2026,1260], 'skroutz-4.png': [2026,1260], 'workable-1.png': [2026,1260], 'workable-2.jpg': [6000,4000], 'workable-3.png': [2026,1260], 'workable-4.png': [2026,1260]};
+  function dim(f) { var d = SIZES[f]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ''; }
+
   function zoomImg(src, alt, lazy) {
-    return '<button class="zoom" type="button" data-src="' + A + esc(src) + '" data-alt="' + esc(alt) + '" aria-label="View ' + esc(alt) + ' full screen"><img src="' + A + esc(src) + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + '></button>';
+    return '<button class="zoom" type="button" data-src="' + A + esc(src) + '" data-alt="' + esc(alt) + '" aria-label="View ' + esc(alt) + ' full screen"><img src="' + A + esc(src) + '" alt="' + esc(alt) + '"' + dim(src) + ' decoding="async"' + (lazy ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
   }
 
   var ctaBlock = function (noRule) {
@@ -140,7 +144,7 @@
         '<hr class="rule"><section class="split"><div><p class="label">about</p>' +
         '<h2>With a background in architecture and a passion for video games, I bring a balance of structure, aesthetics, and a collaborative, playful approach to my work.</h2>' +
         '<a class="btn btn-ghost btn-sm" href="#/about">about me</a></div>' +
-        '<div class="frame frame-about"><img src="' + A + 'about.png" alt="Maria Keleki" loading="lazy"></div></section>' + ctaBlock(false);
+        '<div class="frame frame-about"><img src="' + A + 'about.png" alt="Maria Keleki"' + dim('about.png') + ' loading="lazy" decoding="async"></div></section>' + ctaBlock(false);
     },
     projects: function () {
       var clients = CLIENTS.map(function (c) {
@@ -186,7 +190,7 @@
         '<p>I’ve worked on a wide range of products: a social app, a proptech platform, building management software, hiring tools, a marketplace and a mobile game. Each one taught me something different, and that breadth helps me spot patterns quickly and adapt to new domains.</p>' +
         '<p>Two traits shape how I work. I’m curious, so I ask questions until the problem makes sense. I also overthink, which means I’ve usually run through the edge cases and “what if” scenarios before anything reaches production.</p>' +
         '<p>When I’m not working, you’ll find me playing video games, making candles, working out or dancing Lindy Hop.</p></div>' +
-        '<div class="frame about-photo"><img src="' + A + 'about-page.png" alt="Maria Keleki" loading="lazy"></div></div>' +
+        '<div class="frame about-photo"><img src="' + A + 'about-page.png" alt="Maria Keleki"' + dim('about-page.png') + ' loading="lazy" decoding="async"></div></div>' +
         '<p class="label" style="margin-bottom:8px">work experience</p><div class="exp">' + exp + '</div>' +
         '<p class="label" style="margin:clamp(56px,8vw,96px) 0 20px">stack</p><ul class="tools">' + stack + '</ul>' + ctaBlock(false);
     },
