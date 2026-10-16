@@ -142,7 +142,7 @@
       var clients = CLIENTS.map(function (c) {
         var wide = c[0] === 'Workable' || c[0] === 'Moving Doors';
         var w = c[0] === 'Moving Doors' ? 205 : c[0] === 'Workable' ? 170 : Math.round((c[2] / c[3]) * c[5]);
-        return '<a class="client' + (c[0] === 'Moving Doors' ? ' wide' : '') + (wide ? ' is-wide' : '') + '" href="' + c[4] + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c[0]) + '"><img src="' + A + 'logos/client-' + c[1] + '.svg" alt="" width="' + w + '"></a>';
+        return '<a class="client' + (wide ? ' wide' : '') + (wide ? ' is-wide' : '') + '" href="' + c[4] + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c[0]) + '"><img src="' + A + 'logos/client-' + c[1] + '.svg" alt="" width="' + w + '"></a>';
       }).join('');
       return '<section class="page-head"><h1>projects</h1><p>Blending architecture, video games, and 8 years of product design experience.</p></section>' +
         '<div class="stack">' + PROJECTS.map(cardWide).join('') + '</div>' +
@@ -160,7 +160,7 @@
       return '<a class="back" href="#/projects">← projects</a>' +
         '<section class="d-head"><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></section>' +
         '<div class="meta">' + meta + '</div>' +
-        '<div class="frame">' + zoomImg(p.img, p.name + ' screens', false) + '</div>' +
+        '<div class="frame">' + (p.slug === 'dion' ? DionDemo.html() : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
         '<div class="two"><div><p class="label">problem</p>' + paras(p.problem, 't-body') + '</div><div><p class="label">solution</p>' + paras(p.solution, 't-body') + '</div></div>' +
         '<div class="approach"><p>' + esc(p.approach) + '</p></div>' +
         '<div class="two wide-gap"><div>' + paras(p.story, 't-soft') + '</div><div class="frame">' + zoomImg(p.photo, p.name, true) + '</div></div>' +
@@ -239,6 +239,16 @@
 
   var TITLES = { home: 'Maria Keleki · Product designer', projects: 'Projects · Maria Keleki', about: 'About · Maria Keleki', contact: 'Contact · Maria Keleki' };
 
+  // every page: stagger the content in, hero parts first
+  function intro() {
+    var pieces = [];
+    Array.prototype.slice.call(app.children).forEach(function (el) {
+      if (el.classList.contains('hero')) pieces.push.apply(pieces, Array.prototype.slice.call(el.children)); else pieces.push(el);
+    });
+    pieces.forEach(function (el, i) { el.style.animationDelay = (Math.min(i, 8) * 160) + 'ms'; });
+    app.classList.add('intro');
+  }
+
   function render() {
     var r = parse();
     app.innerHTML = r.route === 'detail' ? views.detail(r.project) : views[r.route]();
@@ -248,9 +258,13 @@
       if (a.getAttribute('data-nav') === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     setMenu(false);
+    app.classList.remove('intro');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) intro();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     app.focus({ preventScroll: true });
     if (r.route === 'contact') bindForm();
+    var demo = app.querySelector('.dd');
+    if (demo) DionDemo.mount(demo);
   }
 
   function setMenu(open) {
@@ -279,6 +293,30 @@
   lb.addEventListener('click', function () { lb.close(); });
   lb.addEventListener('close', function () { lbImg.removeAttribute('src'); if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true }); lbOpener = null; });
   window.addEventListener('hashchange', function () { if (lb.open) lb.close(); });
+
+  // ripple from the press point on buttons (pointer only, not cards)
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.btn');
+    if (!b || e.button) return;
+    var r = b.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    var d = 2 * Math.max(Math.hypot(x, y), Math.hypot(r.width - x, y), Math.hypot(x, r.height - y), Math.hypot(r.width - x, r.height - y));
+    var s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (x - d / 2) + 'px;top:' + (y - d / 2) + 'px';
+    s.addEventListener('animationend', function () { s.remove(); });
+    b.appendChild(s);
+  });
+
+  // about photo brightens only around the cursor
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var f = e.target.closest && e.target.closest('.frame-about, .about-photo');
+    if (!f) return;
+    var r = f.getBoundingClientRect();
+    f.style.setProperty('--px', (e.clientX - r.left) + 'px');
+    f.style.setProperty('--py', (e.clientY - r.top) + 'px');
+  });
 
   // cursor spotlight, pointer devices only
   var spot = document.getElementById('spot');
