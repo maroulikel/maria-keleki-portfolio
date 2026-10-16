@@ -106,19 +106,27 @@
   function kicker(p) { return '<p class="label eyebrow-up">' + esc(p.type) + ' — ' + esc(p.name) + ' · ' + esc(p.year) + '</p>'; }
   var cta = '<span class="card-cta"><span class="u">View project</span><span class="arrow" aria-hidden="true">→</span></span>';
 
+  // the Dion card shows the same two-phone demo as its project page, playing only while hovered
+  function cardMedia(p) {
+    return p.slug === 'dion' ? DionDemo.html() : '<img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens"' + dim(p.img) + ' loading="lazy" decoding="async">';
+  }
   function cardWide(p) {
     return '<a class="card" href="#/work/' + p.slug + '"><div class="card-body">' + kicker(p) +
       '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3><p class="card-blurb">' + esc(p.blurb) + '</p>' +
       '<div class="chips">' + badges(p) + '</div>' + cta + '</div>' +
-      '<div class="card-media"><img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens" loading="lazy"></div></a>';
+      '<div class="card-media">' + cardMedia(p) + '</div></a>';
   }
   function cardSmall(p) {
-    return '<a class="card card-sm" href="#/work/' + p.slug + '"><div class="card-media"><img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens" loading="lazy"></div>' +
+    return '<a class="card card-sm" href="#/work/' + p.slug + '"><div class="card-media">' + cardMedia(p) + '</div>' +
       '<div class="card-body">' + kicker(p) + '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3>' + cta + '</div></a>';
   }
 
+  // intrinsic sizes, so the browser reserves space before an image loads
+  var SIZES = {'about-page.png': [1323,1874], 'about.png': [989,793], 'billys-1.png': [3039,1890], 'billys-2.jpg': [4000,2668], 'billys-3.png': [3039,1890], 'dion-1.png': [2026,1260], 'dion-2.png': [2913,2150], 'dion-3.png': [2026,1260], 'dion-4.png': [2026,1260], 'dion-6.png': [2000,1245], 'moving-doors-1.png': [2026,1260], 'moving-doors-2.jpg': [1816,1211], 'moving-doors-3.png': [2026,1260], 'moving-doors-4.png': [2026,1260], 'prosperty-1.png': [2026,1260], 'prosperty-2.jpg': [6000,4000], 'prosperty-3.png': [2026,1260], 'prosperty-4.png': [2026,1260], 'skroutz-1.png': [2026,1260], 'skroutz-2.jpg': [3000,2000], 'skroutz-3.png': [2026,1260], 'skroutz-4.png': [2026,1260], 'workable-1.png': [2026,1260], 'workable-2.jpg': [6000,4000], 'workable-3.png': [2026,1260], 'workable-4.png': [2026,1260]};
+  function dim(f) { var d = SIZES[f]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ''; }
+
   function zoomImg(src, alt, lazy) {
-    return '<button class="zoom" type="button" data-src="' + A + esc(src) + '" data-alt="' + esc(alt) + '" aria-label="View ' + esc(alt) + ' full screen"><img src="' + A + esc(src) + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + '></button>';
+    return '<button class="zoom" type="button" data-src="' + A + esc(src) + '" data-alt="' + esc(alt) + '" aria-label="View ' + esc(alt) + ' full screen"><img src="' + A + esc(src) + '" alt="' + esc(alt) + '"' + dim(src) + ' decoding="async"' + (lazy ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
   }
 
   var ctaBlock = function (noRule) {
@@ -136,13 +144,13 @@
         '<hr class="rule"><section class="split"><div><p class="label">about</p>' +
         '<h2>With a background in architecture and a passion for video games, I bring a balance of structure, aesthetics, and a collaborative, playful approach to my work.</h2>' +
         '<a class="btn btn-ghost btn-sm" href="#/about">about me</a></div>' +
-        '<div class="frame frame-about"><img src="' + A + 'about.png" alt="Maria Keleki" loading="lazy"></div></section>' + ctaBlock(false);
+        '<div class="frame frame-about"><img src="' + A + 'about.png" alt="Maria Keleki"' + dim('about.png') + ' loading="lazy" decoding="async"></div></section>' + ctaBlock(false);
     },
     projects: function () {
       var clients = CLIENTS.map(function (c) {
         var wide = c[0] === 'Workable' || c[0] === 'Moving Doors';
         var w = c[0] === 'Moving Doors' ? 205 : c[0] === 'Workable' ? 170 : Math.round((c[2] / c[3]) * c[5]);
-        return '<a class="client' + (c[0] === 'Moving Doors' ? ' wide' : '') + (wide ? ' is-wide' : '') + '" href="' + c[4] + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c[0]) + '"><img src="' + A + 'logos/client-' + c[1] + '.svg" alt="" width="' + w + '"></a>';
+        return '<a class="client' + (wide ? ' wide' : '') + (wide ? ' is-wide' : '') + '" href="' + c[4] + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c[0]) + '"><img src="' + A + 'logos/client-' + c[1] + '.svg" alt="" width="' + w + '"></a>';
       }).join('');
       return '<section class="page-head"><h1>projects</h1><p>Blending architecture, video games, and 8 years of product design experience.</p></section>' +
         '<div class="stack">' + PROJECTS.map(cardWide).join('') + '</div>' +
@@ -160,7 +168,8 @@
       return '<a class="back" href="#/projects">← projects</a>' +
         '<section class="d-head"><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></section>' +
         '<div class="meta">' + meta + '</div>' +
-        '<div class="frame">' + zoomImg(p.img, p.name + ' screens', false) + '</div>' +
+        '<div class="frame">' + (p.slug === 'dion' ? DionDemo.html() : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
+        (p.slug === 'dion' ? '<p class="frame-note">Both videos were created by me in Figma, using its AI agent for motion design.</p>' : '') +
         '<div class="two"><div><p class="label">problem</p>' + paras(p.problem, 't-body') + '</div><div><p class="label">solution</p>' + paras(p.solution, 't-body') + '</div></div>' +
         '<div class="approach"><p>' + esc(p.approach) + '</p></div>' +
         '<div class="two wide-gap"><div>' + paras(p.story, 't-soft') + '</div><div class="frame">' + zoomImg(p.photo, p.name, true) + '</div></div>' +
@@ -181,7 +190,7 @@
         '<p>I’ve worked on a wide range of products: a social app, a proptech platform, building management software, hiring tools, a marketplace and a mobile game. Each one taught me something different, and that breadth helps me spot patterns quickly and adapt to new domains.</p>' +
         '<p>Two traits shape how I work. I’m curious, so I ask questions until the problem makes sense. I also overthink, which means I’ve usually run through the edge cases and “what if” scenarios before anything reaches production.</p>' +
         '<p>When I’m not working, you’ll find me playing video games, making candles, working out or dancing Lindy Hop.</p></div>' +
-        '<div class="frame about-photo"><img src="' + A + 'about-page.png" alt="Maria Keleki" loading="lazy"></div></div>' +
+        '<div class="frame about-photo"><img src="' + A + 'about-page.png" alt="Maria Keleki"' + dim('about-page.png') + ' loading="lazy" decoding="async"></div></div>' +
         '<p class="label" style="margin-bottom:8px">work experience</p><div class="exp">' + exp + '</div>' +
         '<p class="label" style="margin:clamp(56px,8vw,96px) 0 20px">stack</p><ul class="tools">' + stack + '</ul>' + ctaBlock(false);
     },
@@ -239,6 +248,16 @@
 
   var TITLES = { home: 'Maria Keleki · Product designer', projects: 'Projects · Maria Keleki', about: 'About · Maria Keleki', contact: 'Contact · Maria Keleki' };
 
+  // every page: stagger the content in, hero parts first
+  function intro() {
+    var pieces = [];
+    Array.prototype.slice.call(app.children).forEach(function (el) {
+      if (el.classList.contains('hero')) pieces.push.apply(pieces, Array.prototype.slice.call(el.children)); else pieces.push(el);
+    });
+    pieces.forEach(function (el, i) { el.style.animationDelay = (Math.min(i, 8) * 160) + 'ms'; });
+    app.classList.add('intro');
+  }
+
   function render() {
     var r = parse();
     app.innerHTML = r.route === 'detail' ? views.detail(r.project) : views[r.route]();
@@ -248,9 +267,15 @@
       if (a.getAttribute('data-nav') === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     setMenu(false);
+    app.classList.remove('intro');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) intro();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     app.focus({ preventScroll: true });
     if (r.route === 'contact') bindForm();
+    app.querySelectorAll('.dd').forEach(function (demo) {
+      if (demo.closest('.card')) DionDemo.mount(demo, { cover: true, hover: true });
+      else DionDemo.mount(demo);
+    });
   }
 
   function setMenu(open) {
@@ -279,6 +304,41 @@
   lb.addEventListener('click', function () { lb.close(); });
   lb.addEventListener('close', function () { lbImg.removeAttribute('src'); if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true }); lbOpener = null; });
   window.addEventListener('hashchange', function () { if (lb.open) lb.close(); });
+
+  // ripple from the press point on buttons (pointer only, not cards)
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.btn');
+    if (!b || e.button) return;
+    var r = b.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    var d = 2 * Math.max(Math.hypot(x, y), Math.hypot(r.width - x, y), Math.hypot(x, r.height - y), Math.hypot(r.width - x, r.height - y));
+    var s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (x - d / 2) + 'px;top:' + (y - d / 2) + 'px';
+    s.addEventListener('animationend', function () { s.remove(); });
+    b.appendChild(s);
+  });
+
+  // card video plays while a mouse hovers the card, resets on leave
+  function cardHover(e, on) {
+    if (e.pointerType !== 'mouse' || !e.target.closest) return;
+    var c = e.target.closest('.card');
+    var d = c && c.querySelector('.dd');
+    if (!d || !d.ddSetActive || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+    d.ddSetActive(on);
+  }
+  document.addEventListener('pointerover', function (e) { cardHover(e, true); });
+  document.addEventListener('pointerout', function (e) { cardHover(e, false); });
+
+  // about photo brightens only around the cursor
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var f = e.target.closest && e.target.closest('.frame-about, .about-photo');
+    if (!f) return;
+    var r = f.getBoundingClientRect();
+    f.style.setProperty('--px', (e.clientX - r.left) + 'px');
+    f.style.setProperty('--py', (e.clientY - r.top) + 'px');
+  });
 
   // cursor spotlight, pointer devices only
   var spot = document.getElementById('spot');
