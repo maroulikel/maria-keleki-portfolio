@@ -172,13 +172,14 @@ h1, h2, h3, p { margin-top: 0; }
 .card-blurb { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
 .card-media { background: var(--surface); position: relative; min-height: 300px; overflow: hidden; }
 .card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); will-change: transform; }
+.card-media .dd { position: absolute; inset: 0; aspect-ratio: auto; transition: transform 1s var(--ease); will-change: transform; }
 .card-cta { margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
 .card-cta .u { border-bottom: 1px solid transparent; padding-bottom: 1px; transition: border-color var(--dur); }
 .card-cta .arrow { display: inline-block; transition: transform .3s var(--ease); }
 .card:focus-visible .u { border-color: var(--fg); }
 @media (hover: hover) {
   .card:hover { transform: translateY(-6px); border-color: var(--glass-line-hi); box-shadow: 0 0 0 1px rgba(255,255,255,.03), 0 24px 70px -28px rgba(255,255,255,.09), 0 0 40px -14px rgba(255,255,255,.03); }
-  .card:hover .card-media img { transform: scale(1.05); }
+  .card:hover .card-media img, .card:hover .card-media .dd { transform: scale(1.05); }
   .card:hover .u { border-color: var(--fg); }
   .card:hover .arrow { transform: translateX(6px); }
 }
@@ -267,6 +268,7 @@ html:has(.lb[open]) { overflow: hidden; }
 .approach p { margin: 0; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.4; letter-spacing: -.015em; font-weight: 500; }
 .shots { display: flex; flex-direction: column; gap: clamp(56px, 7vw, 96px); padding: clamp(80px, 11vw, 160px) 0; }
 .shots .label { margin-bottom: 16px; }
+.frame-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .shots figcaption { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 760px; }
 .shots figure { margin: 0; }
 .next { padding: 0 0 clamp(64px, 9vw, 120px); }
@@ -366,8 +368,7 @@ form { display: flex; flex-direction: column; gap: 20px; }
 
 /* dion demo: two looping phones, laid out in the pixel space of the original hero image (2026 x 1260) */
 .dd {
-  --dd-bg: #101111; --dd-rim: #454545; --dd-body: #010101; --dd-cue: rgba(255,255,255,.18); --dd-cue-line: rgba(255,255,255,.9);
-  --dd-ink: #f8f9fa; --dd-ink-2: rgba(255,255,255,.8); --dd-ink-3: #adb5bd;
+  --dd-bg: #101111; --dd-rim: #454545; --dd-body: #010101;
   position: relative; aspect-ratio: 2026 / 1260; overflow: hidden; background: var(--dd-bg); --k: .3;
 }
 .dd-stage { position: absolute; top: 0; left: 0; width: 2026px; height: 1260px; transform-origin: 0 0; transform: scale(var(--k)); }
@@ -381,26 +382,13 @@ form { display: flex; flex-direction: column; gap: 20px; }
   position: absolute; top: 220px; box-sizing: border-box; width: 400px; height: 820px; padding: 20px; border-radius: 68px;
   background: var(--dd-body); box-shadow: inset 0 0 0 1.5px var(--dd-rim), inset 0 0 0 6px #1c1c1c, 0 30px 70px rgba(0,0,0,.45);
 }
-.dd-l { left: 577px; } .dd-r { left: 1049px; }
+.dd-l { left: 542px; } .dd-r { left: 1084px; }
+.dd-phone { transform: scale(1.15); }
 .dd-screen { position: relative; width: 360px; height: 779px; border-radius: 46px; overflow: hidden; background: var(--dd-body); }
 .scr { position: absolute; top: 0; left: 0; width: 390px; height: 844px; transform: scale(.9231); transform-origin: 0 0; overflow: hidden; border-radius: 50px; background: var(--dd-bg); }
 .dd .scr img { display: block; max-width: none; width: auto; height: auto; user-select: none; }
-.dd .dd-fill { position: absolute; top: 0; left: 0; width: 390px; }
 .dd-notch { position: absolute; top: 0; left: 50%; width: 160px; height: 32px; margin-left: -80px; border-radius: 0 0 22px 22px; background: var(--dd-body); z-index: 9; }
-.dd-tap { position: absolute; top: 0; left: 0; width: 44px; height: 44px; opacity: 0; z-index: 10; pointer-events: none; }
-.dd-tap i { display: block; width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; background: var(--dd-cue); border: 1.5px solid var(--dd-cue-line); }
-.scr > b { position: absolute; width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--dd-cue-line); z-index: 10; pointer-events: none; }
 
-/* left: exported prototype video */
+/* exported prototype videos */
 .dd .dd-video { position: absolute; top: 0; left: 0; width: 390px; height: 844px; object-fit: cover; }
 
-/* right: send a drink */
-.dd-under { position: absolute; inset: 0; }
-.dd-dim { position: absolute; top: 0; left: 0; opacity: 0; clip-path: inset(0 0 592px 0); }
-.dd-sheet { position: absolute; top: 0; left: 0; transform: translateY(592px); clip-path: inset(252px 0 0 0); }
-.dd-dimcard, .dd-ring { position: absolute; left: 24px; width: 342px; height: 108px; border-radius: 28px; opacity: 0; }
-.dd-dimcard { top: 438px; background: rgba(20,20,20,.55); box-shadow: 0 0 0 4px rgba(34,34,34,.75); }
-.dd-ring { top: 558px; border: 2px solid rgba(255,255,255,.92); }
-.dd-veil { position: absolute; inset: 0; background: rgba(0,0,0,.4); opacity: 0; }
-.dd-checkout { position: absolute; inset: 0; transform: translateX(100%); background: #fff; box-shadow: -10px 0 30px rgba(0,0,0,.25); }
-.dd .dd-checkout img { width: 344px; height: 844px; margin: 0 23px; }

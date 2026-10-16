@@ -106,14 +106,18 @@
   function kicker(p) { return '<p class="label eyebrow-up">' + esc(p.type) + ' — ' + esc(p.name) + ' · ' + esc(p.year) + '</p>'; }
   var cta = '<span class="card-cta"><span class="u">View project</span><span class="arrow" aria-hidden="true">→</span></span>';
 
+  // the Dion card shows the same two-phone demo as its project page, playing only while hovered
+  function cardMedia(p) {
+    return p.slug === 'dion' ? DionDemo.html() : '<img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens" loading="lazy">';
+  }
   function cardWide(p) {
     return '<a class="card" href="#/work/' + p.slug + '"><div class="card-body">' + kicker(p) +
       '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3><p class="card-blurb">' + esc(p.blurb) + '</p>' +
       '<div class="chips">' + badges(p) + '</div>' + cta + '</div>' +
-      '<div class="card-media"><img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens" loading="lazy"></div></a>';
+      '<div class="card-media">' + cardMedia(p) + '</div></a>';
   }
   function cardSmall(p) {
-    return '<a class="card card-sm" href="#/work/' + p.slug + '"><div class="card-media"><img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens" loading="lazy"></div>' +
+    return '<a class="card card-sm" href="#/work/' + p.slug + '"><div class="card-media">' + cardMedia(p) + '</div>' +
       '<div class="card-body">' + kicker(p) + '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3>' + cta + '</div></a>';
   }
 
@@ -161,6 +165,7 @@
         '<section class="d-head"><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></section>' +
         '<div class="meta">' + meta + '</div>' +
         '<div class="frame">' + (p.slug === 'dion' ? DionDemo.html() : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
+        (p.slug === 'dion' ? '<p class="frame-note">Both videos were created by me in Figma, using its AI agent for motion design.</p>' : '') +
         '<div class="two"><div><p class="label">problem</p>' + paras(p.problem, 't-body') + '</div><div><p class="label">solution</p>' + paras(p.solution, 't-body') + '</div></div>' +
         '<div class="approach"><p>' + esc(p.approach) + '</p></div>' +
         '<div class="two wide-gap"><div>' + paras(p.story, 't-soft') + '</div><div class="frame">' + zoomImg(p.photo, p.name, true) + '</div></div>' +
@@ -263,8 +268,10 @@
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     app.focus({ preventScroll: true });
     if (r.route === 'contact') bindForm();
-    var demo = app.querySelector('.dd');
-    if (demo) DionDemo.mount(demo);
+    app.querySelectorAll('.dd').forEach(function (demo) {
+      if (demo.closest('.card')) DionDemo.mount(demo, { cover: true, hover: true });
+      else DionDemo.mount(demo);
+    });
   }
 
   function setMenu(open) {
@@ -307,6 +314,17 @@
     s.addEventListener('animationend', function () { s.remove(); });
     b.appendChild(s);
   });
+
+  // card video plays while a mouse hovers the card, resets on leave
+  function cardHover(e, on) {
+    if (e.pointerType !== 'mouse' || !e.target.closest) return;
+    var c = e.target.closest('.card');
+    var d = c && c.querySelector('.dd');
+    if (!d || !d.ddSetActive || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+    d.ddSetActive(on);
+  }
+  document.addEventListener('pointerover', function (e) { cardHover(e, true); });
+  document.addEventListener('pointerout', function (e) { cardHover(e, false); });
 
   // about photo brightens only around the cursor
   document.addEventListener('pointermove', function (e) {
