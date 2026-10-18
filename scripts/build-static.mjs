@@ -78,9 +78,10 @@ function article(p) {
     (has(p.problem) ? section('problem', 'Problem', paras(p.problem, 't-body')) : '') +
     (has(p.roleText) ? section('role', 'Role & team', paras(p.roleText, 't-body')) : '') +
     approach +
-    (has(p.decisions) ? section('decisions', 'Key decisions', p.decisions.map((d) => `<div class="decision"><h3>${esc(d[0])}</h3>${paras(d[1], 't-body')}</div>`).join('')) : '') +
     (has(p.challenge) ? section('challenge', 'Challenge', paras(p.challenge, 't-body')) : '') +
-    solution + results +
+    solution +
+    (has(p.decisions) ? section('decisions', 'Key decisions', p.decisions.map((d) => `<div class="decision"><h3>${esc(d[0])}</h3>${paras(d[1], 't-body')}</div>`).join('')) : '') +
+    results +
     (has(p.nextSteps) ? section('next-steps', p.nextStepsTitle || 'Next steps', paras(p.nextSteps, 't-body')) : '') +
     `<section class="next"><p class="label">next project</p><p class="t-lead"><a href="/work/${next.slug}">${esc(next.name)}</a>: ${esc(next.headline)}</p></section>`;
 }

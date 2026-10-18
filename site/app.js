@@ -130,9 +130,9 @@
         '<div class="frame">' + (p.slug === 'dion' ? DionDemo.html() : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
         (p.slug === 'dion' ? '<p class="frame-note">Both videos were created by me in Figma, using its AI agent for motion design.</p>' : '') +
         (has(p.problem) ? section('problem', 'Problem', paras(p.problem, 't-body')) : '') +
-        role + approach + decisions +
+        role + approach +
         (has(p.challenge) ? section('challenge', 'Challenge', paras(p.challenge, 't-body')) : '') +
-        solutionHtml(p) + results +
+        solutionHtml(p) + decisions + results +
         (has(p.nextSteps) ? section('next-steps', p.nextStepsTitle || 'Next steps', paras(p.nextSteps, 't-body')) : '') +
         '<section class="next"><p class="label">next project</p><div class="stack">' + cardWide(next) + '</div></section>' +
         '<section class="also"><p class="label">see also</p><div class="also-grid">' + also + '</div></section>';
