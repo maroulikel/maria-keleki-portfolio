@@ -277,7 +277,6 @@ html:has(.lb[open]) { overflow: hidden; }
 .t-body strong, .t-lead strong, .t-soft strong, .steps strong { color: var(--fg); font-weight: 600; }
 .decision { padding: 24px 0; border-top: 1px solid var(--border); }
 .decision:first-child { border-top: 0; padding-top: 0; }
-.decision:last-child { border-bottom: 1px solid var(--border); }
 .decision h3 { margin: 0 0 12px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .decision .t-body:last-child { margin-bottom: 0; }
 .frame-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
