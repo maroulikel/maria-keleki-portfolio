@@ -1,79 +1,89 @@
 (function () {
   'use strict';
 
+  // Case study data. Optional fields (team, stats, approach, states, results, context, nextSteps) render only when present.
+  // stats: [value, label, scopeTag?]; a scopeTag marks a company-level figure rather than a result of the design work.
   var PROJECTS = [
     { slug: 'dion', name: 'Dion', year: '2024-2026', cat: 'Product & Design', tl: '2 years', tools: 'Figma, UXcam, Mixpanel, Notion', img: 'dion-1.png', photo: 'dion-2.png',
-      type: 'iOS app', role: 'Product & Founding Designer',
+      photoAlt: 'Dion Black membership screen on a phone, standing on dark rock',
+      type: 'iOS app', role: 'Product & Founding Designer', team: 'Founders, engineers, 2 junior designers',
       headline: 'A drink that turns into a real-world connection',
       blurb: 'Members send a prepaid drink or experience, and the recipient redeems it at a partner venue, on their own terms. From zero to 30k+ applications and 50k+ drinks sent across 5 cities in under 2 years.',
       desc: 'Dion turns a simple gesture, sending a drink, into a real-world connection.',
+      stats: [['30k+', 'applications'], ['10k+', 'approved, active members'], ['50k+', 'drinks sent'], ['5', 'cities']],
       problem: ['Modern social platforms are built for engagement, not connection. They optimise for volume, more follows, more messages, more notifications, while meaningful relationships become harder to form.', 'The gap between online interaction and real-life connection keeps growing, and nothing in the market was designed to close it.'],
-      solution: ['Dion bridges the digital and physical.', 'Dion members discover people, send a prepaid drink or experience, and the recipient redeems it at a partner venue, on their own terms, in their own time.', 'A single gesture that moves a conversation off a screen and into the real world, making connection feel intentional rather than algorithmic.'],
-      approach: 'Instead of likes, swipes, or DMs, users initiate connections by sending a prepaid gesture — a drink, a coffee, a curated experience. The recipient redeems it at any participating venue, whenever they choose. It’s a new social primitive: one that requires a small act of generosity to start a conversation, without the pressure of a planned meetup.',
-      story: ['I joined Dion in July 2024. One month later, the first MVP was live.', 'We launched in Dubai, leaning into its hospitality culture and high density of early adopters. Traction came fast. Expansion followed — New York, Miami, Los Angeles, Mexico City.', 'I led Product and Design, working directly with the founders to define what the experience should be and how it should feel. I set direction for a team of engineers, mentored two junior designers, and made the calls that shaped the core product, often with limited data and tight timelines.', 'We built around real user behaviour. Features were tested, questioned, and cut if they didn’t earn their place. It was the most demanding work of my career and the most rewarding.'],
-      highlight: ['From zero to 30k+ applications, 10k+ approved and active members, and 50k+ drinks sent, across 5 cities in under 2 years.', 'The idea and traction was compelling enough to back: $2M raised at a $20M valuation in summer 2025.'],
+      roleText: ['I joined Dion in July 2024. One month later, the first MVP was live.', 'We launched in Dubai, leaning into its hospitality culture and high density of early adopters. Traction came fast. Expansion followed — New York, Miami, Los Angeles, Mexico City.', 'I led Product and Design, working directly with the founders to define what the experience should be and how it should feel. I set direction for a team of engineers, mentored two junior designers, and made the calls that shaped the core product, often with limited data and tight timelines.'],
+      approach: ['We built around real user behaviour. Features were tested, questioned, and cut if they didn’t earn their place.'],
       challenge: ['Leading product in a fast-moving startup means making consequential decisions before the picture is clear.', 'Prioritising the right features, aligning engineering around a shifting roadmap, and keeping quality high under pressure, all at the same time.', 'Add to that mentoring two junior designers who needed real guidance, not just oversight, and every week demanded something different.'],
-      shots: [['dion-3.png', 'Drinks Tab: Pending drinks awaiting acceptance & drinks ready to enjoy & Drink details screen.'], ['dion-4.png', 'Map discovery and user profile.'], ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.']] },
+      solution: ['Dion bridges the digital and physical.', 'Dion members discover people, send a prepaid drink or experience, and the recipient redeems it at a partner venue, on their own terms, in their own time.', 'Instead of likes, swipes, or DMs, users initiate connections by sending a prepaid gesture. It’s a new social primitive: one that requires a small act of generosity to start a conversation, without the pressure of a planned meetup.'],
+      shots: [['dion-3.png', 'Drinks Tab: Pending drinks awaiting acceptance & drinks ready to enjoy & Drink details screen.'], ['dion-4.png', 'Map discovery and user profile.'], ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.']],
+      results: ['From zero to 30k+ applications, 10k+ approved and active members, and 50k+ drinks sent, across 5 cities in under 2 years.'],
+      context: ['The idea and traction was compelling enough to back: $2M raised at a $20M valuation in summer 2025.'] },
     { slug: 'moving-doors', name: 'Mooving Doors', year: '2026', cat: 'Product Design', tl: '3 months', tools: 'Figma', img: 'moving-doors-1.png', photo: 'moving-doors-2.jpg',
+      photoAlt: 'My Stays screen of the Mooving Doors app on a phone',
       type: 'Web app', role: 'Product Designer',
       headline: 'One place for everything about your stay',
       blurb: 'A tenant web app for furnished apartment stays: booking details, access info, payments and requests, from the day before move-in to check-out.',
       desc: 'The Mooving Doors Tenants’ app gives tenants one place to manage their stay, from move-in details to payments and requests.',
       problem: ['A stay involves a lot of small, time-sensitive information: when to arrive, how to get in, what is due and when. Tenants end up searching through emails and messages to find it.', 'Each question to the support team costs time on both sides, especially around move-in day.'],
-      solution: ['A tenant web app built around the stay itself. The home screen changes with where you are in the stay, from moving in soon to now staying to ending soon.', 'Access details, Wi-Fi, booking details, a payment timeline and requests for issues or extensions all sit one tap away.'],
-      approach: 'The My Stays screen adapts to the moment. The day before move-in it leads with check-in and access details. During the stay it surfaces the next payment and the actions tenants reach for most, like reporting an issue or requesting an extension. Past stays stay available once the stay is over.',
-      story: ['I designed the Mooving Doors Tenants’ app in Figma, covering the full set of states a stay moves through.', 'Each state has its own screens: pre-move-in, 24 hours before, now staying, ending soon and past stays, plus the empty states in between.', 'Payments got the same care. Tenants can see the balance, the full payment timeline and choose how to pay, with clear labels for what is paid, due now and upcoming.'],
-      highlight: ['A complete tenant experience designed end to end, from booking details and access information to payments and requests.', 'Case study details are being added.'],
+      roleText: ['I designed the Mooving Doors Tenants’ app in Figma, covering the full set of states a stay moves through.', 'Each state has its own screens: pre-move-in, 24 hours before, now staying, ending soon and past stays, plus the empty states in between.'],
+      approach: ['The My Stays screen adapts to the moment. The day before move-in it leads with check-in and access details. During the stay it surfaces the next payment and the actions tenants reach for most, like reporting an issue or requesting an extension. Past stays stay available once the stay is over.'],
       challenge: ['The same screen has to work for someone who has not moved in yet and for someone halfway through a long stay.', 'The challenge was deciding what to show first in each state, so tenants find what they need without searching.'],
-      shots: [['moving-doors-3.png', 'My Stays before move-in, and booking details.'], ['moving-doors-4.png', 'Payment timeline and balance.']] },
+      solution: ['A tenant web app built around the stay itself. The home screen changes with where you are in the stay, from moving in soon to now staying to ending soon.', 'Access details, Wi-Fi, booking details, a payment timeline and requests for issues or extensions all sit one tap away.', 'Payments got the same care. Tenants can see the balance, the full payment timeline and choose how to pay, with clear labels for what is paid, due now and upcoming.'],
+      shots: [['moving-doors-3.png', 'My Stays before move-in, and booking details.'], ['moving-doors-4.png', 'Payment timeline and balance.']],
+      results: ['A complete tenant experience designed end to end, from booking details and access information to payments and requests.', 'Case study details are being added.'] },
     { slug: 'prosperty', name: 'Prosperty', year: '2024', cat: 'UI/UX', tl: '2 months', tools: 'Figma', img: 'prosperty-1.png', photo: 'prosperty-2.jpg',
-      type: 'Web', role: 'UI/UX Designer',
+      photoAlt: 'Prosperty marketability reporting start page on a tablet',
+      type: 'Web', role: 'UI/UX Designer', team: 'Prosperty’s product team',
       headline: 'Transparency and data for real estate in Greece and Cyprus',
       blurb: 'Users enter a location or property and get a tailored marketability report in seconds. A two-month contract designing the full flow, from the input page to the results.',
       desc: 'Prosperty is bringing transparency and data to one of the most opaque markets in Greece and Cyprus: real estate.',
       problem: ['Buying property in Greece is a leap of faith. Data on neighbourhoods, market trends, and pricing is scattered, unreliable, or simply unavailable.', 'Without clear information, prospective buyers, local and international, stall, second-guess, and often walk away from purchases they would have otherwise made.'],
-      solution: ['A dynamic investment insights tool where users input their requirements or a specific property they’re interested in, and instantly get a detailed picture of the area, demographics, market highlights, pricing trends, and more. Clear, accessible data that turns uncertainty into confidence.'],
-      approach: 'Users enter a location or property details and receive a tailored marketability report, covering everything from demographic breakdowns and land use to price per square metre by floor and property type. The kind of data that used to require a broker, a consultant, and weeks of back-and-forth, now available in seconds.',
-      story: ['A two-month contract, June to July 2024, working directly with Prosperty’s product team to design a new feature from end to end.', 'I designed the full flow, from the input page where users define their search, to the results experience where complex market data becomes something anyone can read and act on.', 'The work required balancing depth with clarity: the data was rich, the interface had to make it feel effortless.'],
-      highlight: ['A two-month contract, for a platform that manages over €900M in active property portfolio and serves 500,000+ monthly users — one of Greece’s most funded proptech companies with €9.9M raised.'],
+      roleText: ['A two-month contract, June to July 2024, working directly with Prosperty’s product team to design a new feature from end to end.', 'I designed the full flow, from the input page where users define their search, to the results experience where complex market data becomes something anyone can read and act on.'],
       challenge: ['Data visualisation is hard to get right. Too much and it overwhelms; too little and it loses credibility.', 'The challenge was designing a results page dense enough to be genuinely useful for investment decisions, without requiring users to already understand the market to interpret it.'],
-      shots: [['prosperty-3.png', 'Marketability report output'], ['prosperty-4.png', 'Marketability reporting input']] },
+      solution: ['A dynamic investment insights tool where users input their requirements or a specific property they’re interested in, and instantly get a detailed picture of the area, demographics, market highlights, pricing trends, and more. Clear, accessible data that turns uncertainty into confidence.', 'Users enter a location or property details and receive a tailored marketability report, covering everything from demographic breakdowns and land use to price per square metre by floor and property type. The kind of data that used to require a broker, a consultant, and weeks of back-and-forth, now available in seconds.'],
+      shots: [['prosperty-3.png', 'Marketability report output'], ['prosperty-4.png', 'Marketability reporting input']],
+      context: ['A two-month contract, for a platform that manages over €900M in active property portfolio and serves 500,000+ monthly users — one of Greece’s most funded proptech companies with €9.9M raised.'] },
     { slug: 'billys', name: 'Billys', year: '2022-2024', cat: 'Product & Design', tl: '2 years', tools: 'Figma, ClickUp, Hotjar', img: 'billys-1.png', photo: 'billys-2.jpg',
-      type: 'Web', role: 'Founding Product Designer',
+      photoAlt: 'Billys website on a tablet leaning against a stone wall',
+      type: 'Web', role: 'Founding Product Designer', team: 'CEO and CPO',
       headline: 'Greek building management, out of the paperwork era',
       blurb: 'Shared expenses, digital payments, building communications and financial reporting in one place. From MVP to a fully revamped production platform in under a year.',
       desc: 'Billys brings Greek building management out of the paperwork era and into one digital platform.',
+      stats: [['Under 1 year', 'from MVP to revamped platform']],
       problem: ['Building management in Greece still runs on cash, paperwork, and in-person visits. Property managers are buried in time-consuming processes, manual money handling, and legal obligations, so most hand it off to management companies that are expensive and offer zero transparency to everyone involved: managers, owners, and tenants alike.'],
-      solution: ['Billys centralises everything: shared expenses, digital payments, building communications, and financial reporting, all in one place.', 'It removes the manual back-and-forth between managers and tenants, replacing it with automated workflows and full transparency for everyone involved.'],
-      approach: 'Billys gives every building its own digital space. Managers log expenses, send notifications, and collect payments in one place. Owners track exactly where their money goes. Tenants receive their charges digitally and pay without showing up in person. No middleman required.',
-      story: ['I joined Billys in August 2022 as the founding product designer, working directly with the CEO and CPO to take the platform from a rough MVP to something production-ready.', 'I ran user interviews and ongoing feedback sessions to keep every design decision grounded in real behaviour, not assumptions. To kick off the full platform revamp, I led usability tests that shaped the direction early, then used Hotjar recordings and heatmaps post-launch to validate what was working and catch what wasn’t.', 'Beyond design execution, I contributed to product strategy and roadmap prioritisation, helping the team focus on what actually mattered to managers, owners, and tenants.'],
-      highlight: ['From MVP to a fully revamped production platform in under a year, designed around how Greek property managers actually work.', 'During that time, Billys raised €805k in its first funding round, expanded to Cyprus, and grew to thousands of properties on the platform. Total funding has since surpassed €3M.'],
+      roleText: ['I joined Billys in August 2022 as the founding product designer, working directly with the CEO and CPO to take the platform from a rough MVP to something production-ready.', 'Beyond design execution, I contributed to product strategy and roadmap prioritisation, helping the team focus on what actually mattered to managers, owners, and tenants.'],
+      approach: [['User interviews', 'I ran user interviews and ongoing feedback sessions to keep every design decision grounded in real behaviour, not assumptions.'], ['Usability tests', 'To kick off the full platform revamp, I led usability tests that shaped the direction early.'], ['Hotjar', 'Post-launch, Hotjar recordings and heatmaps validated what was working and caught what wasn’t.']],
       challenge: ['Building for a market where the status quo is deeply entrenched, cash, paper, and distrust of digital tools, meant the product had to earn trust before it could change behaviour.', 'Every feature had to be simpler than the manual process it replaced, or it wouldn’t get used.'],
-      shots: [['billys-3.png', 'Building details and shared expenses issued.']] },
+      solution: ['Billys centralises everything: shared expenses, digital payments, building communications, and financial reporting, all in one place.', 'It removes the manual back-and-forth between managers and tenants, replacing it with automated workflows and full transparency for everyone involved.', 'Every building gets its own digital space. Managers log expenses, send notifications, and collect payments in one place. Owners track exactly where their money goes. Tenants receive their charges digitally and pay without showing up in person. No middleman required.'],
+      shots: [['billys-3.png', 'Building details and shared expenses issued.']],
+      results: ['From MVP to a fully revamped production platform in under a year, designed around how Greek property managers actually work.'],
+      context: ['During that time, Billys raised €805k in its first funding round, expanded to Cyprus, and grew to thousands of properties on the platform. Total funding has since surpassed €3M.'] },
     { slug: 'workable', name: 'Workable', year: '2022', cat: 'Product Design', tl: '6 months', tools: 'Figma, Jira, Usertesting.com', img: 'workable-1.png', photo: 'workable-2.jpg',
+      photoAlt: 'Workable mobile job description editor on a phone beside a laptop',
       type: 'Android & iOS apps', role: 'Product Designer',
       headline: 'Job post creation, now on mobile',
       blurb: 'The end-to-end mobile experience for creating, editing and publishing job posts on iOS and Android, previously desktop-only. Validated with unmoderated usability tests before it shipped.',
       desc: 'Workable streamlines hiring for companies worldwide. Job post creation intro & ai suggested content.',
       problem: ['Recruiters don’t sit at a desk all day. But creating and editing job posts on Workable was desktop-only and users had been asking for mobile access for a long time.', 'The functionality simply didn’t exist in the app yet.'],
-      solution: ['We built the end-to-end mobile experience for job post creation on iOS and Android, bringing a previously desktop-only workflow fully into the app.', 'Recruiters could now create, edit, and publish job posts from anywhere, without breaking their flow.'],
-      approach: 'The feature mirrors the full desktop capability, (title, description, requirements, screening questions) rebuilt for a native mobile experience. Every interaction was designed for speed and clarity, knowing recruiters would use it in moments between other tasks, not at a desk with full focus.',
-      story: ['I joined Workable in January 2022 as the dedicated product designer for the native mobile apps on iOS and Android.', 'The job post creation project was the centrepiece of my time there, taking a core recruiter workflow that had never existed on mobile and designing it from scratch.', 'I ran unmoderated usability tests via UserTesting.com to validate the flow before it shipped, using real user behaviour to guide iterations rather than assumptions.'],
-      highlight: ['Designing for a platform trusted by 30,000+ companies across 100+ countries, with $85M raised and $69.5M in annual revenue and bringing one of its most-used workflows to mobile for the first time.'],
+      roleText: ['I joined Workable in January 2022 as the dedicated product designer for the native mobile apps on iOS and Android.', 'The job post creation project was the centrepiece of my time there, taking a core recruiter workflow that had never existed on mobile and designing it from scratch.'],
+      approach: ['I ran unmoderated usability tests via UserTesting.com to validate the flow before it shipped, using real user behaviour to guide iterations rather than assumptions.'],
       challenge: ['Translating a complex, form-heavy desktop workflow into a native mobile experience without losing functionality or overwhelming the user.', 'The job post creation flow had a lot of fields — the challenge was making it feel effortless on a small screen, for someone already in the middle of their day.', 'All of this within an established design system that had to be respected, not reinvented.'],
-      shots: [['workable-3.png', 'Text editor'], ['workable-4.png', 'Job post creation, publish status.']] },
+      solution: ['We built the end-to-end mobile experience for job post creation on iOS and Android, bringing a previously desktop-only workflow fully into the app.', 'Recruiters could now create, edit, and publish job posts from anywhere, without breaking their flow.', 'The feature mirrors the full desktop capability, (title, description, requirements, screening questions) rebuilt for a native mobile experience. Every interaction was designed for speed and clarity, knowing recruiters would use it in moments between other tasks, not at a desk with full focus.'],
+      shots: [['workable-3.png', 'Text editor'], ['workable-4.png', 'Job post creation, publish status.']],
+      context: ['Designing for a platform trusted by 30,000+ companies across 100+ countries, with $85M raised and $69.5M in annual revenue and bringing one of its most-used workflows to mobile for the first time.'] },
     { slug: 'skroutz', name: 'Skroutz', year: '2020-2021', cat: 'Product Design', tl: '2 years', tools: 'Figma, Sketch, Hotjar', img: 'skroutz-1.png', photo: 'skroutz-2.jpg',
-      type: 'Web', role: 'Product Designer',
+      photoAlt: 'Skroutz mobile app on a phone beside a laptop',
+      type: 'Web', role: 'Product Designer', team: 'Core Product, then Partners Product team',
       headline: 'Greece’s #1 marketplace, open to small shops',
       blurb: 'A manual product upload flow within the Skroutz Partners platform, for merchants without technical resources. In 2020, 4,000 new stores joined and order volume tripled.',
       desc: 'Skroutz opened Greece’s #1 marketplace to thousands of small shops for the first time.',
       problem: ['Skroutz had been running its marketplace for years, but joining required technical know-how, XML feeds, organised product catalogues, digital infrastructure.', 'When Covid hit and physical retail shut down, thousands of small and medium shops needed to get online fast. The existing tools weren’t built for them.'],
-      solution: ['We built a manual product upload flow within the Skroutz Partners platform, giving merchants without technical resources a way to add and manage their products themselves.', 'Search Skroutz’s existing catalogue to match your product, fill in your price and availability, and you’re live. If the product doesn’t exist yet, create it from scratch through a guided step-by-step flow.'],
-      approach: 'Merchants search the Skroutz catalogue by product name, MPN, EAN, or ISBN. If it exists, they simply select it and add their shop-specific details — availability, price, quantity. If it doesn’t, a three-step creation flow guides them through category, product information, and pricing. No spreadsheets, no integrations, no technical knowledge required.',
-      story: ['I joined Skroutz in March 2020 on the Core Product team, working on a mix of product features and a lot of design maintenance work, the unglamorous but necessary kind that keeps a large product consistent.', 'My love for Figma made me a natural fit when the team decided to migrate from Sketch, including rebuilding the design system from the ground up in Figma.', 'A few months later I moved to the Partners Product team, the merchant-facing platform shops use to manage their catalogues and orders. Having spent time on the consumer side first gave me a clearer sense of how the two connect and that context stayed with me when I started working on the manual upload project.'],
-      highlight: ['In 2020, 4,000 new stores joined Skroutz and order volume tripled, many of them getting online for the first time.', 'The manual upload flow we built was a key part of making that possible, on a platform whose GMV grew nearly 50% during the pandemic.'],
+      roleText: ['I joined Skroutz in March 2020 on the Core Product team, working on a mix of product features and a lot of design maintenance work, the unglamorous but necessary kind that keeps a large product consistent.', 'A few months later I moved to the Partners Product team, the merchant-facing platform shops use to manage their catalogues and orders, where I worked on the manual upload project.'],
       challenge: ['Every product category on Skroutz has its own unique attributes and logic. A coffee machine and a pair of running shoes have almost nothing in common.', 'Designing one upload flow that felt simple and guided regardless of what you were selling, without losing the flexibility each category needed, required careful thinking about structure, progressive disclosure, and category-specific logic.'],
-      shots: [['skroutz-3.png', 'Manual product creation flow.'], ['skroutz-4.png', 'Product added successfully.']] }
+      solution: ['We built a manual product upload flow within the Skroutz Partners platform, giving merchants without technical resources a way to add and manage their products themselves.', 'Merchants search the Skroutz catalogue by product name, MPN, EAN, or ISBN. If it exists, they simply select it and add their shop-specific details — availability, price, quantity. If it doesn’t, a three-step creation flow guides them through category, product information, and pricing. No spreadsheets, no integrations, no technical knowledge required.'],
+      shots: [['skroutz-3.png', 'Manual product creation flow.'], ['skroutz-4.png', 'Product added successfully.']],
+      context: ['In 2020, 4,000 new stores joined Skroutz and order volume tripled, many of them getting online for the first time.', 'The manual upload flow we built was a key part of making that possible, on a platform whose GMV grew nearly 50% during the pandemic.'] }
   ];
 
   var CLIENTS = [
@@ -133,6 +143,35 @@
     return '<section class="cta' + (noRule ? ' no-rule' : '') + '"><p class="label">say hello</p><h2>Always happy to connect, exchange ideas, or just talk design.</h2><a class="btn btn-ghost btn-sm" href="#/contact">contact me</a></section>';
   };
 
+  // case study building blocks: each one returns '' when it has nothing to show
+  function has(list) { return !!(list && list.length); }
+  function section(id, title, body) {
+    return '<section class="sec" aria-labelledby="s-' + id + '"><h2 id="s-' + id + '">' + esc(title) + '</h2><div class="sec-body">' + body + '</div></section>';
+  }
+  // approach items: plain strings are paragraphs, [title, text] pairs are numbered steps
+  function stepsHtml(items) {
+    var text = items.filter(function (t) { return typeof t === 'string'; });
+    var steps = items.filter(function (t) { return typeof t !== 'string'; });
+    return paras(text, 't-body') + (steps.length ? '<ol class="steps">' + steps.map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>' : '');
+  }
+  function statesHtml(states) {
+    return has(states) ? '<ol class="states" aria-label="Stay states">' + states.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '';
+  }
+  // the solution text sits beside its mockups, sticky on wide screens
+  function solutionHtml(p) {
+    if (!has(p.solution)) return '';
+    var shots = has(p.shots) ? '<div class="sol-shots">' + p.shots.map(function (s) {
+      return '<figure><div class="frame">' + zoomImg(s[0], s[1], true) + '</div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
+    }).join('') + '</div>' : '';
+    return '<section class="sec-solution' + (shots ? '' : ' solo') + '" aria-labelledby="s-solution"><div class="sol-text"><h2 id="s-solution">Solution</h2>' + paras(p.solution, 't-body') + '</div>' + shots + '</section>';
+  }
+  // design results first; company figures sit in a separate, labelled context block
+  function resultsHtml(p) {
+    var ctx = has(p.context) ? '<div class="ctx"><p class="label">' + esc(p.contextLabel || 'company context') + '</p>' + paras(p.context, 't-soft') + '</div>' : '';
+    if (has(p.results)) return section('results', p.resultsTitle || 'Results & impact', paras(p.results, 't-lead') + ctx);
+    return ctx ? section('context', 'Company context', paras(p.context, 't-soft')) : '';
+  }
+
   var views = {
     home: function () {
       return '<section class="hero"><div class="chips"><span class="chip">mobile apps</span><span class="chip">SaaS products</span><span class="chip">user research</span><span class="chip">user testing</span><span class="chip">data-informed designs</span></div>' +
@@ -160,21 +199,24 @@
     detail: function (p) {
       var i = PROJECTS.indexOf(p);
       var next = PROJECTS[(i + 1) % PROJECTS.length];
-      var meta = [['year', p.year], ['timeframe', p.tl], ['tools', p.tools], ['category', p.cat]].map(function (m) { return '<div><span class="label">' + m[0] + '</span><span>' + esc(m[1]) + '</span></div>'; }).join('');
-      var shots = p.shots.map(function (s, n) {
-        return '<figure><p class="label">0' + (n + 1) + '</p><div class="frame">' + zoomImg(s[0], s[1], true) + '</div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
-      }).join('');
+      var meta = [['year', p.year], ['timeframe', p.tl], ['role', p.role], ['team', p.team], ['tools', p.tools], ['category', p.cat]].filter(function (m) { return m[1]; }).map(function (m) { return '<div><span class="label">' + m[0] + '</span><span>' + esc(m[1]) + '</span></div>'; }).join('');
+      var stats = has(p.stats) ? '<ul class="stats" aria-label="Key numbers">' + p.stats.map(function (s) {
+        return '<li class="stat' + (s[2] ? ' stat-ctx' : '') + '"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span>' + (s[2] ? '<small>' + esc(s[2]) + '</small>' : '') + '</li>';
+      }).join('') + '</ul>' : '';
       var also = PROJECTS.filter(function (o) { return o !== p; }).map(function (o) { return '<a href="#/work/' + o.slug + '"><b>' + esc(o.name) + '</b><span>' + esc(o.cat) + '</span></a>'; }).join('');
+      var role = has(p.roleText) ? section('role', 'Role & team', '<div class="role-grid"><div>' + paras(p.roleText, 't-body') + '</div><div class="frame">' + zoomImg(p.photo, p.photoAlt || p.name, true) + '</div></div>') : '';
+      var approach = has(p.approach) || has(p.states) ? section('approach', 'Approach', stepsHtml(p.approach || []) + statesHtml(p.states)) : '';
+      var results = resultsHtml(p);
       return '<a class="back" href="#/projects">← projects</a>' +
-        '<section class="d-head"><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></section>' +
+        '<header class="d-head">' + kicker(p) + '<h1>' + esc(p.headline) + '</h1><p>' + esc(p.desc) + '</p>' + stats + '</header>' +
         '<div class="meta">' + meta + '</div>' +
         '<div class="frame">' + (p.slug === 'dion' ? DionDemo.html() : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
         (p.slug === 'dion' ? '<p class="frame-note">Both videos were created by me in Figma, using its AI agent for motion design.</p>' : '') +
-        '<div class="two"><div><p class="label">problem</p>' + paras(p.problem, 't-body') + '</div><div><p class="label">solution</p>' + paras(p.solution, 't-body') + '</div></div>' +
-        '<div class="approach"><p>' + esc(p.approach) + '</p></div>' +
-        '<div class="two wide-gap"><div>' + paras(p.story, 't-soft') + '</div><div class="frame">' + zoomImg(p.photo, p.name, true) + '</div></div>' +
-        '<div class="two wide-gap"><div><p class="label">highlight</p>' + paras(p.highlight, 't-lead') + '</div><div><p class="label">the challenge</p>' + paras(p.challenge, 't-soft') + '</div></div>' +
-        '<div class="shots">' + shots + '</div>' +
+        (has(p.problem) ? section('problem', 'Problem', paras(p.problem, 't-body')) : '') +
+        role + approach +
+        (has(p.challenge) ? section('challenge', 'Challenge', paras(p.challenge, 't-body')) : '') +
+        solutionHtml(p) + results +
+        (has(p.nextSteps) ? section('next-steps', 'Next steps', paras(p.nextSteps, 't-body')) : '') +
         '<section class="next"><p class="label">next project</p><div class="stack">' + cardWide(next) + '</div></section>' +
         '<section class="also"><p class="label">see also</p><div class="also-grid">' + also + '</div></section>';
     },
