@@ -14,7 +14,7 @@
     { years: '2024 — 2026', co: 'Dion', role: 'Product & Founding Designer', lines: ['Joined Dion as a founding designer, driving both product strategy and design execution to shape the app’s growth and evolution.', 'Led the ideation and design of new features, aligning user insights with business goals to shape the roadmap.', 'Owned and refined the product backlog, prioritizing features and translating business needs and member feedback into actionable design and development tasks.', 'Mentored two junior designers, supporting their growth and reviewing their work.', 'Analyzed UXCam session recordings, uncovering friction points and validating user flows to inform product decisions.'] },
     { years: '2022 — 2024', co: 'Billys', role: 'Founding Product Designer', lines: ['Joined as founding designer, partnering with the product owner to revamp the entire platform from MVP to production-ready.', 'Led user interviews and continuous feedback sessions, ensuring product direction was grounded in real customer needs.', 'Designed and facilitated remote usability tests as part of the full platform revamp, uncovering friction points and validating new features before release.', 'Used Hotjar session recordings and heatmaps to identify usability issues and back design decisions with behavioral data.', 'Contributed actively to product strategy, shaping the roadmap and prioritizing features based on user insights and business goals.'] },
     { years: '2022', co: 'Workable', role: 'Product Designer', lines: ['Dedicated designer for Workable\'s native mobile apps on iOS and Android.', 'Led the design of a major new feature, job post creation on mobile (previously web-only), expanding functionality and improving recruiter workflows.', 'Ran unmoderated usability tests via UserTesting.com, collecting offline user insights that guided iterations and validated the job post creation flow.'] },
-    { years: '2020 — 2021', co: 'Skroutz', role: 'Product Designer', lines: ['Designed the manual product upload flow (in addition to XML imports), empowering small shops to join the platform more easily.', 'Participated in moderated usability tests and user interviews, uncovering barriers for smaller shops and informing design iterations.', 'Streamlined the product uploading experience, reducing errors and onboarding time for merchants.'] },
+    { years: '2020 — 2021', co: 'Skroutz', role: 'Product Designer', lines: ['Designed the manual product upload flow (in addition to XML imports), empowering small shops to join the platform more easily.', 'Participated in moderated usability tests and user interviews, uncovering barriers for smaller shops and informing design iterations.'] },
     { years: '2018 — 2019', co: 'Perfect Square Games', role: 'C-Founder & Designer', lines: ['Co-founded a small indie game studio and designed the entire UI/UX of a 2D mobile platform puzzle game.', 'Created all game assets, illustrations, and visual elements, ensuring a cohesive look and feel.', 'Built intuitive user flows and in-game interfaces, improving playability and overall user experience.', 'Balanced creative design with technical constraints, collaborating closely with a team of 3 developers to bring the game to life.'] }
   ];
 
@@ -28,9 +28,9 @@
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
-  function paras(list, cls) { return list.map(function (t) { return '<p class="' + cls + '">' + esc(t) + '</p>'; }).join(''); }
+  function paras(list, cls) { return list.map(function (t) { return '<p class="' + cls + '">' + PORTFOLIO.rich(t) + '</p>'; }).join(''); }
 
-  function badges(p) { return '<span class="chip chip-role">' + esc(p.role) + '</span>' + p.tools.split(', ').slice(0, 3).map(function (t) { return '<span class="chip chip-tool">' + esc(t) + '</span>'; }).join(''); }
+  function badges(p) { return '<span class="chip chip-role">' + esc(p.role) + '</span>'; }
   function kicker(p) { return '<p class="label eyebrow-up">' + esc(p.type) + ' — ' + esc(p.name) + ' · ' + esc(p.year) + '</p>'; }
   var cta = '<span class="card-cta"><span class="u">View project</span><span class="arrow" aria-hidden="true">→</span></span>';
 
@@ -68,7 +68,7 @@
   function stepsHtml(items) {
     var text = items.filter(function (t) { return typeof t === 'string'; });
     var steps = items.filter(function (t) { return typeof t !== 'string'; });
-    return paras(text, 't-body') + (steps.length ? '<ol class="steps">' + steps.map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>' : '');
+    return paras(text, 't-body') + (steps.length ? '<ol class="steps">' + steps.map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + PORTFOLIO.rich(s[1]) + '</span></li>'; }).join('') + '</ol>' : '');
   }
   function statesHtml(states) {
     return has(states) ? '<ol class="states" aria-label="Stay states">' + states.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '';
@@ -115,13 +115,14 @@
     detail: function (p) {
       var i = PROJECTS.indexOf(p);
       var next = PROJECTS[(i + 1) % PROJECTS.length];
-      var meta = [['year', p.year], ['timeframe', p.tl], ['role', p.role], ['team', p.team], ['tools', p.tools], ['category', p.cat]].filter(function (m) { return m[1]; }).map(function (m) { return '<div><span class="label">' + m[0] + '</span><span>' + esc(m[1]) + '</span></div>'; }).join('');
+      var meta = [['year', p.year], ['timeframe', p.tl], ['role', p.role], ['company size', p.companySize]].filter(function (m) { return m[1]; }).map(function (m) { return '<div><span class="label">' + m[0] + '</span><span>' + esc(m[1]) + '</span></div>'; }).join('');
       var stats = has(p.stats) ? '<ul class="stats" aria-label="Key numbers">' + p.stats.map(function (s) {
         return '<li class="stat' + (s[2] ? ' stat-ctx' : '') + '"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span>' + (s[2] ? '<small>' + esc(s[2]) + '</small>' : '') + '</li>';
       }).join('') + '</ul>' : '';
       var also = PROJECTS.filter(function (o) { return o !== p; }).map(function (o) { return '<a href="/work/' + o.slug + '"><b>' + esc(o.name) + '</b><span>' + esc(o.cat) + '</span></a>'; }).join('');
-      var role = has(p.roleText) ? section('role', 'Role & team', '<div class="role-grid"><div>' + paras(p.roleText, 't-body') + '</div><div class="frame">' + zoomImg(p.photo, p.photoAlt || p.name, true) + '</div></div>') : '';
+      var role = has(p.roleText) ? section('role', 'Role & team', paras(p.roleText, 't-body')) : '';
       var approach = has(p.approach) || has(p.states) ? section('approach', 'Approach', stepsHtml(p.approach || []) + statesHtml(p.states)) : '';
+      var decisions = has(p.decisions) ? section('decisions', 'Key decisions', p.decisions.map(function (d) { return '<div class="decision"><h3>' + esc(d[0]) + '</h3>' + paras(d[1], 't-body') + '</div>'; }).join('')) : '';
       var results = resultsHtml(p);
       return '<a class="back" href="/projects">← projects</a>' +
         '<header class="d-head">' + kicker(p) + '<h1>' + esc(p.headline) + '</h1><p>' + esc(p.summary) + '</p>' + stats + '</header>' +
@@ -129,10 +130,10 @@
         '<div class="frame">' + (p.slug === 'dion' ? DionDemo.html() : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
         (p.slug === 'dion' ? '<p class="frame-note">Both videos were created by me in Figma, using its AI agent for motion design.</p>' : '') +
         (has(p.problem) ? section('problem', 'Problem', paras(p.problem, 't-body')) : '') +
-        role + approach +
+        role + approach + decisions +
         (has(p.challenge) ? section('challenge', 'Challenge', paras(p.challenge, 't-body')) : '') +
         solutionHtml(p) + results +
-        (has(p.nextSteps) ? section('next-steps', 'Next steps', paras(p.nextSteps, 't-body')) : '') +
+        (has(p.nextSteps) ? section('next-steps', p.nextStepsTitle || 'Next steps', paras(p.nextSteps, 't-body')) : '') +
         '<section class="next"><p class="label">next project</p><div class="stack">' + cardWide(next) + '</div></section>' +
         '<section class="also"><p class="label">see also</p><div class="also-grid">' + also + '</div></section>';
     },

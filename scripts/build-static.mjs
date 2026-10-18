@@ -18,7 +18,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/maria-keleki/';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const has = (a) => Array.isArray(a) && a.length > 0;
-const paras = (list, cls) => list.map((t) => `<p class="${cls}">${esc(t)}</p>`).join('');
+const paras = (list, cls) => list.map((t) => `<p class="${cls}">${D.rich(t)}</p>`).join('');
 
 function metaBlock(m) {
   const og = m.ogDescription || m.description;
@@ -55,7 +55,7 @@ function section(id, title, body) {
 function article(p) {
   const i = D.PROJECTS.indexOf(p);
   const next = D.PROJECTS[(i + 1) % D.PROJECTS.length];
-  const meta = [['year', p.year], ['timeframe', p.tl], ['role', p.role], ['team', p.team], ['tools', p.tools], ['category', p.cat]]
+  const meta = [['year', p.year], ['timeframe', p.tl], ['role', p.role], ['company size', p.companySize]]
     .filter((m) => m[1]).map((m) => `<div><span class="label">${m[0]}</span><span>${esc(m[1])}</span></div>`).join('');
   const stats = has(p.stats) ? '<ul class="stats" aria-label="Key numbers">' + p.stats.map((s) =>
     `<li class="stat${s[2] ? ' stat-ctx' : ''}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span>${s[2] ? `<small>${esc(s[2])}</small>` : ''}</li>`).join('') + '</ul>' : '';
@@ -63,7 +63,7 @@ function article(p) {
   const steps = (p.approach || []).filter((t) => typeof t !== 'string');
   const approach = (has(p.approach) || has(p.states)) ? section('approach', 'Approach',
     paras(text, 't-body') +
-    (steps.length ? '<ol class="steps">' + steps.map((s) => `<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('') + '</ol>' : '') +
+    (steps.length ? '<ol class="steps">' + steps.map((s) => `<li><b>${esc(s[0])}</b><span>${D.rich(s[1])}</span></li>`).join('') + '</ol>' : '') +
     (has(p.states) ? '<ol class="states" aria-label="Stay states">' + p.states.map((s) => `<li>${esc(s)}</li>`).join('') + '</ol>' : '')) : '';
   const ctx = has(p.context) ? `<div class="ctx"><p class="label">${esc(p.contextLabel || 'company context')}</p>${paras(p.context, 't-soft')}</div>` : '';
   const results = has(p.results) ? section('results', p.resultsTitle || 'Results & impact', paras(p.results, 't-lead') + ctx)
@@ -78,9 +78,10 @@ function article(p) {
     (has(p.problem) ? section('problem', 'Problem', paras(p.problem, 't-body')) : '') +
     (has(p.roleText) ? section('role', 'Role & team', paras(p.roleText, 't-body')) : '') +
     approach +
+    (has(p.decisions) ? section('decisions', 'Key decisions', p.decisions.map((d) => `<div class="decision"><h3>${esc(d[0])}</h3>${paras(d[1], 't-body')}</div>`).join('')) : '') +
     (has(p.challenge) ? section('challenge', 'Challenge', paras(p.challenge, 't-body')) : '') +
     solution + results +
-    (has(p.nextSteps) ? section('next-steps', 'Next steps', paras(p.nextSteps, 't-body')) : '') +
+    (has(p.nextSteps) ? section('next-steps', p.nextStepsTitle || 'Next steps', paras(p.nextSteps, 't-body')) : '') +
     `<section class="next"><p class="label">next project</p><p class="t-lead"><a href="/work/${next.slug}">${esc(next.name)}</a>: ${esc(next.headline)}</p></section>`;
 }
 
