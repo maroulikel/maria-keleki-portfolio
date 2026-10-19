@@ -264,6 +264,7 @@ html:has(.lb[open]) { overflow: hidden; }
 .stat b { font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
 .stat span { font-size: 13px; line-height: 1.4; color: var(--muted); }
 .stat small { margin-top: 6px; font: 400 11px var(--font-label); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stats-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .stat-ctx { border-style: dashed; border-color: var(--border-strong); background: transparent; }
 .stat-ctx b { color: var(--fg-2); }
 .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 48px; }

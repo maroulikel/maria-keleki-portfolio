@@ -15,6 +15,7 @@
       companySize: '10 to 20 people',
       headline: 'From zero to 100k+ drinks sent across 5 cities in under 2 years.',
       summary: 'An invite-only iOS app where members send a prepaid drink that the recipient redeems at a curated venue.',
+      // TODO(maria): month and year the Dion figures were taken, then add statsNote: 'Figures as of <Month Year>'.
       stats: [['60k+', 'applications'], ['30k+', 'active members'], ['100k+', 'drinks sent'], ['5', 'cities']],
       problem: ['Social platforms optimise for engagement, not connection: more follows, messages and notifications, while meaningful relationships get harder to form.', 'A like or a message costs nothing, so it carries no intent, and the gap between online interaction and real-life connection keeps growing. Nothing in the market was built to close it.'],
       roleText: ['I joined in **July 2024**, before launch, as Product & Founding Designer. The MVP was already built and launched a month later.', 'I led product and design, working directly with the founders and the CTO. I built the product backlog from scratch, defined the product-engineering workflow with the lead engineer and kept both maintained.', 'I also organised Figma, created and maintained all the source files, mirroring the live app, and built on the starting version of the design system.', 'I mentored **2** junior designers through regular design reviews and pairing, with lots of feedback and questions on their product decisions, pushing them to take ownership.'],

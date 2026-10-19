@@ -58,7 +58,7 @@ function article(p) {
   const meta = [['year', p.year], ['timeframe', p.tl], ['role', p.role], ['company size', p.companySize]]
     .filter((m) => m[1]).map((m) => `<div><span class="label">${m[0]}</span><span>${esc(m[1])}</span></div>`).join('');
   const stats = has(p.stats) ? '<ul class="stats" aria-label="Key numbers">' + p.stats.map((s) =>
-    `<li class="stat${s[2] ? ' stat-ctx' : ''}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span>${s[2] ? `<small>${esc(s[2])}</small>` : ''}</li>`).join('') + '</ul>' : '';
+    `<li class="stat${s[2] ? ' stat-ctx' : ''}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span>${s[2] ? `<small>${esc(s[2])}</small>` : ''}</li>`).join('') + '</ul>' + (p.statsNote ? `<p class="stats-note">${esc(p.statsNote)}</p>` : '') : '';
   const text = (p.approach || []).filter((t) => typeof t === 'string');
   const steps = (p.approach || []).filter((t) => typeof t !== 'string');
   const approach = (has(p.approach) || has(p.states)) ? section('approach', 'Approach',

@@ -118,7 +118,7 @@
       var meta = [['year', p.year], ['timeframe', p.tl], ['role', p.role], ['company size', p.companySize]].filter(function (m) { return m[1]; }).map(function (m) { return '<div><span class="label">' + m[0] + '</span><span>' + esc(m[1]) + '</span></div>'; }).join('');
       var stats = has(p.stats) ? '<ul class="stats" aria-label="Key numbers">' + p.stats.map(function (s) {
         return '<li class="stat' + (s[2] ? ' stat-ctx' : '') + '"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span>' + (s[2] ? '<small>' + esc(s[2]) + '</small>' : '') + '</li>';
-      }).join('') + '</ul>' : '';
+      }).join('') + '</ul>' + (p.statsNote ? '<p class="stats-note">' + esc(p.statsNote) + '</p>' : '') : '';
       var also = PROJECTS.filter(function (o) { return o !== p; }).map(function (o) { return '<a href="/work/' + o.slug + '"><b>' + esc(o.name) + '</b><span>' + esc(o.cat) + '</span></a>'; }).join('');
       var role = has(p.roleText) ? section('role', 'Role & team', paras(p.roleText, 't-body')) : '';
       var approach = has(p.approach) || has(p.states) ? section('approach', 'Approach', stepsHtml(p.approach || []) + statesHtml(p.states)) : '';
