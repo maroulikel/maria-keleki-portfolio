@@ -99,7 +99,7 @@
         '<hr class="rule"><section class="split"><div><p class="label">about</p>' +
         '<h2>With a background in architecture and a passion for video games, I bring a balance of structure, aesthetics, and a collaborative, playful approach to my work.</h2>' +
         '<a class="btn btn-ghost btn-sm" href="/about">about me</a></div>' +
-        '<div class="frame frame-about"><img src="' + A + 'about.png" alt="Maria Keleki"' + dim('about.png') + ' loading="lazy" decoding="async"></div></section>' + ctaBlock(false);
+        '<div class="frame frame-about">' + zoomImg('about.png', 'Maria Keleki', true) + '</div></section>' + ctaBlock(false);
     },
     projects: function () {
       var clients = CLIENTS.map(function (c) {
@@ -127,7 +127,7 @@
       return '<a class="back" href="/projects">← projects</a>' +
         '<header class="d-head">' + kicker(p) + '<h1>' + esc(p.headline) + '</h1><p>' + esc(p.summary) + '</p>' + stats + '</header>' +
         '<div class="meta">' + meta + '</div>' +
-        '<div class="frame">' + (p.slug === 'dion' ? DionDemo.html() : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
+        '<div class="frame">' + (p.slug === 'dion' ? '<button class="zoom" type="button" data-demo aria-label="View the Dion demo full screen">' + DionDemo.html() + '</button>' : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
         (p.slug === 'dion' ? '<p class="frame-note">Both videos were created by me in Figma, using its AI agent for motion design.</p>' : '') +
         (has(p.problem) ? section('problem', 'Problem', paras(p.problem, 't-body')) : '') +
         role + approach +
@@ -149,7 +149,7 @@
         '<p>I’ve worked on a wide range of products: a social app, a proptech platform, building management software, hiring tools, a marketplace and a mobile game. Each one taught me something different, and that breadth helps me spot patterns quickly and adapt to new domains.</p>' +
         '<p>Two traits shape how I work. I’m curious, so I ask questions until the problem makes sense. I also overthink, which means I’ve usually run through the edge cases and “what if” scenarios before anything reaches production.</p>' +
         '<p>When I’m not working, you’ll find me playing video games, making candles, working out or dancing Lindy Hop.</p></div>' +
-        '<div class="frame about-photo"><img src="' + A + 'about-page.png" alt="Maria Keleki"' + dim('about-page.png') + ' loading="lazy" decoding="async"></div></div>' +
+        '<div class="frame about-photo">' + zoomImg('about-page.png', 'Maria Keleki', true) + '</div></div>' +
         '<p class="label" style="margin-bottom:8px">work experience</p><div class="exp">' + exp + '</div>' +
         '<p class="label" style="margin:clamp(56px,8vw,96px) 0 20px">stack</p><ul class="tools">' + stack + '</ul>' + ctaBlock(false);
     },
@@ -251,7 +251,7 @@
     // keep the address bar canonical: no trailing slash or old "#/" hash, and unknown paths fall back to home
     var want = pathFor(r);
     if (location.pathname !== want || location.hash.indexOf('#/') === 0) history.replaceState(null, '', want + location.search);
-    if (lb.open) lb.close();
+    if (lb.open) { lb.close(); lbCleanup(); }
     app.innerHTML = r.route === 'detail' ? views.detail(r.project) : views[r.route]();
     applyMeta(PORTFOLIO.pageMeta(r.route, r.project));
     var active = r.route === 'detail' ? 'projects' : r.route;
@@ -306,16 +306,38 @@
   var lb = document.getElementById('lightbox');
   var lbImg = lb.querySelector('img');
   var lbOpener = null;
+  // videos open full screen as the same two-phone demo, scaled to the screen and playing
+  var lbDemo = document.createElement('div');
+  lbDemo.className = 'lb-demo';
+  lbDemo.hidden = true;
+  lb.appendChild(lbDemo);
   app.addEventListener('click', function (e) {
     var b = e.target.closest('.zoom');
     if (!b) return;
     lbOpener = b;
+    if (b.hasAttribute('data-demo')) {
+      lbImg.hidden = true;
+      lbDemo.hidden = false;
+      lbDemo.innerHTML = DionDemo.html();
+      lb.showModal();
+      DionDemo.mount(lbDemo.firstChild);
+      return;
+    }
+    lbImg.hidden = false;
     lbImg.src = b.getAttribute('data-src');
     lbImg.alt = b.getAttribute('data-alt');
     lb.showModal();
   });
-  lb.addEventListener('click', function () { lb.close(); });
-  lb.addEventListener('close', function () { lbImg.removeAttribute('src'); if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true }); lbOpener = null; });
+  // runs on every way of closing (tap, Esc, navigation) and is safe to run twice
+  function lbCleanup() {
+    lbImg.removeAttribute('src');
+    lbDemo.innerHTML = '';
+    lbDemo.hidden = true;
+    if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
+    lbOpener = null;
+  }
+  lb.addEventListener('click', function () { lb.close(); lbCleanup(); });
+  lb.addEventListener('close', lbCleanup);
 
   // ripple from the press point on buttons (pointer only, not cards)
   document.addEventListener('pointerdown', function (e) {

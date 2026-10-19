@@ -214,6 +214,9 @@ h1, h2, h3, p { margin-top: 0; }
 .lb[open] { display: grid; place-items: center; opacity: 1; transition: opacity var(--dur) var(--ease); }
 .lb img { max-width: 100vw; max-height: 100dvh; width: auto; height: auto; object-fit: contain; transform: none; transition: transform var(--dur) var(--ease); }
 @starting-style { .lb[open] { opacity: 0; } .lb[open] img { transform: scale(.95); } }
+.lb-demo { width: min(100vw, calc(100dvh * 2026 / 1260)); }
+.lb-demo[hidden] { display: none; }
+.lb-demo .dd { width: 100%; }
 .lb::backdrop { background: transparent; }
 .lb-close { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); cursor: pointer; transition: transform var(--dur-fast) var(--ease); }
 .lb-close:active { transform: scale(.94); }
