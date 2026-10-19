@@ -77,6 +77,7 @@
   function solutionHtml(p) {
     if (!has(p.solution)) return '';
     var shots = has(p.shots) ? '<div class="sol-shots">' + p.shots.map(function (s) {
+      if (s.phones) return PORTFOLIO.phonesHtml(s);
       return '<figure><div class="frame">' + zoomImg(s[0], s[1], true) + '</div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
     }).join('') + '</div>' : '';
     return '<section class="sec-solution' + (shots ? '' : ' solo') + '" aria-labelledby="s-solution"><div class="sol-text"><h2 id="s-solution">Solution</h2>' + paras(p.solution, 't-body') + '</div>' + shots + '</section>';

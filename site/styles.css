@@ -305,7 +305,14 @@ html:has(.lb[open]) { overflow: hidden; }
 .sol-text > h2 { margin-bottom: 20px; }
 .sol-shots { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 .sol-shots figure { margin: 0; }
-.sol-shots figcaption { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 760px; }
+/* phone pair in the solution: left screen scrolls, right screen stays */
+.phones { display: flex; align-items: center; justify-content: center; gap: 5%; aspect-ratio: 2026 / 1260; background: #101111; }
+.phone { height: 86%; aspect-ratio: 390 / 844; overflow: hidden; border-radius: 12% / 5.5%; border: 3px solid #2a2a2c; background: #fff; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7); }
+.phone > img { width: 100%; height: 100%; object-fit: cover; }
+.phone-scroll { height: 100%; overflow: hidden; }
+.phone-scroll img { width: 100%; height: auto; will-change: transform; animation: phone-scroll 18s ease-in-out infinite; }
+@keyframes phone-scroll { 0%, 10% { transform: translateY(0); } 50%, 60% { transform: translateY(-58.85%); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .phone-scroll img { animation: none; } }.sol-shots figcaption { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 760px; }
 @media (min-width: 900px) {
   .sec-solution:not(.solo) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   .sec-solution:not(.solo) .sol-text { position: sticky; top: 88px; }
