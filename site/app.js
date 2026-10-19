@@ -77,6 +77,7 @@
   function solutionHtml(p) {
     if (!has(p.solution)) return '';
     var shots = has(p.shots) ? '<div class="sol-shots">' + p.shots.map(function (s) {
+      if (s[2] === 'composition') return '<figure><div class="frame"><button class="zoom" type="button" data-comp aria-label="View ' + esc(s[1]) + ' full screen">' + DionDemo.shot() + '</button></div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
       return '<figure><div class="frame">' + zoomImg(s[0], s[1], true) + '</div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
     }).join('') + '</div>' : '';
     return '<section class="sec-solution' + (shots ? '' : ' solo') + '" aria-labelledby="s-solution"><div class="sol-text"><h2 id="s-solution">Solution</h2>' + paras(p.solution, 't-body') + '</div>' + shots + '</section>';
@@ -315,6 +316,15 @@
     var b = e.target.closest('.zoom');
     if (!b) return;
     lbOpener = b;
+    if (b.hasAttribute('data-comp')) {
+      lbImg.hidden = true;
+      lbDemo.hidden = false;
+      lbDemo.className = 'lb-demo lb-comp';
+      lbDemo.innerHTML = DionDemo.shot();
+      lb.showModal();
+      DionDemo.mount(lbDemo.firstChild);
+      return;
+    }
     if (b.hasAttribute('data-demo')) {
       lbImg.hidden = true;
       lbDemo.hidden = false;
@@ -334,6 +344,7 @@
     lbImg.removeAttribute('src');
     lbDemo.innerHTML = '';
     lbDemo.hidden = true;
+    lbDemo.className = 'lb-demo';
     lb.classList.remove('lb-solid');
     if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
     lbOpener = null;

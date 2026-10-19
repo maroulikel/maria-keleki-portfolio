@@ -14,6 +14,18 @@
       '</div></div>';
   }
 
+  var SHOT = '/img/dion/';
+  var SHOT_LABEL = 'Dion Drinks tab scrolling through pending drinks, drinks ready to redeem, upcoming plans and past drinks, next to the drink details screen with a Redeem your drink button.';
+
+  // the Drinks mockup: same light grid background as the still image, two phones on one line
+  function shot() {
+    var notch = '<span class="dd-notch"></span>';
+    return '<div class="dd dd-light" role="img" aria-label="' + SHOT_LABEL + '"><div class="dd-stage" aria-hidden="true">' +
+      '<div class="dd-phone dd-l"><div class="dd-screen"><div class="scr"><video class="dd-video" src="' + SHOT + 'drinks-scroll.mp4#t=0.1" width="390" height="844" muted loop playsinline preload="auto" tabindex="-1"></video>' + notch + '</div></div></div>' +
+      '<div class="dd-phone dd-r"><div class="dd-screen"><div class="scr"><img src="' + SHOT + 'drink-detail.png" alt="" width="390" height="844">' + notch + '</div></div></div>' +
+      '</div></div>';
+  }
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // full-screen viewer: the two screens as large as the viewport allows (swipe sideways when they do not fit)
@@ -64,5 +76,5 @@
     syncVideo();
   }
 
-  window.DionDemo = { html: html, mount: mount, fullHtml: fullHtml, playFull: playFull };
+  window.DionDemo = { html: html, shot: shot, mount: mount, fullHtml: fullHtml, playFull: playFull };
 })();
