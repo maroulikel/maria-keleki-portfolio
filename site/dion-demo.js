@@ -15,6 +15,17 @@
   }
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // full-screen viewer: the two screens as large as the viewport allows (swipe sideways when they do not fit)
+  function fullHtml() {
+    return '<div class="lb-phones" role="img" aria-label="' + LABEL + '">' + ['profile-swipe', 'send-drink'].map(function (name) {
+      return '<video class="lb-video" src="' + D + name + '.mp4" poster="' + D + name + '-poster.webp" width="390" height="844" muted loop playsinline preload="auto" tabindex="-1"></video>';
+    }).join('') + '</div>';
+  }
+  function playFull(root) {
+    if (reduce.matches) return;
+    root.querySelectorAll('video').forEach(function (v) { v.play().catch(function () {}); });
+  }
   // opts.cover: fill a box of any shape, cropping like object-fit: cover (card use)
   // opts.hover: stay paused until root.ddSetActive(true) is called
   function mount(root, opts) {
@@ -53,5 +64,5 @@
     syncVideo();
   }
 
-  window.DionDemo = { html: html, mount: mount };
+  window.DionDemo = { html: html, mount: mount, fullHtml: fullHtml, playFull: playFull };
 })();

@@ -306,7 +306,7 @@
   var lb = document.getElementById('lightbox');
   var lbImg = lb.querySelector('img');
   var lbOpener = null;
-  // videos open full screen as the same two-phone demo, scaled to the screen and playing
+  // videos open full screen as the two phone screens, as large as the viewport allows
   var lbDemo = document.createElement('div');
   lbDemo.className = 'lb-demo';
   lbDemo.hidden = true;
@@ -318,9 +318,10 @@
     if (b.hasAttribute('data-demo')) {
       lbImg.hidden = true;
       lbDemo.hidden = false;
-      lbDemo.innerHTML = DionDemo.html();
+      lbDemo.innerHTML = DionDemo.fullHtml();
+      lb.classList.add('lb-solid');
       lb.showModal();
-      DionDemo.mount(lbDemo.firstChild);
+      DionDemo.playFull(lbDemo);
       return;
     }
     lbImg.hidden = false;
@@ -333,6 +334,7 @@
     lbImg.removeAttribute('src');
     lbDemo.innerHTML = '';
     lbDemo.hidden = true;
+    lb.classList.remove('lb-solid');
     if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
     lbOpener = null;
   }
