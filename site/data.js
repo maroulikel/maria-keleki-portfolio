@@ -26,7 +26,7 @@
       ],
       challenge: ['Leading product with no PM meant making consequential decisions before the picture was clear: prioritising features, aligning engineering around a shifting roadmap and keeping quality high under pressure.', 'I worked in a lot of ambiguity, defining the problem first and understanding what led the founders to certain decisions.'],
       solution: ['Instead of likes, swipes or DMs, members start a connection by sending a prepaid drink.', 'A drink adds the intent a message lacks: a small act of generosity that moves the conversation off the screen. The recipient redeems it at a curated venue, on their own terms, without the pressure of a planned meetup.'],
-      shots: [{ caption: 'Drinks Tab: Pending drinks awaiting acceptance & drinks ready to enjoy & Drink details screen.', phones: [{ src: '/img/dion/drinks-tab.png', w: 390, h: 2051, alt: 'Dion Drinks tab, scrolling through pending drinks, drinks ready to redeem, upcoming plans and past drinks' }, { src: '/img/dion/drink-detail.png', w: 390, h: 844, alt: 'Dion drink details screen with the sender, the venue and a Redeem your drink button' }] }, ['dion-4.png', 'Map discovery and user profile.'], ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.']],
+      shots: [['dion-3.png', 'Drinks Tab: Pending drinks awaiting acceptance & drinks ready to enjoy & Drink details screen.'], ['dion-4.png', 'Map discovery and user profile.'], ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.']],
       results: ['**90%** of approved members who completed onboarding have sent at least 1 drink, with a **70%** unlock rate: a recipient accepts a drink by replying to the sender’s message.', 'The card-provider model made launching in **3** more cities easier, with less operations work, and it also supported **4** summer pop-up cities on top of the **5**.', 'City managers who asked users for feedback got very enthusiastic responses to the experience, and users also texted our founders directly to say so.'],
       context: ['$2M raised at a $20M valuation in summer 2025.']
     },
@@ -147,14 +147,6 @@
   // escaped text where **key numbers** become <strong>
   function rich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
 
-  // a phone pair: the first screen scrolls (CSS only, off for reduced motion), the second stays still
-  function phonesHtml(s) {
-    var a = s.phones[0], b = s.phones[1];
-    return '<figure><div class="frame phones"><div class="phone"><div class="phone-scroll"><img src="' + esc(a.src) + '" alt="' + esc(a.alt) + '" width="' + a.w + '" height="' + a.h + '" loading="lazy" decoding="async"></div></div>' +
-      '<div class="phone"><img src="' + esc(b.src) + '" alt="' + esc(b.alt) + '" width="' + b.w + '" height="' + b.h + '" loading="lazy" decoding="async"></div></div>' +
-      '<figcaption>' + esc(s.caption) + '</figcaption></figure>';
-  }
-
-  var api = { phonesHtml: phonesHtml, rich: rich, SITE: SITE, PROJECTS: PROJECTS, SIZES: SIZES, PAGES: PAGES, pageMeta: pageMeta };
+  var api = { rich: rich, SITE: SITE, PROJECTS: PROJECTS, SIZES: SIZES, PAGES: PAGES, pageMeta: pageMeta };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PORTFOLIO = api;
 })(this);
