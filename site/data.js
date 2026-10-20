@@ -152,7 +152,7 @@
   // results text: a string is a paragraph, an array of strings is a short bullet list
   function richList(items, cls) {
     return items.map(function (t) {
-      return Array.isArray(t) ? '<ul class="t-list">' + t.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul>' : '<p class="' + cls + '">' + rich(t) + '</p>';
+      return Array.isArray(t) ? '<ul class="t-list ' + cls + '">' + t.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul>' : '<p class="' + cls + '">' + rich(t) + '</p>';
     }).join('');
   }
   var api = { richList: richList, rich: rich, SITE: SITE, PROJECTS: PROJECTS, SIZES: SIZES, PAGES: PAGES, pageMeta: pageMeta };

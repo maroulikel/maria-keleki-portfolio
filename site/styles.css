@@ -308,6 +308,10 @@ html:has(.lb[open]) { overflow: hidden; }
 .t-list { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .t-list li { position: relative; padding-left: 22px; font-size: 17px; line-height: 1.5; color: var(--fg-2); }
 .t-list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+.t-list strong { color: var(--fg); font-weight: 600; }
+/* in results the bullets match the lead paragraphs around them */
+.t-list.t-lead li { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; padding-left: 26px; }
+.t-list.t-lead li::before { top: .7em; }
 .frame-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
 /* case study sections: heading in the left column, content on the right */
