@@ -17,9 +17,9 @@ const PHONES = [[573, 215, 573, 215], [1043, 300, 1043, 300 - SHIFT]];
 const GRID = { x0: 369.5, y0: 303.5, cx: 1013, cy: 645, rx: 800, ry: 560, t: 0.3 };
 // light screens: dark lines on #ededed; teal screen: pale lines on the brand green
 const THEMES = {
-  1: { bg: [0, 117, 106], line: [255, 255, 255], alpha: 0.13 },
-  3: { bg: [237, 237, 237], line: [0, 0, 0], alpha: 0.07 },
-  4: { bg: [237, 237, 237], line: [0, 0, 0], alpha: 0.07 }
+  1: { bg: [0, 117, 106], line: [255, 255, 255], alpha: 0.19 },
+  3: { bg: [237, 237, 237], line: [0, 0, 0], alpha: 0.1 },
+  4: { bg: [237, 237, 237], line: [0, 0, 0], alpha: 0.1 }
 };
 
 mkdirSync(join(site, 'img', 'workable'), { recursive: true });
