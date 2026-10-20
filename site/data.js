@@ -112,8 +112,7 @@
       challenge: ['Translating a form-heavy desktop workflow into a native mobile experience without losing functionality or overwhelming someone in the middle of their day, inside an established design system that had to be respected, not reinvented.'],
       solution: ['The full desktop capability (title, description, requirements, screening questions) rebuilt for native mobile.', 'Every interaction is designed for speed and clarity, since recruiters use it in moments between other tasks.'],
       shots: [['/img/workable/workable-3.png', 'Text editor'], ['/img/workable/workable-4.png', 'Job post creation, publish status.']],
-      // TODO(maria): measured results for Workable mobile job posts (share of posts created on mobile, completion rate, time to publish).
-      results: ['Recruiters can create, edit and publish job posts from iOS and Android, a workflow that was previously desktop-only.']
+      // TODO(maria): measured results for Workable mobile job posts (share of posts created on mobile, completion rate, time to publish). The section stays hidden until there are numbers; the line removed was: 'Recruiters can create, edit and publish job posts from iOS and Android, a workflow that was previously desktop-only.'
       // TODO(maria): Workable next steps.
     }
   ];
