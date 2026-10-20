@@ -81,7 +81,7 @@ function article(p) {
     (has(p.challenge) ? section('challenge', 'Challenge', paras(p.challenge, 't-body')) : '') +
     solution +
     (has(p.decisions) ? section('decisions', 'Key decisions', p.decisions.map((d) => `<div class="decision"><h3>${esc(d[0])}</h3>${paras(d[1], 't-body')}</div>`).join('')) : '') +
-    (has(p.workflow) ? section('workflow', p.workflowTitle || 'Workflow highlights', paras(p.workflow, 't-body') + (p.workflowImage ? `<figure><div class="frame"><img src="/assets/${p.workflowImage[0]}" alt="${esc(p.workflowImage[1])}" loading="lazy"></div><figcaption>${esc(p.workflowImage[1])}</figcaption></figure>` : '')) : '') +
+    (has(p.workflow) ? `<section class="sec-solution${p.workflowImage ? '' : ' solo'}" aria-labelledby="s-workflow"><div class="sol-text"><h2 id="s-workflow">${esc(p.workflowTitle || 'Workflow highlights')}</h2>${paras(p.workflow, 't-body')}</div>${p.workflowImage ? `<div class="sol-shots"><figure><div class="frame"><img src="/assets/${p.workflowImage[0]}" alt="${esc(p.workflowImage[1])}" loading="lazy"></div><figcaption>${esc(p.workflowImage[1])}</figcaption></figure></div>` : ''}</section>` : '') +
     results +
     (has(p.nextSteps) ? section('next-steps', p.nextStepsTitle || 'Next steps', paras(p.nextSteps, 't-body')) : '') +
     `<section class="next"><p class="label">next project</p><p class="t-lead"><a href="/work/${next.slug}">${esc(next.name)}</a>: ${esc(next.headline)}</p></section>`;

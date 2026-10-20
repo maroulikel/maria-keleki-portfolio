@@ -82,13 +82,12 @@
     }).join('') + '</div>' : '';
     return '<section class="sec-solution' + (shots ? '' : ' solo') + '" aria-labelledby="s-solution"><div class="sol-text"><h2 id="s-solution">Solution</h2>' + paras(p.solution, 't-body') + '</div>' + shots + '</section>';
   }
-  // how the work got built: short notes plus one annotated image
+  // how the work got built: same layout as the solution, notes beside an annotated image
   function workflowHtml(p) {
     if (!has(p.workflow)) return '';
-    var img = p.workflowImage ? '<figure class="wf-fig"><div class="frame">' + zoomImg(p.workflowImage[0], p.workflowImage[1], true) + '</div><figcaption>' + esc(p.workflowImage[1]) + '</figcaption></figure>' : '';
-    return section('workflow', p.workflowTitle || 'Workflow highlights', paras(p.workflow, 't-body') + img);
-  }
-  // design results first; company figures sit in a separate, labelled context block
+    var img = p.workflowImage ? '<div class="sol-shots"><figure><div class="frame">' + zoomImg(p.workflowImage[0], p.workflowImage[1], true) + '</div><figcaption>' + esc(p.workflowImage[1]) + '</figcaption></figure></div>' : '';
+    return '<section class="sec-solution' + (img ? '' : ' solo') + '" aria-labelledby="s-workflow"><div class="sol-text"><h2 id="s-workflow">' + esc(p.workflowTitle || 'Workflow highlights') + '</h2>' + paras(p.workflow, 't-body') + '</div>' + img + '</section>';
+  }  // design results first; company figures sit in a separate, labelled context block
   function resultsHtml(p) {
     var ctx = has(p.context) ? '<div class="ctx"><p class="label">' + esc(p.contextLabel || 'company context') + '</p>' + paras(p.context, 't-soft') + '</div>' : '';
     if (has(p.results)) return section('results', p.resultsTitle || 'Results & impact', paras(p.results, 't-lead') + ctx);
