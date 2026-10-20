@@ -4,7 +4,7 @@
   // Content and metadata shared by the browser app (app.js) and the static page generator (scripts/build-static.mjs).
   var SITE = { url: 'https://mariakeleki.com', name: 'Maria Keleki', ogImage: '/assets/og-image.png', ogSize: [1024, 599] };
 
-  // Case study data. Optional fields (companySize, stats, approach, decisions, states, workflow, results, context, nextSteps) render only when present.
+  // Case study data. Optional fields (heroComp [a video mockup in place of the key image], companySize, stats, approach, decisions, states, workflow, results, context, nextSteps) render only when present.
   // stats: [value, label, scopeTag?]; a scopeTag marks a caveat or a company-level figure rather than a plain result of the design work.
   // Text may use **bold** for key numbers. decisions: [[title, [paragraphs]]]. nextStepsTitle overrides the "Next steps" heading. workflow: [paragraphs] with workflowTitle and workflowImages: [[file, caption, alt?]].
   // Copy rule: only facts that are already published on the site or supplied by Maria. Anything missing is a TODO(maria) and renders nothing.
@@ -33,7 +33,7 @@
       results: ['**90%** of approved members who completed onboarding have sent at least 1 drink, with a **70%** unlock rate: a recipient accepts a drink by replying to the sender’s message.', 'The card-provider model made launching in **3** more cities easier, with less operations work, and it also supported **4** summer pop-up cities on top of the **5**.', 'City managers who asked users for feedback got very enthusiastic responses to the experience, and users also texted our founders directly to say so.'],
       context: ['$2M raised at a $20M valuation in summer 2025.']
     },
-    { slug: 'moving-doors', name: 'Mooving Doors', year: '2026', cat: 'Product Design', tl: '2 months', img: 'moving-doors-1.png',
+    { slug: 'moving-doors', heroComp: 'modo', name: 'Mooving Doors', year: '2026', cat: 'Product Design', tl: '2 months', img: 'moving-doors-1.png',
       type: 'Web app', role: 'Product Designer',
       companySize: '~40 people',
       headline: 'One app for the whole stay, launching November 2026.',
@@ -44,7 +44,7 @@
       states: ['Pre-move-in', '24 hours before', 'Now staying', 'Ending soon', 'Past stays'],
       challenge: ['The same screen has to work for someone who has not moved in yet and for someone halfway through a long stay. The challenge was deciding what to show first in each state.', 'That made it an information architecture problem: organising access details, booking details, payments and requests so each state shows the right ones first and keeps the rest one tap away.'],
       solution: ['A tenant app built around the stay itself, with the home screen changing as the stay moves from moving in soon to now staying to ending soon.', 'Access details, Wi-Fi, booking details, a payment timeline and requests for issues or extensions are one tap away. Payments show the balance and timeline, with clear labels for paid, due now and upcoming.'],
-      shots: [['moving-doors-3.png', 'Stay walkthrough and payments.', 'composition:modo'], ['moving-doors-4.png', 'Payment timeline and balance.']],
+      shots: [['moving-doors-3.png', 'My Stays before move-in, and booking details.'], ['moving-doors-4.png', 'Payment timeline and balance.']],
       // Expected, not measured: there are no results yet.
       // TODO(maria): once the app has launched, replace the expected impact with measured results (support tickets about the stay, on-time payments, check-in).
       resultsTitle: 'Expected impact & next steps',

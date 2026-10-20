@@ -134,7 +134,7 @@
       return '<a class="back" href="/projects">← projects</a>' +
         '<header class="d-head">' + kicker(p) + '<h1>' + esc(p.headline) + '</h1><p>' + esc(p.summary) + '</p>' + stats + '</header>' +
         '<div class="meta">' + meta + '</div>' +
-        '<div class="frame">' + (p.slug === 'dion' ? '<button class="zoom" type="button" data-demo aria-label="View the Dion demo full screen">' + DionDemo.html() + '</button>' : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
+        '<div class="frame">' + (p.slug === 'dion' ? '<button class="zoom" type="button" data-demo aria-label="View the Dion demo full screen">' + DionDemo.html() + '</button>' : p.heroComp ? '<button class="zoom" type="button" data-comp="' + p.heroComp + '" aria-label="View the ' + esc(p.name) + ' walkthrough full screen">' + DionDemo.shot(p.heroComp) + '</button>' : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
         (p.slug === 'dion' ? '<p class="frame-note">Both videos were created by me in Figma, using its AI agent for motion design.</p>' : '') +
         (has(p.problem) ? section('problem', 'Problem', paras(p.problem, 't-body')) : '') +
         role + approach +
@@ -327,6 +327,7 @@
       lbDemo.hidden = false;
       lbDemo.innerHTML = DionDemo.fullShot(b.getAttribute('data-comp'));
       lb.classList.add('lb-solid', 'lb-light');
+      if (b.getAttribute('data-comp') === 'modo') lb.classList.add('lb-modo');
       lb.showModal();
       DionDemo.playFull(lbDemo);
       return;
@@ -360,7 +361,7 @@
     lbDemo.innerHTML = '';
     lbDemo.hidden = true;
     lbDemo.className = 'lb-demo';
-    lb.classList.remove('lb-solid', 'lb-light', 'lb-dark');
+    lb.classList.remove('lb-solid', 'lb-light', 'lb-dark', 'lb-modo');
     if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
     lbOpener = null;
   }
