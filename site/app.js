@@ -36,7 +36,7 @@
 
   // the Dion card shows the same two-phone demo as its project page, playing only while hovered
   function cardMedia(p) {
-    return p.slug === 'dion' ? DionDemo.html() : '<img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens"' + dim(p.img) + ' loading="lazy" decoding="async">';
+    return p.slug === 'dion' ? DionDemo.html() : p.heroComp ? DionDemo.shot(p.heroComp) : '<img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens"' + dim(p.img) + ' loading="lazy" decoding="async">';
   }
   function cardWide(p) {
     return '<a class="card" href="/work/' + p.slug + '"><div class="card-body">' + kicker(p) +
