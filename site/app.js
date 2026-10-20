@@ -7,7 +7,7 @@
   var CLIENTS = [
     ['Dion', 1, 114, 48, 'https://dionapp.com', 42], ['Prosperty', 6, 225, 46, 'https://theprosperty.com', 30],
     ['Billys', 2, 91, 44, 'https://billys.gr', 40], ['Skroutz', 4, 158, 52, 'https://www.skroutz.gr', 38],
-    ['Workable', 3, 246, 46, 'https://www.workable.com', 0], ['Mooving Doors', 5, 331, 27, 'https://movingdoors.com', 0]
+    ['Workable', 3, 246, 46, 'https://www.workable.com', 0], ['Moving Doors', 5, 331, 27, 'https://movingdoors.com', 0]
   ];
 
   var EXPERIENCE = [
@@ -112,8 +112,8 @@
     },
     projects: function () {
       var clients = CLIENTS.map(function (c) {
-        var wide = c[0] === 'Workable' || c[0] === 'Mooving Doors';
-        var w = c[0] === 'Mooving Doors' ? 205 : c[0] === 'Workable' ? 170 : Math.round((c[2] / c[3]) * c[5]);
+        var wide = c[0] === 'Workable' || c[0] === 'Moving Doors';
+        var w = c[0] === 'Moving Doors' ? 205 : c[0] === 'Workable' ? 170 : Math.round((c[2] / c[3]) * c[5]);
         return '<a class="client' + (wide ? ' wide' : '') + (wide ? ' is-wide' : '') + '" href="' + c[4] + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c[0]) + '"><img src="' + A + 'logos/client-' + c[1] + '.svg" alt="" width="' + w + '"></a>';
       }).join('');
       return '<section class="page-head"><h1>projects</h1><p>Blending architecture, video games, and 8 years of product design experience.</p></section>' +

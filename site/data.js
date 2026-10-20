@@ -32,13 +32,13 @@
       workflowImages: [['/img/dion/product-backlog.webp', 'Product backlog in Notion, from Specs & Design in progress through Ready for development and On staging to Done / Live.', 'Notion product backlog board with columns from Specs & Design in progress to Ready for development, On staging and Done / Live'], ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.', '', 'zoom']],
       results: ['**90%** of approved members who completed onboarding have sent at least 1 drink, with a **70%** unlock rate: a recipient accepts a drink by replying to the sender’s message.', 'The card-provider model made launching in **3** more cities easier, with less operations work, for **5** main cities in total. It also supported **4** summer pop-up cities on top of those.', 'City managers who asked users for feedback got very enthusiastic responses to the experience, and users also texted our founders directly to say so.']
     },
-    { slug: 'moving-doors', heroComp: 'modo', name: 'Mooving Doors', year: '2026', cat: 'Product Design', tl: '2 months', img: 'moving-doors-1.png',
+    { slug: 'moving-doors', heroComp: 'modo', name: 'Moving Doors', year: '2026', cat: 'Product Design', tl: '2 months', img: 'moving-doors-1.png',
       type: 'Web app', role: 'Product Designer',
       companySize: '~40 people',
       headline: 'One app for the whole stay, launching November 2026.',
       summary: 'A tenant web app for long-term stays: booking details, access info, payments and requests.',
       problem: ['A stay involves small, time-sensitive information: when to arrive, how to get in, what is due and when. Tenants end up searching emails and messages for it.', 'Each question to the support team costs time on both sides, especially around move-in day.'],
-      roleText: ['I worked with Mooving Doors as an external collaborator. Their main product was already live, and the tenants’ app is a new product.', 'I worked alongside the product team and designed the app in Figma, covering every state a stay moves through.'],
+      roleText: ['I worked with Moving Doors as an external collaborator. Their main product was already live, and the tenants’ app is a new product.', 'I worked alongside the product team and designed the app in Figma, covering every state a stay moves through.'],
       approach: ['A stay is not one moment but several, and what a tenant needs changes with each. So instead of one fixed screen, I designed every state around what the tenant needs right then, and the My Stays screen leads with that.', 'The day before move-in, it is how to get in, so the screen leads with check-in and access details. During the stay, it is what is due next and the most-used actions, like reporting an issue or requesting an extension, so it surfaces the next payment and those actions.', 'Showing the right thing first means tenants do not have to search emails and messages for it, which should also cut support questions around move-in day.'],
       states: ['Pre-move-in', '24 hours before', 'Now staying', 'Ending soon', 'Past stays'],
       challenge: ['The same screen has to work for someone who has not moved in yet and for someone halfway through a long stay. The challenge was deciding what to show first in each state.', 'That made it an information architecture problem: organizing access details, booking details, payments and requests so each state shows the right ones first and keeps the rest one tap away.'],
@@ -122,7 +122,7 @@
 
   var PAGES = {
     home: { path: '/', title: 'Maria Keleki · Product designer', description: 'Maria Keleki is a product designer with 8 years of experience in mobile apps and SaaS products, based in Athens.', ogDescription: 'Product design with the structure of architecture and the instincts of a gamer.' },
-    projects: { path: '/projects', title: 'Projects · Maria Keleki', description: 'Product design case studies by Maria Keleki: Dion, Billys, Skroutz, Mooving Doors, Workable and Prosperty.' },
+    projects: { path: '/projects', title: 'Projects · Maria Keleki', description: 'Product design case studies by Maria Keleki: Dion, Billys, Skroutz, Moving Doors, Workable and Prosperty.' },
     about: { path: '/about', title: 'About · Maria Keleki', description: 'Maria Keleki designs products and thinks in systems, with 8 years of experience across a social app, proptech, building management, hiring tools, a marketplace and a mobile game.' },
     contact: { path: '/contact', title: 'Contact · Maria Keleki', description: 'Get in touch with Maria Keleki, a product designer based in Athens.' }
   };
