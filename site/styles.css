@@ -245,7 +245,7 @@ h1, h2, h3, p { margin-top: 0; }
 .lb-close { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); cursor: pointer; transition: transform var(--dur-fast) var(--ease); }
 .lb-close:active { transform: scale(.94); }
 .lb:focus { outline: 0; }
-.lb video { cursor: pointer; }
+.lb-solid { cursor: pointer; }
 .lb-pause { position: fixed; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.35); color: rgba(255,255,255,.8); pointer-events: none; opacity: 0; transform: scale(.9); transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); z-index: 1; }
 .lb-pause.on { opacity: 1; transform: none; }
 html:has(.lb[open]) { overflow: hidden; }

@@ -370,9 +370,10 @@
   }
   // tapping a video pauses or resumes it; tapping anywhere else (or the x) closes the viewer
   lb.addEventListener('click', function (e) {
-    var v = e.target.closest && e.target.closest('video');
-    if (v && lb.contains(v)) {
-      var all = lb.querySelectorAll('video'), pause = !v.paused;
+    var all = lb.querySelectorAll('video');
+    // with videos open, a tap anywhere toggles playback; only the x closes
+    if (all.length && !(e.target.closest && e.target.closest('.lb-close'))) {
+      var pause = !all[0].paused;
       Array.prototype.forEach.call(all, function (x) { if (pause) x.pause(); else x.play().catch(function () {}); });
       lbPause.classList.toggle('on', pause);
       return;
