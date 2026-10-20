@@ -282,10 +282,11 @@
   function setMenu(open) {
     menu.hidden = !open;
     menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    document.documentElement.classList.toggle('menu-open', open); // the page behind does not scroll while the menu is open
   }
-  var menuScrollY = 0;
-  menuBtn.addEventListener('click', function () { menuScrollY = window.scrollY; setMenu(menu.hidden); });
-  window.addEventListener('scroll', function () { if (!menu.hidden && Math.abs(window.scrollY - menuScrollY) > 8) setMenu(false); }, { passive: true });
+  menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+  window.addEventListener('resize', function () { if (!menu.hidden && window.innerWidth >= 720) setMenu(false); });
   document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
   // clean URLs: internal links use the History API instead of a full page load

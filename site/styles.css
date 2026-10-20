@@ -101,7 +101,12 @@ main:focus { outline: none; }
   border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); cursor: pointer;
   flex-direction: column; gap: 4px; align-items: center; justify-content: center;
 }
-.menu-btn span { width: 14px; height: 1.5px; background: var(--fg); }
+.menu-btn span { width: 14px; height: 1.5px; background: var(--fg); transition: transform var(--dur) var(--ease); }
+/* open: the two bars cross into an x */
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(2.75px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+html.menu-open { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .menu-btn span { transition: none; } }
 .menu { position: absolute; top: 64px; left: 0; right: 0; border-top: 1px solid rgba(255,255,255,.08); padding: 12px var(--gutter) 20px; display: flex; flex-direction: column; }
 .menu[hidden] { display: none; }
 .menu a { padding: 14px 0; font-size: 18px; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--surface); }
