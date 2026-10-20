@@ -36,6 +36,15 @@
       '<div class="dd-phone dd-r"><div class="dd-screen"><div class="scr">' + right + notch + '</div></div></div>' +
       '</div></div>';
   }
+  // phones: the two screens of a Solution mockup as a swipe row, same layout as the hero demo's full screen
+  function fullShot(kind) {
+    function vid(name) { return '<video class="lb-video" src="' + SHOT + name + '.mp4#t=0.1" width="390" height="844" muted loop playsinline preload="auto" tabindex="-1"></video>'; }
+    function img(file) { return '<img class="lb-video" src="' + SHOT + file + '" alt="" width="390" height="844">'; }
+    var a = kind === 'explore' ? img('explore-map.png') : vid('drinks-scroll');
+    var b = kind === 'explore' ? vid('explore-tour') : img('drink-detail.png');
+    return '<div class="lb-phones" role="img" aria-label="' + SHOT_LABELS[kind || 'drinks'] + '">' + a + b + '</div>';
+  }
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // full-screen viewer: the two screens as large as the viewport allows (swipe sideways when they do not fit)
@@ -86,5 +95,5 @@
     syncVideo();
   }
 
-  window.DionDemo = { html: html, shot: shot, mount: mount, fullHtml: fullHtml, playFull: playFull };
+  window.DionDemo = { html: html, shot: shot, fullShot: fullShot, mount: mount, fullHtml: fullHtml, playFull: playFull };
 })();

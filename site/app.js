@@ -322,6 +322,15 @@
     var b = e.target.closest('.zoom');
     if (!b) return;
     lbOpener = b;
+    if (b.hasAttribute('data-comp') && window.matchMedia('(max-width: 719px)').matches) {
+      lbImg.hidden = true;
+      lbDemo.hidden = false;
+      lbDemo.innerHTML = DionDemo.fullShot(b.getAttribute('data-comp'));
+      lb.classList.add('lb-solid');
+      lb.showModal();
+      DionDemo.playFull(lbDemo);
+      return;
+    }
     if (b.hasAttribute('data-comp')) {
       lbImg.hidden = true;
       lbDemo.hidden = false;
