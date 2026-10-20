@@ -170,11 +170,11 @@
   };
 
   function formHtml() {
-    return '<form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">' +
+    return '<form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="contact-form" novalidate>' +
       '<input type="hidden" name="form-name" value="contact">' +
       '<p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>' +
       '<div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Your name"></div>' +
-      '<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>' +
+      '<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" aria-describedby="email-err"><p class="err" id="email-err" role="alert" hidden>Enter a valid email address, like you@example.com.</p></div>' +
       '<div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required rows="6" placeholder="What would you like to talk about?"></textarea></div>' +
       '<p class="err" id="form-err" role="alert" hidden>Your message did not send. Try again, or reach out on LinkedIn.</p>' +
       '<div><button class="btn btn-primary" type="submit" id="send">Send message</button></div></form>';
@@ -186,9 +186,26 @@
     var btn = document.getElementById('send');
     var err = document.getElementById('form-err');
     var busy = false;
+    var email = document.getElementById('f-email');
+    var emailErr = document.getElementById('email-err');
+    // stricter than the browser's own check: one @, no spaces, a dotted domain and a top-level domain of 2+ letters
+    var EMAIL = /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
+    function validEmail(v) { return v.length <= 254 && EMAIL.test(v); }
+    function checkEmail(show) {
+      var ok = validEmail(email.value.trim());
+      email.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      emailErr.hidden = ok || !show;
+      return ok;
+    }
+    email.addEventListener('blur', function () { if (email.value) { email.value = email.value.trim(); checkEmail(true); } });
+    email.addEventListener('input', function () { if (!emailErr.hidden) checkEmail(true); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (busy) return;
+      email.value = email.value.trim();
+      var emailOk = checkEmail(true);
+      if (!form.checkValidity()) { form.reportValidity(); return; } // name and message are required
+      if (!emailOk) { email.focus(); return; }
       busy = true;
       err.hidden = true;
       btn.setAttribute('aria-busy', 'true');
