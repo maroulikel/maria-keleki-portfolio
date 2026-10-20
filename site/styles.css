@@ -442,7 +442,7 @@ form { display: flex; flex-direction: column; gap: 20px; }
 .dd-phone { transform: scale(1.15); }
 .dd-screen { position: relative; width: 360px; height: 779px; border-radius: 46px; overflow: hidden; background: var(--dd-body); }
 .scr { position: absolute; top: 0; left: 0; width: 390px; height: 844px; transform: scale(.9231); transform-origin: 0 0; overflow: hidden; border-radius: 50px; background: var(--dd-bg); }
-.dd .scr img { display: block; max-width: none; max-height: none; width: auto; height: auto; object-fit: fill; transform: none; user-select: none; }
+.dd .scr img { display: block; max-width: none; max-height: none; width: 100%; height: 100%; object-fit: cover; transform: none; user-select: none; }
 .dd-notch { position: absolute; top: 0; left: 50%; width: 160px; height: 32px; margin-left: -80px; border-radius: 0 0 22px 22px; background: var(--dd-body); z-index: 9; }
 
 /* exported prototype videos */
