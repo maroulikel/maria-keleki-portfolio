@@ -83,7 +83,7 @@
       results: ['**500+** small and medium businesses joined during the pandemic.', 'Merchants previously needed an XML feed to appear on the marketplace. The manual flow removed that barrier for small and medium merchants, who were less mature technically.', 'The flow had great appeal, and merchants soon uploaded thousands of SKUs through it.']
       // TODO(maria): Skroutz next steps.
     },
-    { slug: 'prosperty', name: 'Prosperty', year: '2024', cat: 'UI/UX', tl: '2 months', img: 'prosperty-1.png',
+    { slug: 'prosperty', heroComp: 'prosperty', name: 'Prosperty', year: '2024', cat: 'UI/UX', tl: '2 months', img: 'prosperty-1.png',
       type: 'Web', role: 'UI/UX Designer',
       headline: 'An MVP to test the need for property marketability reports.',
       summary: 'A web tool that turns a location or property into a tailored real estate marketability report.',

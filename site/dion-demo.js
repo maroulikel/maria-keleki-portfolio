@@ -20,6 +20,7 @@
     explore: 'Dion map of members in New York next to the Explore tab, which swipes through members and scrolls through the sections of the tab.',
     access: 'Mooving Doors booking details screen with check-in, check-out and the cancellation policy, next to the My Stays screen with the Property access details sheet open.',
     requests: 'Mooving Doors Requests screen listing a booking cancelation request, a cleaning and housekeeping request, an issue report and a general inquiry, next to the flow for making a cleaning request: make, fill in, send and success.',
+    prosperty: 'Prosperty Marketability Report on a tablet, scrolling down through the input and the area sections and quickly back, with the mobile version of the report beside it.',
     modo: 'Mooving Doors My Stays screen walking through the stay, copy, details and access information, next to the Payments screen tapping through the balance and the payment timeline.'
   };
   // each mockup: where its files live and the height of its screens (390 wide); anything not listed is a Dion mockup
@@ -42,8 +43,18 @@
   }
 
   // the light Solution mockups: two phones on one line, tops aligned. big = full-resolution video (used full screen)
+  // Prosperty: a tablet playing the report video beside the mobile report. Laid out in container units, so the video is
+  // scaled once by layout and the whole picture fits any box (cover in cards)
+  function shotPro(big) {
+    var P = '/img/prosperty/', poster = big ? '' : ' poster="' + P + 'report-poster.webp"';
+    return '<div class="dd dd-pro" role="img" aria-label="' + SHOT_LABELS.prosperty + '"><div class="pro-stage" aria-hidden="true">' +
+      '<div class="pro-tablet"><video class="dd-video" src="' + P + (big ? 'report' : 'report-sm') + '.mp4#t=0.1"' + poster + ' width="1080" height="702" muted loop playsinline preload="metadata" tabindex="-1"></video></div>' +
+      '<div class="pro-phone"><img src="' + P + 'phone-report.png" alt="" width="337" height="726"></div>' +
+      '</div></div>';
+  }
+
   function shot(kind, big) {
-    var k = KINDS[kind || 'drinks'], notch = '<span class="dd-notch"></span>';
+    if (kind === 'prosperty') return shotPro(big);    var k = KINDS[kind || 'drinks'], notch = '<span class="dd-notch"></span>';
     return '<div class="dd dd-light' + (k.dir === '/img/modo/' ? ' dd-modo' : '') + '" role="img" aria-label="' + SHOT_LABELS[kind || 'drinks'] + '"><div class="dd-stage" aria-hidden="true">' +
       '<div class="dd-phone dd-l"><div class="dd-screen"><div class="scr">' + media(k.left, k.dir, big) + notch + '</div></div></div>' +
       '<div class="dd-phone dd-r"><div class="dd-screen"><div class="scr">' + media(k.right, k.dir, big) + notch + '</div></div></div>' +
@@ -73,6 +84,7 @@
     var visible = true, active = !opts.hover;
     var stage = root.querySelector('.dd-stage');
     function fit() {
+      if (!stage) return;
       var w = root.clientWidth, h = root.clientHeight;
       var k = opts.cover ? Math.max(w / 2026, h / 1260) : w / 2026;
       root.style.setProperty('--k', k);
