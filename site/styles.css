@@ -501,6 +501,20 @@ form { display: flex; flex-direction: column; gap: 20px; }
 .dd-light .dd-screen { width: 368px; height: 797px; border-radius: 48px; }
 .dd-light .scr { transform: scale(.9436); border-radius: 46px; }
 
+/* desktop full screen: the grid fades out toward the edges, like in the in-page mockup */
+@media (min-width: 720px) {
+  .lb-dark, .lb-light { background-image: none; }
+  .lb-dark::before, .lb-light::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-size: 64.5px 64.5px; background-position: 46px 44.5px;
+    -webkit-mask-image: radial-gradient(ellipse 44vw 48dvh at 50% 52%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 44vw 48dvh at 50% 52%, #000 40%, transparent 100%);
+  }
+  .lb-dark::before { background-image: linear-gradient(to right, rgba(255,255,255,.105) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.105) 1px, transparent 1px); }
+  .lb-light::before { background-image: linear-gradient(to right, rgba(0,0,0,.075) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.075) 1px, transparent 1px); }
+  .lb-dark .lb-demo, .lb-light .lb-demo { position: relative; z-index: 1; }
+}
+
 /* phones only: in full screen the grid fades in and out in a few soft spots */
 @media (max-width: 719px) {
   .lb-dark::before, .lb-light::before {
@@ -532,6 +546,10 @@ form { display: flex; flex-direction: column; gap: 20px; }
 .dd-modo .dd-stage::before { background-image: linear-gradient(to right, rgba(255,255,255,.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.45) 1px, transparent 1px); }
 .dd-modo .dd-notch { top: 10px; width: 112px; height: 30px; margin-left: -56px; border-radius: 16px; }
 .lb-modo { background-color: #e8e4fb; background-image: linear-gradient(to right, rgba(255,255,255,.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.45) 1px, transparent 1px); }
+@media (min-width: 720px) {
+  .lb-modo { background-image: none; }
+  .lb-modo::before { background-image: linear-gradient(to right, rgba(255,255,255,.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.45) 1px, transparent 1px); }
+}
 @media (max-width: 719px) {
   .lb-modo { background-image: none; }
   .lb-modo::before { background-image: linear-gradient(to right, rgba(255,255,255,.3) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.3) 1px, transparent 1px); }
