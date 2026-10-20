@@ -47,9 +47,8 @@
       shots: [['moving-doors-3.png', 'My Stays before move-in, and booking details.'], ['moving-doors-4.png', 'Payment timeline and balance.']],
       // Expected, not measured: there are no results yet.
       // TODO(maria): once the app has launched, replace the expected impact with measured results (support tickets about the stay, on-time payments, check-in).
-      resultsTitle: 'Expected impact',
-      results: ['The app launches in **November 2026**, so these are expectations, not measured results.', 'Fewer support tickets with questions about the stay.', 'More payments made on time.', 'Easier check-ins.'],
-      nextSteps: ['This is a first version (MVP). Improvements will follow from tracking how tenants use it and from the support tickets.', 'Success will be tracked against the same expectations: fewer support tickets with questions about the stay, more payments made on time and easier check-ins.']
+      resultsTitle: 'Expected impact & next steps',
+      results: ['The app launches in **November 2026** as a first version (MVP), so these are expectations, not measured results.', 'I expect fewer support tickets with questions about the stay, more payments made on time and easier check-ins.', 'Success will be tracked through support tickets about the stay and about check-in, and through whether payments are paid on time more often, all compared with how things work today, as there is no baseline yet.', 'Improvements will follow from tracking how tenants use the app and from the support tickets.']
     },
     { slug: 'billys', name: 'Billys', year: '2022-2024', cat: 'Product & Design', tl: '2 years', img: 'billys-1.png',
       type: 'Web', role: 'Founding Product Designer',
