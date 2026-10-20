@@ -109,6 +109,13 @@ main:focus { outline: none; }
 @media (max-width: 719px) {
   .nav-links { display: none; }
   .menu-btn { display: flex; }
+  /* the phone menu fills the screen: centred labels, larger type, no divider lines */
+  .nav-bar { position: relative; z-index: 2; }
+  .menu {
+    position: fixed; inset: 0; padding: 88px var(--gutter) 48px; border: 0; background: rgba(9,9,11,.95);
+    align-items: center; justify-content: center; gap: 6px; text-align: center;
+  }
+  .menu a { border-bottom: 0; padding: 14px 0; font-size: 34px; font-weight: 500; letter-spacing: -.025em; }
 }
 @media (min-width: 720px) { .menu { display: none !important; } }
 
