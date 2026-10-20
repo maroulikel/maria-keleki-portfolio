@@ -1,80 +1,8 @@
 (function () {
   'use strict';
 
-  var PROJECTS = [
-    { slug: 'dion', name: 'Dion', year: '2024-2026', cat: 'Product & Design', tl: '2 years', tools: 'Figma, UXcam, Mixpanel, Notion', img: 'dion-1.png', photo: 'dion-2.png',
-      type: 'iOS app', role: 'Product & Founding Designer',
-      headline: 'A drink that turns into a real-world connection',
-      blurb: 'Members send a prepaid drink or experience, and the recipient redeems it at a partner venue, on their own terms. From zero to 30k+ applications and 50k+ drinks sent across 5 cities in under 2 years.',
-      desc: 'Dion turns a simple gesture, sending a drink, into a real-world connection.',
-      problem: ['Modern social platforms are built for engagement, not connection. They optimise for volume, more follows, more messages, more notifications, while meaningful relationships become harder to form.', 'The gap between online interaction and real-life connection keeps growing, and nothing in the market was designed to close it.'],
-      solution: ['Dion bridges the digital and physical.', 'Dion members discover people, send a prepaid drink or experience, and the recipient redeems it at a partner venue, on their own terms, in their own time.', 'A single gesture that moves a conversation off a screen and into the real world, making connection feel intentional rather than algorithmic.'],
-      approach: 'Instead of likes, swipes, or DMs, users initiate connections by sending a prepaid gesture — a drink, a coffee, a curated experience. The recipient redeems it at any participating venue, whenever they choose. It’s a new social primitive: one that requires a small act of generosity to start a conversation, without the pressure of a planned meetup.',
-      story: ['I joined Dion in July 2024. One month later, the first MVP was live.', 'We launched in Dubai, leaning into its hospitality culture and high density of early adopters. Traction came fast. Expansion followed — New York, Miami, Los Angeles, Mexico City.', 'I led Product and Design, working directly with the founders to define what the experience should be and how it should feel. I set direction for a team of engineers, mentored two junior designers, and made the calls that shaped the core product, often with limited data and tight timelines.', 'We built around real user behaviour. Features were tested, questioned, and cut if they didn’t earn their place. It was the most demanding work of my career and the most rewarding.'],
-      highlight: ['From zero to 30k+ applications, 10k+ approved and active members, and 50k+ drinks sent, across 5 cities in under 2 years.', 'The idea and traction was compelling enough to back: $2M raised at a $20M valuation in summer 2025.'],
-      challenge: ['Leading product in a fast-moving startup means making consequential decisions before the picture is clear.', 'Prioritising the right features, aligning engineering around a shifting roadmap, and keeping quality high under pressure, all at the same time.', 'Add to that mentoring two junior designers who needed real guidance, not just oversight, and every week demanded something different.'],
-      shots: [['dion-3.png', 'Drinks Tab: Pending drinks awaiting acceptance & drinks ready to enjoy & Drink details screen.'], ['dion-4.png', 'Map discovery and user profile.'], ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.']] },
-    { slug: 'moving-doors', name: 'Mooving Doors', year: '2026', cat: 'Product Design', tl: '3 months', tools: 'Figma', img: 'moving-doors-1.png', photo: 'moving-doors-2.jpg',
-      type: 'Web app', role: 'Product Designer',
-      headline: 'One place for everything about your stay',
-      blurb: 'A tenant web app for furnished apartment stays: booking details, access info, payments and requests, from the day before move-in to check-out.',
-      desc: 'The Mooving Doors Tenants’ app gives tenants one place to manage their stay, from move-in details to payments and requests.',
-      problem: ['A stay involves a lot of small, time-sensitive information: when to arrive, how to get in, what is due and when. Tenants end up searching through emails and messages to find it.', 'Each question to the support team costs time on both sides, especially around move-in day.'],
-      solution: ['A tenant web app built around the stay itself. The home screen changes with where you are in the stay, from moving in soon to now staying to ending soon.', 'Access details, Wi-Fi, booking details, a payment timeline and requests for issues or extensions all sit one tap away.'],
-      approach: 'The My Stays screen adapts to the moment. The day before move-in it leads with check-in and access details. During the stay it surfaces the next payment and the actions tenants reach for most, like reporting an issue or requesting an extension. Past stays stay available once the stay is over.',
-      story: ['I designed the Mooving Doors Tenants’ app in Figma, covering the full set of states a stay moves through.', 'Each state has its own screens: pre-move-in, 24 hours before, now staying, ending soon and past stays, plus the empty states in between.', 'Payments got the same care. Tenants can see the balance, the full payment timeline and choose how to pay, with clear labels for what is paid, due now and upcoming.'],
-      highlight: ['A complete tenant experience designed end to end, from booking details and access information to payments and requests.', 'Case study details are being added.'],
-      challenge: ['The same screen has to work for someone who has not moved in yet and for someone halfway through a long stay.', 'The challenge was deciding what to show first in each state, so tenants find what they need without searching.'],
-      shots: [['moving-doors-3.png', 'My Stays before move-in, and booking details.'], ['moving-doors-4.png', 'Payment timeline and balance.']] },
-    { slug: 'prosperty', name: 'Prosperty', year: '2024', cat: 'UI/UX', tl: '2 months', tools: 'Figma', img: 'prosperty-1.png', photo: 'prosperty-2.jpg',
-      type: 'Web', role: 'UI/UX Designer',
-      headline: 'Transparency and data for real estate in Greece and Cyprus',
-      blurb: 'Users enter a location or property and get a tailored marketability report in seconds. A two-month contract designing the full flow, from the input page to the results.',
-      desc: 'Prosperty is bringing transparency and data to one of the most opaque markets in Greece and Cyprus: real estate.',
-      problem: ['Buying property in Greece is a leap of faith. Data on neighbourhoods, market trends, and pricing is scattered, unreliable, or simply unavailable.', 'Without clear information, prospective buyers, local and international, stall, second-guess, and often walk away from purchases they would have otherwise made.'],
-      solution: ['A dynamic investment insights tool where users input their requirements or a specific property they’re interested in, and instantly get a detailed picture of the area, demographics, market highlights, pricing trends, and more. Clear, accessible data that turns uncertainty into confidence.'],
-      approach: 'Users enter a location or property details and receive a tailored marketability report, covering everything from demographic breakdowns and land use to price per square metre by floor and property type. The kind of data that used to require a broker, a consultant, and weeks of back-and-forth, now available in seconds.',
-      story: ['A two-month contract, June to July 2024, working directly with Prosperty’s product team to design a new feature from end to end.', 'I designed the full flow, from the input page where users define their search, to the results experience where complex market data becomes something anyone can read and act on.', 'The work required balancing depth with clarity: the data was rich, the interface had to make it feel effortless.'],
-      highlight: ['A two-month contract, for a platform that manages over €900M in active property portfolio and serves 500,000+ monthly users — one of Greece’s most funded proptech companies with €9.9M raised.'],
-      challenge: ['Data visualisation is hard to get right. Too much and it overwhelms; too little and it loses credibility.', 'The challenge was designing a results page dense enough to be genuinely useful for investment decisions, without requiring users to already understand the market to interpret it.'],
-      shots: [['prosperty-3.png', 'Marketability report output'], ['prosperty-4.png', 'Marketability reporting input']] },
-    { slug: 'billys', name: 'Billys', year: '2022-2024', cat: 'Product & Design', tl: '2 years', tools: 'Figma, ClickUp, Hotjar', img: 'billys-1.png', photo: 'billys-2.jpg',
-      type: 'Web', role: 'Founding Product Designer',
-      headline: 'Greek building management, out of the paperwork era',
-      blurb: 'Shared expenses, digital payments, building communications and financial reporting in one place. From MVP to a fully revamped production platform in under a year.',
-      desc: 'Billys brings Greek building management out of the paperwork era and into one digital platform.',
-      problem: ['Building management in Greece still runs on cash, paperwork, and in-person visits. Property managers are buried in time-consuming processes, manual money handling, and legal obligations, so most hand it off to management companies that are expensive and offer zero transparency to everyone involved: managers, owners, and tenants alike.'],
-      solution: ['Billys centralises everything: shared expenses, digital payments, building communications, and financial reporting, all in one place.', 'It removes the manual back-and-forth between managers and tenants, replacing it with automated workflows and full transparency for everyone involved.'],
-      approach: 'Billys gives every building its own digital space. Managers log expenses, send notifications, and collect payments in one place. Owners track exactly where their money goes. Tenants receive their charges digitally and pay without showing up in person. No middleman required.',
-      story: ['I joined Billys in August 2022 as the founding product designer, working directly with the CEO and CPO to take the platform from a rough MVP to something production-ready.', 'I ran user interviews and ongoing feedback sessions to keep every design decision grounded in real behaviour, not assumptions. To kick off the full platform revamp, I led usability tests that shaped the direction early, then used Hotjar recordings and heatmaps post-launch to validate what was working and catch what wasn’t.', 'Beyond design execution, I contributed to product strategy and roadmap prioritisation, helping the team focus on what actually mattered to managers, owners, and tenants.'],
-      highlight: ['From MVP to a fully revamped production platform in under a year, designed around how Greek property managers actually work.', 'During that time, Billys raised €805k in its first funding round, expanded to Cyprus, and grew to thousands of properties on the platform. Total funding has since surpassed €3M.'],
-      challenge: ['Building for a market where the status quo is deeply entrenched, cash, paper, and distrust of digital tools, meant the product had to earn trust before it could change behaviour.', 'Every feature had to be simpler than the manual process it replaced, or it wouldn’t get used.'],
-      shots: [['billys-3.png', 'Building details and shared expenses issued.']] },
-    { slug: 'workable', name: 'Workable', year: '2022', cat: 'Product Design', tl: '6 months', tools: 'Figma, Jira, Usertesting.com', img: 'workable-1.png', photo: 'workable-2.jpg',
-      type: 'Android & iOS apps', role: 'Product Designer',
-      headline: 'Job post creation, now on mobile',
-      blurb: 'The end-to-end mobile experience for creating, editing and publishing job posts on iOS and Android, previously desktop-only. Validated with unmoderated usability tests before it shipped.',
-      desc: 'Workable streamlines hiring for companies worldwide. Job post creation intro & ai suggested content.',
-      problem: ['Recruiters don’t sit at a desk all day. But creating and editing job posts on Workable was desktop-only and users had been asking for mobile access for a long time.', 'The functionality simply didn’t exist in the app yet.'],
-      solution: ['We built the end-to-end mobile experience for job post creation on iOS and Android, bringing a previously desktop-only workflow fully into the app.', 'Recruiters could now create, edit, and publish job posts from anywhere, without breaking their flow.'],
-      approach: 'The feature mirrors the full desktop capability, (title, description, requirements, screening questions) rebuilt for a native mobile experience. Every interaction was designed for speed and clarity, knowing recruiters would use it in moments between other tasks, not at a desk with full focus.',
-      story: ['I joined Workable in January 2022 as the dedicated product designer for the native mobile apps on iOS and Android.', 'The job post creation project was the centrepiece of my time there, taking a core recruiter workflow that had never existed on mobile and designing it from scratch.', 'I ran unmoderated usability tests via UserTesting.com to validate the flow before it shipped, using real user behaviour to guide iterations rather than assumptions.'],
-      highlight: ['Designing for a platform trusted by 30,000+ companies across 100+ countries, with $85M raised and $69.5M in annual revenue and bringing one of its most-used workflows to mobile for the first time.'],
-      challenge: ['Translating a complex, form-heavy desktop workflow into a native mobile experience without losing functionality or overwhelming the user.', 'The job post creation flow had a lot of fields — the challenge was making it feel effortless on a small screen, for someone already in the middle of their day.', 'All of this within an established design system that had to be respected, not reinvented.'],
-      shots: [['workable-3.png', 'Text editor'], ['workable-4.png', 'Job post creation, publish status.']] },
-    { slug: 'skroutz', name: 'Skroutz', year: '2020-2021', cat: 'Product Design', tl: '2 years', tools: 'Figma, Sketch, Hotjar', img: 'skroutz-1.png', photo: 'skroutz-2.jpg',
-      type: 'Web', role: 'Product Designer',
-      headline: 'Greece’s #1 marketplace, open to small shops',
-      blurb: 'A manual product upload flow within the Skroutz Partners platform, for merchants without technical resources. In 2020, 4,000 new stores joined and order volume tripled.',
-      desc: 'Skroutz opened Greece’s #1 marketplace to thousands of small shops for the first time.',
-      problem: ['Skroutz had been running its marketplace for years, but joining required technical know-how, XML feeds, organised product catalogues, digital infrastructure.', 'When Covid hit and physical retail shut down, thousands of small and medium shops needed to get online fast. The existing tools weren’t built for them.'],
-      solution: ['We built a manual product upload flow within the Skroutz Partners platform, giving merchants without technical resources a way to add and manage their products themselves.', 'Search Skroutz’s existing catalogue to match your product, fill in your price and availability, and you’re live. If the product doesn’t exist yet, create it from scratch through a guided step-by-step flow.'],
-      approach: 'Merchants search the Skroutz catalogue by product name, MPN, EAN, or ISBN. If it exists, they simply select it and add their shop-specific details — availability, price, quantity. If it doesn’t, a three-step creation flow guides them through category, product information, and pricing. No spreadsheets, no integrations, no technical knowledge required.',
-      story: ['I joined Skroutz in March 2020 on the Core Product team, working on a mix of product features and a lot of design maintenance work, the unglamorous but necessary kind that keeps a large product consistent.', 'My love for Figma made me a natural fit when the team decided to migrate from Sketch, including rebuilding the design system from the ground up in Figma.', 'A few months later I moved to the Partners Product team, the merchant-facing platform shops use to manage their catalogues and orders. Having spent time on the consumer side first gave me a clearer sense of how the two connect and that context stayed with me when I started working on the manual upload project.'],
-      highlight: ['In 2020, 4,000 new stores joined Skroutz and order volume tripled, many of them getting online for the first time.', 'The manual upload flow we built was a key part of making that possible, on a platform whose GMV grew nearly 50% during the pandemic.'],
-      challenge: ['Every product category on Skroutz has its own unique attributes and logic. A coffee machine and a pair of running shoes have almost nothing in common.', 'Designing one upload flow that felt simple and guided regardless of what you were selling, without losing the flexibility each category needed, required careful thinking about structure, progressive disclosure, and category-specific logic.'],
-      shots: [['skroutz-3.png', 'Manual product creation flow.'], ['skroutz-4.png', 'Product added successfully.']] }
-  ];
+  var PROJECTS = PORTFOLIO.PROJECTS;
+  var SIZES = PORTFOLIO.SIZES;
 
   var CLIENTS = [
     ['Dion', 1, 114, 48, 'https://dionapp.com', 42], ['Prosperty', 6, 225, 46, 'https://theprosperty.com', 30],
@@ -86,11 +14,11 @@
     { years: '2024 — 2026', co: 'Dion', role: 'Product & Founding Designer', lines: ['Joined Dion as a founding designer, driving both product strategy and design execution to shape the app’s growth and evolution.', 'Led the ideation and design of new features, aligning user insights with business goals to shape the roadmap.', 'Owned and refined the product backlog, prioritizing features and translating business needs and member feedback into actionable design and development tasks.', 'Mentored two junior designers, supporting their growth and reviewing their work.', 'Analyzed UXCam session recordings, uncovering friction points and validating user flows to inform product decisions.'] },
     { years: '2022 — 2024', co: 'Billys', role: 'Founding Product Designer', lines: ['Joined as founding designer, partnering with the product owner to revamp the entire platform from MVP to production-ready.', 'Led user interviews and continuous feedback sessions, ensuring product direction was grounded in real customer needs.', 'Designed and facilitated remote usability tests as part of the full platform revamp, uncovering friction points and validating new features before release.', 'Used Hotjar session recordings and heatmaps to identify usability issues and back design decisions with behavioral data.', 'Contributed actively to product strategy, shaping the roadmap and prioritizing features based on user insights and business goals.'] },
     { years: '2022', co: 'Workable', role: 'Product Designer', lines: ['Dedicated designer for Workable\'s native mobile apps on iOS and Android.', 'Led the design of a major new feature, job post creation on mobile (previously web-only), expanding functionality and improving recruiter workflows.', 'Ran unmoderated usability tests via UserTesting.com, collecting offline user insights that guided iterations and validated the job post creation flow.'] },
-    { years: '2020 — 2021', co: 'Skroutz', role: 'Product Designer', lines: ['Designed the manual product upload flow (in addition to XML imports), empowering small shops to join the platform more easily.', 'Participated in moderated usability tests and user interviews, uncovering barriers for smaller shops and informing design iterations.', 'Streamlined the product uploading experience, reducing errors and onboarding time for merchants.'] },
-    { years: '2018 — 2019', co: 'Perfect Square Games', role: 'C-Founder & Designer', lines: ['Co-founded a small indie game studio and designed the entire UI/UX of a 2D mobile platform puzzle game.', 'Created all game assets, illustrations, and visual elements, ensuring a cohesive look and feel.', 'Built intuitive user flows and in-game interfaces, improving playability and overall user experience.', 'Balanced creative design with technical constraints, collaborating closely with a team of 3 developers to bring the game to life.'] }
+    { years: '2020 — 2021', co: 'Skroutz', role: 'Product Designer', lines: ['Designed the manual product upload flow (in addition to XML imports), empowering small shops to join the platform more easily.', 'Participated in moderated usability tests and user interviews, uncovering barriers for smaller shops and informing design iterations.'] },
+    { years: '2018 — 2019', co: 'Perfect Square Games', role: 'Co-Founder & Designer', lines: ['Co-founded a small indie game studio and designed the entire UI/UX of a 2D mobile platform puzzle game.', 'Created all game assets, illustrations, and visual elements, ensuring a cohesive look and feel.', 'Built intuitive user flows and in-game interfaces, improving playability and overall user experience.', 'Balanced creative design with technical constraints, collaborating closely with a team of 3 developers to bring the game to life.'] }
   ];
 
-  var STACK = [['Claude', 'everything'], ['Figma', 'product design'], ['Notion', 'productivity'], ['Slack', 'communication'], ['Discord', 'communication'], ['ChatGPT', 'ux writing'], ['Mixpanel', 'data'], ['Hotjar', 'data'], ['UXcam', 'user recordings'], ['Steam', 'fun'], ['Spotify', 'music']];
+  var STACK = [['Claude', 'everything'], ['Figma', 'product design'], ['Notion', 'productivity'], ['Slack', 'communication'], ['Discord', 'communication'], ['ChatGPT', 'ux writing'], ['Mixpanel', 'data'], ['Hotjar', 'data'], ['UXCam', 'user recordings'], ['Steam', 'fun'], ['Spotify', 'music']];
 
   var app = document.getElementById('app');
   var menu = document.getElementById('menu');
@@ -100,51 +28,87 @@
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
-  function paras(list, cls) { return list.map(function (t) { return '<p class="' + cls + '">' + esc(t) + '</p>'; }).join(''); }
+  function paras(list, cls) { return list.map(function (t) { return '<p class="' + cls + '">' + PORTFOLIO.rich(t) + '</p>'; }).join(''); }
 
-  function badges(p) { return '<span class="chip chip-role">' + esc(p.role) + '</span>' + p.tools.split(', ').slice(0, 3).map(function (t) { return '<span class="chip chip-tool">' + esc(t) + '</span>'; }).join(''); }
+  function badges(p) { return '<span class="chip chip-role">' + esc(p.role) + '</span>'; }
   function kicker(p) { return '<p class="label eyebrow-up">' + esc(p.type) + ' — ' + esc(p.name) + ' · ' + esc(p.year) + '</p>'; }
   var cta = '<span class="card-cta"><span class="u">View project</span><span class="arrow" aria-hidden="true">→</span></span>';
 
   // the Dion card shows the same two-phone demo as its project page, playing only while hovered
   function cardMedia(p) {
-    return p.slug === 'dion' ? DionDemo.html() : '<img src="' + A + p.img + '" alt="' + esc(p.name) + ' screens"' + dim(p.img) + ' loading="lazy" decoding="async">';
+    return p.slug === 'dion' ? DionDemo.html() : p.heroComp ? DionDemo.shot(p.heroComp) : '<img src="' + (p.img.charAt(0) === '/' ? '' : A) + p.img + '" alt="' + esc(p.name) + ' screens"' + dim(p.img) + ' loading="lazy" decoding="async">';
   }
   function cardWide(p) {
-    return '<a class="card" href="#/work/' + p.slug + '"><div class="card-body">' + kicker(p) +
-      '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3><p class="card-blurb">' + esc(p.blurb) + '</p>' +
+    return '<a class="card" href="/work/' + p.slug + '"><div class="card-body">' + kicker(p) +
+      '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3><p class="card-blurb">' + esc(p.summary) + '</p>' +
       '<div class="chips">' + badges(p) + '</div>' + cta + '</div>' +
       '<div class="card-media">' + cardMedia(p) + '</div></a>';
   }
   function cardSmall(p) {
-    return '<a class="card card-sm" href="#/work/' + p.slug + '"><div class="card-media">' + cardMedia(p) + '</div>' +
+    return '<a class="card card-sm" href="/work/' + p.slug + '"><div class="card-media">' + cardMedia(p) + '</div>' +
       '<div class="card-body">' + kicker(p) + '<h3 class="card-title" style="margin:0">' + esc(p.headline) + '</h3>' + cta + '</div></a>';
   }
 
-  // intrinsic sizes, so the browser reserves space before an image loads
-  var SIZES = {'about-page.png': [1323,1874], 'about.png': [989,793], 'billys-1.png': [3039,1890], 'billys-2.jpg': [4000,2668], 'billys-3.png': [3039,1890], 'dion-1.png': [2026,1260], 'dion-2.png': [2913,2150], 'dion-3.png': [2026,1260], 'dion-4.png': [2026,1260], 'dion-6.png': [2000,1245], 'moving-doors-1.png': [2026,1260], 'moving-doors-2.jpg': [1816,1211], 'moving-doors-3.png': [2026,1260], 'moving-doors-4.png': [2026,1260], 'prosperty-1.png': [2026,1260], 'prosperty-2.jpg': [6000,4000], 'prosperty-3.png': [2026,1260], 'prosperty-4.png': [2026,1260], 'skroutz-1.png': [2026,1260], 'skroutz-2.jpg': [3000,2000], 'skroutz-3.png': [2026,1260], 'skroutz-4.png': [2026,1260], 'workable-1.png': [2026,1260], 'workable-2.jpg': [6000,4000], 'workable-3.png': [2026,1260], 'workable-4.png': [2026,1260]};
   function dim(f) { var d = SIZES[f]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ''; }
 
   function zoomImg(src, alt, lazy) {
-    return '<button class="zoom" type="button" data-src="' + A + esc(src) + '" data-alt="' + esc(alt) + '" aria-label="View ' + esc(alt) + ' full screen"><img src="' + A + esc(src) + '" alt="' + esc(alt) + '"' + dim(src) + ' decoding="async"' + (lazy ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
+    var u = src.charAt(0) === '/' ? src : A + src;
+    return '<button class="zoom" type="button" data-src="' + esc(u) + '" data-alt="' + esc(alt) + '" aria-label="View ' + esc(alt) + ' full screen"><img src="' + esc(u) + '" alt="' + esc(alt) + '"' + dim(src) + ' decoding="async"' + (lazy ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
   }
 
   var ctaBlock = function (noRule) {
-    return '<section class="cta' + (noRule ? ' no-rule' : '') + '"><p class="label">say hello</p><h2>Always happy to connect, exchange ideas, or just talk design.</h2><a class="btn btn-ghost btn-sm" href="#/contact">contact me</a></section>';
+    return '<section class="cta' + (noRule ? ' no-rule' : '') + '"><p class="label">say hello</p><h2>Always happy to connect, exchange ideas, or just talk design.</h2><a class="btn btn-ghost btn-sm" href="/contact">contact me</a></section>';
   };
+
+  // case study building blocks: each one returns '' when it has nothing to show
+  function has(list) { return !!(list && list.length); }
+  function section(id, title, body) {
+    return '<section class="sec" aria-labelledby="s-' + id + '"><h2 id="s-' + id + '">' + esc(title) + '</h2><div class="sec-body">' + body + '</div></section>';
+  }
+  // approach items: plain strings are paragraphs, [title, text] pairs are numbered steps
+  function stepsHtml(items) {
+    var text = items.filter(function (t) { return typeof t === 'string'; });
+    var steps = items.filter(function (t) { return typeof t !== 'string'; });
+    return paras(text, 't-body') + (steps.length ? '<ol class="steps">' + steps.map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + PORTFOLIO.rich(s[1]) + '</span></li>'; }).join('') + '</ol>' : '');
+  }
+  function statesHtml(states) {
+    return has(states) ? '<ol class="states" aria-label="Stay states">' + states.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '';
+  }
+  // the solution text sits beside its mockups, sticky on wide screens
+  function solutionHtml(p) {
+    if (!has(p.solution)) return '';
+    var shots = has(p.shots) ? '<div class="sol-shots">' + p.shots.map(function (s) {
+      if (s[2] && s[2].indexOf('composition') === 0) return '<figure><div class="frame"><button class="zoom" type="button" data-comp="' + s[2].split(':')[1] + '" aria-label="View ' + esc(s[1]) + ' full screen">' + DionDemo.shot(s[2].split(':')[1]) + '</button></div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
+      return '<figure><div class="frame">' + zoomImg(s[0], s[1], true) + '</div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
+    }).join('') + '</div>' : '';
+    return '<section class="sec-solution' + (shots ? '' : ' solo') + '" aria-labelledby="s-solution"><div class="sol-text"><h2 id="s-solution">Solution</h2>' + paras(p.solution, 't-body') + '</div>' + shots + '</section>';
+  }
+  // how the work got built: same layout as the solution, notes beside an annotated image
+  function workflowHtml(p) {
+    if (!has(p.workflow)) return '';
+    // no images: lay it out like the challenge section (heading left, text right)
+    if (!has(p.workflowImages)) return section('workflow', p.workflowTitle || 'Workflow highlights', paras(p.workflow, 't-body'));
+    var img = has(p.workflowImages) ? '<div class="sol-shots">' + p.workflowImages.map(function (w) { return '<figure><div class="frame' + (w[3] === 'zoom' ? ' frame-zoom' : '') + '">' + zoomImg(w[0], w[2] || w[1], true) + '</div><figcaption>' + esc(w[1]) + '</figcaption></figure>'; }).join('') + '</div>' : '';
+    return '<section class="sec-solution' + (img ? '' : ' solo') + '" aria-labelledby="s-workflow"><div class="sol-text"><h2 id="s-workflow">' + esc(p.workflowTitle || 'Workflow highlights') + '</h2>' + paras(p.workflow, 't-body') + '</div>' + img + '</section>';
+  }  // design results first; company figures sit in a separate, labelled context block
+  function resultsHtml(p) {
+    var ctx = has(p.context) ? '<div class="ctx"><p class="label">' + esc(p.contextLabel || 'company context') + '</p>' + paras(p.context, 't-soft') + '</div>' : '';
+    if (has(p.results)) return section('results', p.resultsTitle || 'Results & impact', PORTFOLIO.richList(p.results, 't-lead') + ctx);
+    return ctx ? section('context', 'Company context', paras(p.context, 't-soft')) : '';
+  }
 
   var views = {
     home: function () {
       return '<section class="hero"><div class="chips"><span class="chip">mobile apps</span><span class="chip">SaaS products</span><span class="chip">user research</span><span class="chip">user testing</span><span class="chip">data-informed designs</span></div>' +
         '<h1>Product design with the structure of <em>architecture</em> and the instincts of a <em>gamer</em>.</h1>' +
-        '<div class="btn-row"><a class="btn btn-primary" href="#/projects">projects</a><a class="btn btn-ghost" href="#/contact">contact me</a></div></section>' +
+        '<div class="btn-row"><a class="btn btn-primary" href="/projects">projects</a><a class="btn btn-ghost" href="/contact">contact me</a></div></section>' +
         '<div class="stack">' + cardWide(PROJECTS[0]) + '</div>' +
         '<div class="grid-2">' + PROJECTS.slice(1, 3).map(cardSmall).join('') + '</div>' +
-        '<div class="center"><a class="btn btn-ghost btn-sm" href="#/projects">all projects</a></div>' +
+        '<div class="center"><a class="btn btn-ghost btn-sm" href="/projects">all projects</a></div>' +
         '<hr class="rule"><section class="split"><div><p class="label">about</p>' +
         '<h2>With a background in architecture and a passion for video games, I bring a balance of structure, aesthetics, and a collaborative, playful approach to my work.</h2>' +
-        '<a class="btn btn-ghost btn-sm" href="#/about">about me</a></div>' +
-        '<div class="frame frame-about"><img src="' + A + 'about.png" alt="Maria Keleki"' + dim('about.png') + ' loading="lazy" decoding="async"></div></section>' + ctaBlock(false);
+        '<a class="btn btn-ghost btn-sm" href="/about">about me</a></div>' +
+        '<div class="frame frame-about">' + zoomImg('about.png', 'Maria Keleki', true) + '</div></section>' + ctaBlock(false);
     },
     projects: function () {
       var clients = CLIENTS.map(function (c) {
@@ -160,21 +124,25 @@
     detail: function (p) {
       var i = PROJECTS.indexOf(p);
       var next = PROJECTS[(i + 1) % PROJECTS.length];
-      var meta = [['year', p.year], ['timeframe', p.tl], ['tools', p.tools], ['category', p.cat]].map(function (m) { return '<div><span class="label">' + m[0] + '</span><span>' + esc(m[1]) + '</span></div>'; }).join('');
-      var shots = p.shots.map(function (s, n) {
-        return '<figure><p class="label">0' + (n + 1) + '</p><div class="frame">' + zoomImg(s[0], s[1], true) + '</div><figcaption>' + esc(s[1]) + '</figcaption></figure>';
-      }).join('');
-      var also = PROJECTS.filter(function (o) { return o !== p; }).map(function (o) { return '<a href="#/work/' + o.slug + '"><b>' + esc(o.name) + '</b><span>' + esc(o.cat) + '</span></a>'; }).join('');
-      return '<a class="back" href="#/projects">← projects</a>' +
-        '<section class="d-head"><h1>' + esc(p.name) + '</h1><p>' + esc(p.desc) + '</p></section>' +
+      var meta = [['year', p.year], ['timeframe', p.tl], ['role', p.role], ['company size', p.companySize]].filter(function (m) { return m[1]; }).map(function (m) { return '<div><span class="label">' + m[0] + '</span><span>' + esc(m[1]) + '</span></div>'; }).join('');
+      var stats = has(p.stats) ? '<ul class="stats" aria-label="Key numbers">' + p.stats.map(function (s) {
+        return '<li class="stat' + (s[2] ? ' stat-ctx' : '') + '"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span>' + (s[2] ? '<small>' + esc(s[2]) + '</small>' : '') + '</li>';
+      }).join('') + '</ul>' + (p.statsNote ? '<p class="stats-note">' + esc(p.statsNote) + '</p>' : '') : '';
+      var also = PROJECTS.filter(function (o) { return o !== p; }).map(function (o) { return '<a href="/work/' + o.slug + '"><b>' + esc(o.name) + '</b><span>' + esc(o.cat) + '</span></a>'; }).join('');
+      var role = has(p.roleText) ? section('role', 'Role & team', paras(p.roleText, 't-body')) : '';
+      var approach = has(p.approach) || has(p.states) ? section('approach', 'Approach', stepsHtml(p.approach || []) + statesHtml(p.states)) : '';
+      var decisions = has(p.decisions) ? section('decisions', 'Key decisions', p.decisions.map(function (d) { return '<div class="decision"><h3>' + esc(d[0]) + '</h3>' + paras(d[1], 't-body') + '</div>'; }).join('')) : '';
+      var results = resultsHtml(p);
+      return '<a class="back" href="/projects">← projects</a>' +
+        '<header class="d-head">' + kicker(p) + '<h1>' + esc(p.headline) + '</h1><p>' + esc(p.summary) + '</p>' + stats + '</header>' +
         '<div class="meta">' + meta + '</div>' +
-        '<div class="frame">' + (p.slug === 'dion' ? DionDemo.html() : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
+        '<div class="frame">' + (p.slug === 'dion' ? '<button class="zoom" type="button" data-demo aria-label="View the Dion demo full screen">' + DionDemo.html() + '</button>' : p.heroComp ? '<button class="zoom" type="button" data-comp="' + p.heroComp + '" aria-label="View the ' + esc(p.name) + ' walkthrough full screen">' + DionDemo.shot(p.heroComp) + '</button>' : zoomImg(p.img, p.name + ' screens', false)) + '</div>' +
         (p.slug === 'dion' ? '<p class="frame-note">Both videos were created by me in Figma, using its AI agent for motion design.</p>' : '') +
-        '<div class="two"><div><p class="label">problem</p>' + paras(p.problem, 't-body') + '</div><div><p class="label">solution</p>' + paras(p.solution, 't-body') + '</div></div>' +
-        '<div class="approach"><p>' + esc(p.approach) + '</p></div>' +
-        '<div class="two wide-gap"><div>' + paras(p.story, 't-soft') + '</div><div class="frame">' + zoomImg(p.photo, p.name, true) + '</div></div>' +
-        '<div class="two wide-gap"><div><p class="label">highlight</p>' + paras(p.highlight, 't-lead') + '</div><div><p class="label">the challenge</p>' + paras(p.challenge, 't-soft') + '</div></div>' +
-        '<div class="shots">' + shots + '</div>' +
+        (has(p.problem) ? section('problem', 'Problem', paras(p.problem, 't-body')) : '') +
+        role + approach +
+        (has(p.challenge) ? section('challenge', 'Challenge', paras(p.challenge, 't-body')) : '') +
+        solutionHtml(p) + decisions + workflowHtml(p) + results +
+        (has(p.nextSteps) ? section('next-steps', p.nextStepsTitle || 'Next steps', paras(p.nextSteps, 't-body')) : '') +
         '<section class="next"><p class="label">next project</p><div class="stack">' + cardWide(next) + '</div></section>' +
         '<section class="also"><p class="label">see also</p><div class="also-grid">' + also + '</div></section>';
     },
@@ -190,7 +158,7 @@
         '<p>I’ve worked on a wide range of products: a social app, a proptech platform, building management software, hiring tools, a marketplace and a mobile game. Each one taught me something different, and that breadth helps me spot patterns quickly and adapt to new domains.</p>' +
         '<p>Two traits shape how I work. I’m curious, so I ask questions until the problem makes sense. I also overthink, which means I’ve usually run through the edge cases and “what if” scenarios before anything reaches production.</p>' +
         '<p>When I’m not working, you’ll find me playing video games, making candles, working out or dancing Lindy Hop.</p></div>' +
-        '<div class="frame about-photo"><img src="' + A + 'about-page.png" alt="Maria Keleki"' + dim('about-page.png') + ' loading="lazy" decoding="async"></div></div>' +
+        '<div class="frame about-photo">' + zoomImg('about-page.png', 'Maria Keleki', true) + '</div></div>' +
         '<p class="label" style="margin-bottom:8px">work experience</p><div class="exp">' + exp + '</div>' +
         '<p class="label" style="margin:clamp(56px,8vw,96px) 0 20px">stack</p><ul class="tools">' + stack + '</ul>' + ctaBlock(false);
     },
@@ -202,11 +170,11 @@
   };
 
   function formHtml() {
-    return '<form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">' +
+    return '<form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="contact-form" novalidate>' +
       '<input type="hidden" name="form-name" value="contact">' +
       '<p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>' +
       '<div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Your name"></div>' +
-      '<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>' +
+      '<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" required autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" aria-describedby="email-err"><p class="err" id="email-err" role="alert" hidden>Enter a valid email address, like you@example.com.</p></div>' +
       '<div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required rows="6" placeholder="What would you like to talk about?"></textarea></div>' +
       '<p class="err" id="form-err" role="alert" hidden>Your message did not send. Try again, or reach out on LinkedIn.</p>' +
       '<div><button class="btn btn-primary" type="submit" id="send">Send message</button></div></form>';
@@ -218,9 +186,26 @@
     var btn = document.getElementById('send');
     var err = document.getElementById('form-err');
     var busy = false;
+    var email = document.getElementById('f-email');
+    var emailErr = document.getElementById('email-err');
+    // stricter than the browser's own check: one @, no spaces, a dotted domain and a top-level domain of 2+ letters
+    var EMAIL = /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
+    function validEmail(v) { return v.length <= 254 && EMAIL.test(v); }
+    function checkEmail(show) {
+      var ok = validEmail(email.value.trim());
+      email.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      emailErr.hidden = ok || !show;
+      return ok;
+    }
+    email.addEventListener('blur', function () { if (email.value) { email.value = email.value.trim(); checkEmail(true); } });
+    email.addEventListener('input', function () { if (!emailErr.hidden) checkEmail(true); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (busy) return;
+      email.value = email.value.trim();
+      var emailOk = checkEmail(true);
+      if (!form.checkValidity()) { form.reportValidity(); return; } // name and message are required
+      if (!emailOk) { email.focus(); return; }
       busy = true;
       err.hidden = true;
       btn.setAttribute('aria-busy', 'true');
@@ -237,16 +222,45 @@
     });
   }
 
+  var ROUTES = ['projects', 'about', 'contact'];
+
+  // old hash URLs (#/work/dion) are rewritten to their clean path, so links shared before the move still land on the right page
+  function fromHash() {
+    var m = /^#\/(.*)$/.exec(location.hash);
+    if (!m) return;
+    try { history.replaceState(null, '', '/' + m[1].replace(/^\/+|\/+$/g, '') + location.search); } catch (err) {}
+  }
+
   function parse() {
-    var h = (location.hash || '#/').replace(/^#\/?/, '').split('/');
-    if (h[0] === 'work') {
+    var h = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+    if (h[0] === 'work' && h.length === 2) {
       var p = PROJECTS.filter(function (x) { return x.slug === h[1]; })[0];
       if (p) return { route: 'detail', project: p };
     }
-    return { route: ['projects', 'about', 'contact'].indexOf(h[0]) > -1 ? h[0] : 'home' };
+    return { route: h.length === 1 && ROUTES.indexOf(h[0]) > -1 ? h[0] : 'home' };
   }
+  function pathFor(r) { return r.route === 'detail' ? '/work/' + r.project.slug : r.route === 'home' ? '/' : '/' + r.route; }
 
-  var TITLES = { home: 'Maria Keleki · Product designer', projects: 'Projects · Maria Keleki', about: 'About · Maria Keleki', contact: 'Contact · Maria Keleki' };
+  // title, description, canonical and share tags follow the page
+  function setTag(sel, attr, val) { var el = document.querySelector(sel); if (el) el.setAttribute(attr, val); }
+  function applyMeta(m) {
+    var og = m.ogDescription || m.description;
+    document.title = m.title;
+    setTag('meta[name="description"]', 'content', m.description);
+    setTag('link[rel="canonical"]', 'href', m.url);
+    setTag('meta[property="og:title"]', 'content', m.title);
+    setTag('meta[property="og:description"]', 'content', og);
+    setTag('meta[property="og:type"]', 'content', m.type);
+    setTag('meta[property="og:url"]', 'content', m.url);
+    setTag('meta[property="og:image"]', 'content', m.image);
+    setTag('meta[property="og:image:width"]', 'content', m.size[0]);
+    setTag('meta[property="og:image:height"]', 'content', m.size[1]);
+    setTag('meta[property="og:image:alt"]', 'content', m.imageAlt);
+    setTag('meta[name="twitter:title"]', 'content', m.title);
+    setTag('meta[name="twitter:description"]', 'content', og);
+    setTag('meta[name="twitter:image"]', 'content', m.image);
+    setTag('meta[name="twitter:image:alt"]', 'content', m.imageAlt);
+  }
 
   // every page: stagger the content in, hero parts first
   function intro() {
@@ -260,10 +274,12 @@
 
   function render() {
     var r = parse();
-    // home lives at the bare domain, so drop the "#/" a home link adds
-    if (r.route === 'home' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+    // keep the address bar canonical: no trailing slash or old "#/" hash, and unknown paths fall back to home
+    var want = pathFor(r);
+    if (location.pathname !== want || location.hash.indexOf('#/') === 0) history.replaceState(null, '', want + location.search);
+    if (lb.open) { lb.close(); lbCleanup(); }
     app.innerHTML = r.route === 'detail' ? views.detail(r.project) : views[r.route]();
-    document.title = r.route === 'detail' ? r.project.name + ' project · Maria Keleki' : TITLES[r.route];
+    applyMeta(PORTFOLIO.pageMeta(r.route, r.project));
     var active = r.route === 'detail' ? 'projects' : r.route;
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       if (a.getAttribute('data-nav') === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -283,29 +299,122 @@
   function setMenu(open) {
     menu.hidden = !open;
     menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    document.documentElement.classList.toggle('menu-open', open); // the page behind does not scroll while the menu is open
   }
-  var menuScrollY = 0;
-  menuBtn.addEventListener('click', function () { menuScrollY = window.scrollY; setMenu(menu.hidden); });
-  window.addEventListener('scroll', function () { if (!menu.hidden && Math.abs(window.scrollY - menuScrollY) > 8) setMenu(false); }, { passive: true });
+  menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+  window.addEventListener('resize', function () { if (!menu.hidden && window.innerWidth >= 720) setMenu(false); });
   document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
-  window.addEventListener('hashchange', render);
+  // clean URLs: internal links use the History API instead of a full page load
+  function navigate(path) {
+    if (path !== location.pathname) history.pushState(null, '', path);
+    render();
+  }
+  function isRoute(path) {
+    var h = path.replace(/^\/+|\/+$/g, '').split('/');
+    if (h[0] === '') return h.length === 1;
+    if (h[0] === 'work') return h.length === 2 && PROJECTS.some(function (x) { return x.slug === h[1]; });
+    return h.length === 1 && ROUTES.indexOf(h[0]) > -1;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin || a.hash || a.search) return;
+    if (!isRoute(a.pathname)) return;
+    e.preventDefault();
+    navigate(a.pathname === '/' ? '/' : a.pathname.replace(/\/+$/, ''));
+  });
+  function onNav() { fromHash(); render(); }
+  window.addEventListener('popstate', onNav);
+  window.addEventListener('hashchange', onNav);
 
   // full-screen image viewer, native dialog
   var lb = document.getElementById('lightbox');
   var lbImg = lb.querySelector('img');
   var lbOpener = null;
+  // videos open full screen as the two phone screens, as large as the viewport allows
+  var lbDemo = document.createElement('div');
+  lbDemo.className = 'lb-demo';
+  lbDemo.hidden = true;
+  lb.appendChild(lbDemo);
   app.addEventListener('click', function (e) {
     var b = e.target.closest('.zoom');
     if (!b) return;
     lbOpener = b;
+    lbKeyboard = e.detail === 0; // opened with Enter/Space, not a pointer
+    if (b.hasAttribute('data-comp') && b.getAttribute('data-comp') !== 'prosperty' && window.matchMedia('(max-width: 719px)').matches) {
+      lbImg.hidden = true;
+      lbDemo.hidden = false;
+      lbDemo.innerHTML = DionDemo.fullShot(b.getAttribute('data-comp'));
+      lb.classList.add('lb-solid', 'lb-light');
+      if (/^(modo|access|requests)$/.test(b.getAttribute('data-comp'))) lb.classList.add('lb-modo');
+      lb.showModal();
+      DionDemo.playFull(lbDemo);
+      return;
+    }
+    if (b.hasAttribute('data-comp')) {
+      lbImg.hidden = true;
+      lbDemo.hidden = false;
+      lbDemo.className = 'lb-demo lb-comp';
+      lbDemo.innerHTML = DionDemo.shot(b.getAttribute('data-comp'), true);
+      lb.showModal();
+      DionDemo.mount(lbDemo.firstChild);
+      return;
+    }
+    if (b.hasAttribute('data-demo')) {
+      lbImg.hidden = true;
+      lbDemo.hidden = false;
+      lbDemo.innerHTML = DionDemo.fullHtml();
+      lb.classList.add('lb-solid', 'lb-dark');
+      lb.showModal();
+      DionDemo.playFull(lbDemo);
+      return;
+    }
+    lbImg.hidden = false;
     lbImg.src = b.getAttribute('data-src');
     lbImg.alt = b.getAttribute('data-alt');
     lb.showModal();
   });
-  lb.addEventListener('click', function () { lb.close(); });
-  lb.addEventListener('close', function () { lbImg.removeAttribute('src'); if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true }); lbOpener = null; });
-  window.addEventListener('hashchange', function () { if (lb.open) lb.close(); });
+  // runs on every way of closing (tap, Esc, navigation) and is safe to run twice
+  function lbCleanup() {
+    lbImg.removeAttribute('src');
+    lbDemo.innerHTML = '';
+    lbDemo.hidden = true;
+    lbDemo.className = 'lb-demo';
+    if (typeof lbPause !== 'undefined') lbPause.classList.remove('on');
+    lb.classList.remove('lb-solid', 'lb-light', 'lb-dark', 'lb-modo');
+    // give focus back to the opener only for keyboard users; after a tap or click it would show a focus ring
+    if (lbKeyboard && lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
+    else if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    lbOpener = null;
+    lbKeyboard = false;
+  }
+  var lbKeyboard = false;
+  lb.addEventListener('keydown', function () { lbKeyboard = true; });
+  // tapping a video pauses or resumes it; tapping anywhere else (or the x) closes the viewer
+  lb.addEventListener('click', function (e) {
+    var all = lb.querySelectorAll('video');
+    // with videos open, a tap anywhere toggles playback; only the x closes
+    if (all.length && !(e.target.closest && e.target.closest('.lb-close'))) {
+      var pause = !all[0].paused;
+      Array.prototype.forEach.call(all, function (x) { if (pause) x.pause(); else x.play().catch(function () {}); });
+      lbPause.classList.toggle('on', pause);
+      return;
+    }
+    lb.close(); lbCleanup();
+  });
+  // subtle pause mark in the middle while the videos are stopped
+  var lbPause = document.createElement('div');
+  lbPause.className = 'lb-pause';
+  lbPause.setAttribute('aria-hidden', 'true');
+  lbPause.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  lb.appendChild(lbPause);
+  // the dialog itself takes focus on open, so the x is not left highlighted
+  lb.setAttribute('tabindex', '-1');
+  var showModal = lb.showModal.bind(lb);
+  lb.showModal = function () { showModal(); lb.focus({ preventScroll: true }); };
+  lb.addEventListener('close', lbCleanup);
 
   // ripple from the press point on buttons (pointer only, not cards)
   document.addEventListener('pointerdown', function (e) {
@@ -345,6 +454,8 @@
   // cursor spotlight, pointer devices only
   var spot = document.getElementById('spot');
   var hot = document.getElementById('gridhot');
+  // the grid layer follows the page on every device (phones show it as soft glowing spots, see styles.css)
+  window.addEventListener('scroll', function () { hot.style.setProperty('--sy', -window.scrollY + 'px'); }, { passive: true });
   if (window.matchMedia('(hover: hover)').matches) {
     window.addEventListener('mousemove', function (e) {
       hot.style.setProperty('--sy', -window.scrollY + 'px');
@@ -354,5 +465,6 @@
     document.documentElement.addEventListener('mouseleave', function () { spot.style.opacity = 0; hot.style.opacity = 0; });
   }
 
+  fromHash();
   render();
 })();
