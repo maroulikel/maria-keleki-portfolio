@@ -8,7 +8,7 @@ const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 
 async function send(res, file, status = 200) {
   const data = await readFile(file);
-  res.writeHead(status, { 'Content-Type': types[extname(file)] || 'application/octet-stream' });
+  res.writeHead(status, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); // local preview: never serve a stale copy
   res.end(data);
 }
 
