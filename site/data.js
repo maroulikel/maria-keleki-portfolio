@@ -102,7 +102,7 @@
       headline: 'Recruiters can now post jobs from their phone, a first for Workable.',
       summary: 'End-to-end job post creation, editing and publishing on iOS and Android, previously desktop-only.',
       problem: ['Recruiters don’t sit at a desk all day, but creating and editing job posts was desktop-only.', 'Users had been asking for mobile access for a long time.'],
-      roleText: ['I joined in **January 2022** as the dedicated product designer for the native iOS and Android apps.', 'I worked in a product squad, and the whole mobile flow was mine, based on the existing desktop flow.'],
+      roleText: ['I joined in **January 2022** as the dedicated product designer for the native iOS and Android apps.', 'I worked in a product squad and owned the whole mobile flow, adapting the existing desktop flow end to end.'],
       approach: ['**20** users took unmoderated usability tests on UserTesting.com. The findings were fine, with no major problems.'],
       challenge: ['Translating a form-heavy desktop workflow into a native mobile experience without losing functionality or overwhelming someone in the middle of their day, inside an established design system that had to be respected, not reinvented.'],
       solution: ['The full desktop capability (title, description, requirements, screening questions) rebuilt for native mobile.', 'Every interaction is designed for speed and clarity, since recruiters use it in moments between other tasks.'],
