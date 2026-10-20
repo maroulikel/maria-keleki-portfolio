@@ -52,7 +52,8 @@
   function dim(f) { var d = SIZES[f]; return d ? ' width="' + d[0] + '" height="' + d[1] + '"' : ''; }
 
   function zoomImg(src, alt, lazy) {
-    return '<button class="zoom" type="button" data-src="' + A + esc(src) + '" data-alt="' + esc(alt) + '" aria-label="View ' + esc(alt) + ' full screen"><img src="' + A + esc(src) + '" alt="' + esc(alt) + '"' + dim(src) + ' decoding="async"' + (lazy ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
+    var u = src.charAt(0) === '/' ? src : A + src;
+    return '<button class="zoom" type="button" data-src="' + esc(u) + '" data-alt="' + esc(alt) + '" aria-label="View ' + esc(alt) + ' full screen"><img src="' + esc(u) + '" alt="' + esc(alt) + '"' + dim(src) + ' decoding="async"' + (lazy ? ' loading="lazy"' : ' fetchpriority="high"') + '></button>';
   }
 
   var ctaBlock = function (noRule) {
@@ -85,7 +86,7 @@
   // how the work got built: same layout as the solution, notes beside an annotated image
   function workflowHtml(p) {
     if (!has(p.workflow)) return '';
-    var img = p.workflowImage ? '<div class="sol-shots"><figure><div class="frame">' + zoomImg(p.workflowImage[0], p.workflowImage[1], true) + '</div><figcaption>' + esc(p.workflowImage[1]) + '</figcaption></figure></div>' : '';
+    var img = has(p.workflowImages) ? '<div class="sol-shots">' + p.workflowImages.map(function (w) { return '<figure><div class="frame">' + zoomImg(w[0], w[2] || w[1], true) + '</div><figcaption>' + esc(w[1]) + '</figcaption></figure>'; }).join('') + '</div>' : '';
     return '<section class="sec-solution' + (img ? '' : ' solo') + '" aria-labelledby="s-workflow"><div class="sol-text"><h2 id="s-workflow">' + esc(p.workflowTitle || 'Workflow highlights') + '</h2>' + paras(p.workflow, 't-body') + '</div>' + img + '</section>';
   }  // design results first; company figures sit in a separate, labelled context block
   function resultsHtml(p) {
