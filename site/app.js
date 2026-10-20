@@ -91,7 +91,7 @@
   }  // design results first; company figures sit in a separate, labelled context block
   function resultsHtml(p) {
     var ctx = has(p.context) ? '<div class="ctx"><p class="label">' + esc(p.contextLabel || 'company context') + '</p>' + paras(p.context, 't-soft') + '</div>' : '';
-    if (has(p.results)) return section('results', p.resultsTitle || 'Results & impact', paras(p.results, 't-lead') + ctx);
+    if (has(p.results)) return section('results', p.resultsTitle || 'Results & impact', PORTFOLIO.richList(p.results, 't-lead') + ctx);
     return ctx ? section('context', 'Company context', paras(p.context, 't-soft')) : '';
   }
 

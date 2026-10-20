@@ -48,7 +48,7 @@
       // Expected, not measured: there are no results yet.
       // TODO(maria): once the app has launched, replace the expected impact with measured results (support tickets about the stay, on-time payments, check-in).
       resultsTitle: 'Expected impact & next steps',
-      results: ['The app launches in **November 2026** as a first version (MVP), so what follows are assumptions, not measured results.', 'We expect fewer support tickets with questions about the stay, more payments made on time and easier check-ins.', 'We will test these assumptions with data: support tickets about the stay and about check-in, and how often payments are made on time, all compared with how things work today, as there is no baseline yet.', 'We will improve the app from how tenants use it and from the support tickets.']
+      results: ['The app launches in **November 2026** as a first version (MVP), so what follows are assumptions, not measured results.', 'We expect fewer support tickets with questions about the stay, more payments made on time and easier check-ins.', 'The data we will track to test these assumptions:', ['Support tickets about the stay', 'Support tickets about check-in', 'Whether payments are made on time', 'How tenants use the app'], 'There is no baseline yet, so we will compare with how things work today, and improve the app from what the data and the tickets show.']
     },
     { slug: 'billys', name: 'Billys', year: '2022-2024', cat: 'Product & Design', tl: '2 years', img: 'billys-1.png',
       type: 'Web', role: 'Founding Product Designer',
@@ -148,6 +148,12 @@
   // escaped text where **key numbers** become <strong>
   function rich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
 
-  var api = { rich: rich, SITE: SITE, PROJECTS: PROJECTS, SIZES: SIZES, PAGES: PAGES, pageMeta: pageMeta };
+  // results text: a string is a paragraph, an array of strings is a short bullet list
+  function richList(items, cls) {
+    return items.map(function (t) {
+      return Array.isArray(t) ? '<ul class="t-list">' + t.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul>' : '<p class="' + cls + '">' + rich(t) + '</p>';
+    }).join('');
+  }
+  var api = { richList: richList, rich: rich, SITE: SITE, PROJECTS: PROJECTS, SIZES: SIZES, PAGES: PAGES, pageMeta: pageMeta };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PORTFOLIO = api;
 })(this);

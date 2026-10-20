@@ -66,7 +66,7 @@ function article(p) {
     (steps.length ? '<ol class="steps">' + steps.map((s) => `<li><b>${esc(s[0])}</b><span>${D.rich(s[1])}</span></li>`).join('') + '</ol>' : '') +
     (has(p.states) ? '<ol class="states" aria-label="Stay states">' + p.states.map((s) => `<li>${esc(s)}</li>`).join('') + '</ol>' : '')) : '';
   const ctx = has(p.context) ? `<div class="ctx"><p class="label">${esc(p.contextLabel || 'company context')}</p>${paras(p.context, 't-soft')}</div>` : '';
-  const results = has(p.results) ? section('results', p.resultsTitle || 'Results & impact', paras(p.results, 't-lead') + ctx)
+  const results = has(p.results) ? section('results', p.resultsTitle || 'Results & impact', D.richList(p.results, 't-lead') + ctx)
     : (has(p.context) ? section('context', 'Company context', paras(p.context, 't-soft')) : '');
   const solution = has(p.solution) ? section('solution', 'Solution', paras(p.solution, 't-body') +
     (has(p.shots) ? p.shots.map((s) => `<figure><div class="frame"><img src="/assets/${s[0]}" alt="${esc(s[1])}" loading="lazy"></div><figcaption>${esc(s[1])}</figcaption></figure>`).join('') : '')) : '';
