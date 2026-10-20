@@ -69,7 +69,7 @@ function article(p) {
   const results = has(p.results) ? section('results', p.resultsTitle || 'Results & impact', D.richList(p.results, 't-lead') + ctx)
     : (has(p.context) ? section('context', 'Company context', paras(p.context, 't-soft')) : '');
   const solution = has(p.solution) ? section('solution', 'Solution', paras(p.solution, 't-body') +
-    (has(p.shots) ? p.shots.map((s) => `<figure><div class="frame"><img src="${s[0].startsWith('/') ? s[0] : '/assets/' + s[0]}" alt="${esc(s[1])}" loading="lazy"></div><figcaption>${esc(s[1])}</figcaption></figure>`).join('') : '')) : '';
+    (has(p.shots) ? p.shots.map((s) => `<figure><div class="frame"><img src="/assets/${s[0]}" alt="${esc(s[1])}" loading="lazy"></div><figcaption>${esc(s[1])}</figcaption></figure>`).join('') : '')) : '';
   const d = D.SIZES[p.img];
   return '<a class="back" href="/projects">← projects</a>' +
     `<header class="d-head"><p class="label eyebrow-up">${esc(p.type)} — ${esc(p.name)} · ${esc(p.year)}</p><h1>${esc(p.headline)}</h1><p>${esc(p.summary)}</p>${stats}</header>` +
