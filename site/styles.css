@@ -223,7 +223,14 @@ h1, h2, h3, p { margin-top: 0; }
 .lb-phones::-webkit-scrollbar { display: none; }
 .lb-video { flex: none; height: min(92dvh, 1100px); width: auto; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 11% / 5%; border: 3px solid #2a2a2c; background: #000; box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .8); scroll-snap-align: center; }
 .lb-video:first-child { margin-left: auto; }
-.lb-video:last-child { margin-right: auto; }.lb::backdrop { background: transparent; }
+.lb-video:last-child { margin-right: auto; }
+/* phones: open a little smaller, so the next video peeks in from the right and invites a swipe */
+@media (max-width: 719px) {
+  .lb-phones { padding: 0 16px; scroll-padding-inline: 16px; }
+  .lb-video { height: min(86dvh, calc(78vw * 844 / 390)); scroll-snap-align: start; }
+  .lb-video:first-child { margin-left: 0; }
+  .lb-video:last-child { margin-right: 0; }
+}.lb::backdrop { background: transparent; }
 .lb-close { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); cursor: pointer; transition: transform var(--dur-fast) var(--ease); }
 .lb-close:active { transform: scale(.94); }
 html:has(.lb[open]) { overflow: hidden; }
