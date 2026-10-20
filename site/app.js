@@ -326,7 +326,7 @@
       lbImg.hidden = true;
       lbDemo.hidden = false;
       lbDemo.className = 'lb-demo lb-comp';
-      lbDemo.innerHTML = DionDemo.shot();
+      lbDemo.innerHTML = DionDemo.shot(true);
       lb.showModal();
       DionDemo.mount(lbDemo.firstChild);
       return;

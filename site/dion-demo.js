@@ -7,7 +7,7 @@
   function html() {
     var notch = '<span class="dd-notch"></span>';
     function phone(cls, name) {
-      return '<div class="dd-phone ' + cls + '"><div class="dd-screen"><div class="scr"><video class="dd-video" src="' + D + name + '.mp4" poster="' + D + name + '-poster.webp" width="390" height="844" muted loop playsinline preload="metadata" tabindex="-1"></video>' + notch + '</div></div></div>';
+      return '<div class="dd-phone ' + cls + '"><div class="dd-screen"><div class="scr"><video class="dd-video" src="' + SHOT + name + '-sm.mp4" poster="' + D + name + '-poster.webp" width="390" height="844" muted loop playsinline preload="metadata" tabindex="-1"></video>' + notch + '</div></div></div>';
     }
     return '<div class="dd" role="img" aria-label="' + LABEL + '"><div class="dd-stage" aria-hidden="true">' +
       phone('dd-l', 'profile-swipe') + phone('dd-r', 'send-drink') +
@@ -18,10 +18,10 @@
   var SHOT_LABEL = 'Dion Drinks tab scrolling through pending drinks, drinks ready to redeem, upcoming plans and past drinks, next to the drink details screen with a Redeem your drink button.';
 
   // the Drinks mockup: same light grid background as the still image, two phones on one line
-  function shot() {
+  function shot(big) {
     var notch = '<span class="dd-notch"></span>';
     return '<div class="dd dd-light" role="img" aria-label="' + SHOT_LABEL + '"><div class="dd-stage" aria-hidden="true">' +
-      '<div class="dd-phone dd-l"><div class="dd-screen"><div class="scr"><video class="dd-video" src="' + SHOT + 'drinks-scroll.mp4#t=0.1" width="390" height="844" muted loop playsinline preload="auto" tabindex="-1"></video>' + notch + '</div></div></div>' +
+      '<div class="dd-phone dd-l"><div class="dd-screen"><div class="scr"><video class="dd-video" src="' + SHOT + (big ? 'drinks-scroll.mp4' : 'drinks-scroll-sm.mp4') + '#t=0.1" width="390" height="844" muted loop playsinline preload="auto" tabindex="-1"></video>' + notch + '</div></div></div>' +
       '<div class="dd-phone dd-r"><div class="dd-screen"><div class="scr"><img src="' + SHOT + 'drink-detail.png" alt="" width="390" height="844">' + notch + '</div></div></div>' +
       '</div></div>';
   }
