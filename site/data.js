@@ -72,7 +72,7 @@
       companySize: '~350 people',
       headline: 'Small merchants no longer need an XML feed to sell on Skroutz.',
       summary: 'A pandemic case study: a manual product upload flow within the Skroutz Partners platform, built during Covid-19 for merchants without technical resources.',
-      stats: [['1,000+', 'small and medium businesses joined'], ['50%', 'GMV growth during the pandemic', 'platform-wide']],
+      stats: [['500+', 'small and medium businesses joined'], ['50%', 'GMV growth during the pandemic', 'platform-wide']],
       problem: ['Joining Skroutz required technical know-how: XML feeds, organised product catalogues and digital infrastructure.', 'When Covid shut physical retail, thousands of small and medium shops needed to get online fast, and the existing tools weren’t built for them.'],
       roleText: ['Skroutz was an established company, not a startup. I joined in **March 2020** on the Core Product team, then moved to the Partners Product team, the merchant-facing platform.', 'I worked in a product squad, and the whole manual upload flow was mine.'],
       approach: [['6 moderated tests', 'With the UX research team, we tested the MVP with merchants using Figma prototypes.'], ['Key finding', '**4 of 6** merchants could not see important details on the success screen without scrolling, so I redesigned that screen.'], ['Wider feedback', 'The tests also gave valuable feedback on SKUs and order management in general.']],
