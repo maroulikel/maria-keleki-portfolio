@@ -244,6 +244,8 @@ h1, h2, h3, p { margin-top: 0; }
 }.lb::backdrop { background: transparent; }
 .lb-close { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); cursor: pointer; transition: transform var(--dur-fast) var(--ease); }
 .lb-close:active { transform: scale(.94); }
+.lb:focus { outline: 0; }
+.lb video { cursor: pointer; }
 html:has(.lb[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .lb img { transition: none; transform: none; } @starting-style { .lb[open] img { transform: none; } } }
 .frame-about, .about-photo { position: relative; --px: 50%; --py: 50%; }

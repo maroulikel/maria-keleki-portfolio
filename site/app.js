@@ -367,7 +367,16 @@
     if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
     lbOpener = null;
   }
-  lb.addEventListener('click', function () { lb.close(); lbCleanup(); });
+  // tapping a video pauses or resumes it; tapping anywhere else (or the x) closes the viewer
+  lb.addEventListener('click', function (e) {
+    var v = e.target.closest && e.target.closest('video');
+    if (v && lb.contains(v)) { if (v.paused) v.play().catch(function () {}); else v.pause(); return; }
+    lb.close(); lbCleanup();
+  });
+  // the dialog itself takes focus on open, so the x is not left highlighted
+  lb.setAttribute('tabindex', '-1');
+  var showModal = lb.showModal.bind(lb);
+  lb.showModal = function () { showModal(); lb.focus({ preventScroll: true }); };
   lb.addEventListener('close', lbCleanup);
 
   // ripple from the press point on buttons (pointer only, not cards)
