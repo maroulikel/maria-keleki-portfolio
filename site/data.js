@@ -38,7 +38,6 @@
       companySize: '~40 people',
       headline: 'One app for the whole stay, launching November 2026.',
       summary: 'A tenant web app for long-term stays: booking details, access info, payments and requests.',
-      stats: [['5', 'stay states designed'], ['Nov 2026', 'launch']],
       problem: ['A stay involves small, time-sensitive information: when to arrive, how to get in, what is due and when. Tenants end up searching emails and messages for it.', 'Each question to the support team costs time on both sides, especially around move-in day.'],
       roleText: ['I worked as an external collaborator at an early-stage startup. The main product was already live, and the tenants’ app is a new product.', 'I worked alongside the product team and designed the app in Figma, covering every state a stay moves through.'],
       approach: ['The My Stays screen leads with what matters at that moment: check-in and access details the day before move-in, the next payment and the most-used actions during the stay.'],
