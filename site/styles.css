@@ -481,26 +481,26 @@ form { display: flex; flex-direction: column; gap: 20px; }
 .dd-light .dd-screen { width: 368px; height: 797px; border-radius: 48px; }
 .dd-light .scr { transform: scale(.9436); border-radius: 46px; }
 
-/* phones only: the full-screen grid shows a bit stronger in two soft spots, using a gradient mask */
+/* phones only: in full screen the grid fades in and out in a few soft spots */
 @media (max-width: 719px) {
   .lb-dark::before, .lb-light::before {
     content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background-size: 64.5px 64.5px; background-position: 46px 44.5px;
-    -webkit-mask-image: radial-gradient(circle 68vw at 88% 14%, #000 0%, transparent 74%), radial-gradient(circle 72vw at 6% 90%, #000 0%, transparent 74%);
-    mask-image: radial-gradient(circle 68vw at 88% 14%, #000 0%, transparent 74%), radial-gradient(circle 72vw at 6% 90%, #000 0%, transparent 74%);
+    -webkit-mask-image: radial-gradient(circle 70vw at 90% 10%, #000 0%, transparent 78%), radial-gradient(circle 64vw at 4% 48%, #000 0%, transparent 78%), radial-gradient(circle 72vw at 88% 90%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(circle 70vw at 90% 10%, #000 0%, transparent 78%), radial-gradient(circle 64vw at 4% 48%, #000 0%, transparent 78%), radial-gradient(circle 72vw at 88% 90%, #000 0%, transparent 78%);
   }
-  .lb-dark::before { background-image: linear-gradient(to right, rgba(255,255,255,.42) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.42) 1px, transparent 1px); }
-  .lb-light::before { background-image: linear-gradient(to right, rgba(0,0,0,.3) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.3) 1px, transparent 1px); }
+  .lb-dark::before { background-image: linear-gradient(to right, rgba(255,255,255,.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.2) 1px, transparent 1px); }
+  .lb-light::before { background-image: linear-gradient(to right, rgba(0,0,0,.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.14) 1px, transparent 1px); }
   .lb-dark .lb-demo, .lb-light .lb-demo { position: relative; z-index: 1; }
   .lb-close { z-index: 2; }
 }
 
-/* phones: the page background glows with a stronger grid in a few soft spots, as the grid scrolls under them */
+/* phones: soft spots of slightly brighter grid on the page background, kept subtle; the grid scrolls under them */
 @media (max-width: 719px) {
   .bg-grid-hot {
     display: block; opacity: 1 !important;
-    background-image: linear-gradient(to right, rgba(255,255,255,.34) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.34) 1px, transparent 1px);
-    -webkit-mask-image: radial-gradient(circle 62vw at 94% 10%, #000 0%, transparent 72%), radial-gradient(circle 56vw at 2% 46%, #000 0%, transparent 72%), radial-gradient(circle 66vw at 90% 88%, #000 0%, transparent 72%);
-    mask-image: radial-gradient(circle 62vw at 94% 10%, #000 0%, transparent 72%), radial-gradient(circle 56vw at 2% 46%, #000 0%, transparent 72%), radial-gradient(circle 66vw at 90% 88%, #000 0%, transparent 72%);
+    background-image: linear-gradient(to right, rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.13) 1px, transparent 1px);
+    -webkit-mask-image: radial-gradient(circle 70vw at 94% 10%, #000 0%, transparent 80%), radial-gradient(circle 62vw at 2% 46%, #000 0%, transparent 80%), radial-gradient(circle 74vw at 90% 88%, #000 0%, transparent 80%);
+    mask-image: radial-gradient(circle 70vw at 94% 10%, #000 0%, transparent 80%), radial-gradient(circle 62vw at 2% 46%, #000 0%, transparent 80%), radial-gradient(circle 74vw at 90% 88%, #000 0%, transparent 80%);
   }
 }
