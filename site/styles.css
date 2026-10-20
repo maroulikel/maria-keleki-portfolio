@@ -246,6 +246,8 @@ h1, h2, h3, p { margin-top: 0; }
 .lb-close:active { transform: scale(.94); }
 .lb:focus { outline: 0; }
 .lb video { cursor: pointer; }
+.lb-pause { position: fixed; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.35); color: rgba(255,255,255,.8); pointer-events: none; opacity: 0; transform: scale(.9); transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); z-index: 1; }
+.lb-pause.on { opacity: 1; transform: none; }
 html:has(.lb[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .lb img { transition: none; transform: none; } @starting-style { .lb[open] img { transform: none; } } }
 .frame-about, .about-photo { position: relative; --px: 50%; --py: 50%; }

@@ -363,6 +363,7 @@
     lbDemo.innerHTML = '';
     lbDemo.hidden = true;
     lbDemo.className = 'lb-demo';
+    if (typeof lbPause !== 'undefined') lbPause.classList.remove('on');
     lb.classList.remove('lb-solid', 'lb-light', 'lb-dark', 'lb-modo');
     if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
     lbOpener = null;
@@ -370,9 +371,20 @@
   // tapping a video pauses or resumes it; tapping anywhere else (or the x) closes the viewer
   lb.addEventListener('click', function (e) {
     var v = e.target.closest && e.target.closest('video');
-    if (v && lb.contains(v)) { if (v.paused) v.play().catch(function () {}); else v.pause(); return; }
+    if (v && lb.contains(v)) {
+      var all = lb.querySelectorAll('video'), pause = !v.paused;
+      Array.prototype.forEach.call(all, function (x) { if (pause) x.pause(); else x.play().catch(function () {}); });
+      lbPause.classList.toggle('on', pause);
+      return;
+    }
     lb.close(); lbCleanup();
   });
+  // subtle pause mark in the middle while the videos are stopped
+  var lbPause = document.createElement('div');
+  lbPause.className = 'lb-pause';
+  lbPause.setAttribute('aria-hidden', 'true');
+  lbPause.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  lb.appendChild(lbPause);
   // the dialog itself takes focus on open, so the x is not left highlighted
   lb.setAttribute('tabindex', '-1');
   var showModal = lb.showModal.bind(lb);
