@@ -79,7 +79,8 @@
       challenge: ['Every product category has its own attributes and logic: a coffee machine and a pair of running shoes have almost nothing in common. One flow had to feel simple and guided for any product, without losing category-specific flexibility.'],
       solution: ['Merchants search the Skroutz catalogue by product name, MPN, EAN or ISBN, select a match and add their availability, price and quantity.', 'If the product doesn’t exist, a three-step flow guides them through category, product information and pricing. No spreadsheets, no integrations.'],
       shots: [['skroutz-3.png', 'Manual product creation flow.'], ['skroutz-4.png', 'Product added successfully.']],
-      results: ['Merchants previously needed an XML feed to appear on the marketplace. The manual flow removed that barrier for small and medium merchants, who were less mature technically.']
+      // TODO(maria): number of SKUs (products) created through the manual flow, with the period, then add it as a results line and a chip.
+      results: ['**500+** small and medium businesses joined during the pandemic.', 'Merchants previously needed an XML feed to appear on the marketplace. The manual flow removed that barrier for small and medium merchants, who were less mature technically.']
       // TODO(maria): Skroutz next steps.
     },
     { slug: 'prosperty', name: 'Prosperty', year: '2024', cat: 'UI/UX', tl: '2 months', img: 'prosperty-1.png',
