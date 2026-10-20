@@ -7,7 +7,7 @@
   var CLIENTS = [
     ['Dion', 1, 114, 48, 'https://dionapp.com', 42], ['Prosperty', 6, 225, 46, 'https://theprosperty.com', 30],
     ['Billys', 2, 91, 44, 'https://billys.gr', 40], ['Skroutz', 4, 158, 52, 'https://www.skroutz.gr', 38],
-    ['Workable', 3, 246, 46, 'https://www.workable.com', 0], ['Moving Doors', 5, 331, 27, 'https://movingdoors.com', 0]
+    ['Workable', 3, 246, 46, 'https://www.workable.com', 0], ['Mooving Doors', 5, 331, 27, 'https://movingdoors.com', 0]
   ];
 
   var EXPERIENCE = [
@@ -15,10 +15,10 @@
     { years: '2022 — 2024', co: 'Billys', role: 'Founding Product Designer', lines: ['Joined as founding designer, partnering with the product owner to revamp the entire platform from MVP to production-ready.', 'Led user interviews and continuous feedback sessions, ensuring product direction was grounded in real customer needs.', 'Designed and facilitated remote usability tests as part of the full platform revamp, uncovering friction points and validating new features before release.', 'Used Hotjar session recordings and heatmaps to identify usability issues and back design decisions with behavioral data.', 'Contributed actively to product strategy, shaping the roadmap and prioritizing features based on user insights and business goals.'] },
     { years: '2022', co: 'Workable', role: 'Product Designer', lines: ['Dedicated designer for Workable\'s native mobile apps on iOS and Android.', 'Led the design of a major new feature, job post creation on mobile (previously web-only), expanding functionality and improving recruiter workflows.', 'Ran unmoderated usability tests via UserTesting.com, collecting offline user insights that guided iterations and validated the job post creation flow.'] },
     { years: '2020 — 2021', co: 'Skroutz', role: 'Product Designer', lines: ['Designed the manual product upload flow (in addition to XML imports), empowering small shops to join the platform more easily.', 'Participated in moderated usability tests and user interviews, uncovering barriers for smaller shops and informing design iterations.'] },
-    { years: '2018 — 2019', co: 'Perfect Square Games', role: 'C-Founder & Designer', lines: ['Co-founded a small indie game studio and designed the entire UI/UX of a 2D mobile platform puzzle game.', 'Created all game assets, illustrations, and visual elements, ensuring a cohesive look and feel.', 'Built intuitive user flows and in-game interfaces, improving playability and overall user experience.', 'Balanced creative design with technical constraints, collaborating closely with a team of 3 developers to bring the game to life.'] }
+    { years: '2018 — 2019', co: 'Perfect Square Games', role: 'Co-Founder & Designer', lines: ['Co-founded a small indie game studio and designed the entire UI/UX of a 2D mobile platform puzzle game.', 'Created all game assets, illustrations, and visual elements, ensuring a cohesive look and feel.', 'Built intuitive user flows and in-game interfaces, improving playability and overall user experience.', 'Balanced creative design with technical constraints, collaborating closely with a team of 3 developers to bring the game to life.'] }
   ];
 
-  var STACK = [['Claude', 'everything'], ['Figma', 'product design'], ['Notion', 'productivity'], ['Slack', 'communication'], ['Discord', 'communication'], ['ChatGPT', 'ux writing'], ['Mixpanel', 'data'], ['Hotjar', 'data'], ['UXcam', 'user recordings'], ['Steam', 'fun'], ['Spotify', 'music']];
+  var STACK = [['Claude', 'everything'], ['Figma', 'product design'], ['Notion', 'productivity'], ['Slack', 'communication'], ['Discord', 'communication'], ['ChatGPT', 'ux writing'], ['Mixpanel', 'data'], ['Hotjar', 'data'], ['UXCam', 'user recordings'], ['Steam', 'fun'], ['Spotify', 'music']];
 
   var app = document.getElementById('app');
   var menu = document.getElementById('menu');
@@ -112,8 +112,8 @@
     },
     projects: function () {
       var clients = CLIENTS.map(function (c) {
-        var wide = c[0] === 'Workable' || c[0] === 'Moving Doors';
-        var w = c[0] === 'Moving Doors' ? 205 : c[0] === 'Workable' ? 170 : Math.round((c[2] / c[3]) * c[5]);
+        var wide = c[0] === 'Workable' || c[0] === 'Mooving Doors';
+        var w = c[0] === 'Mooving Doors' ? 205 : c[0] === 'Workable' ? 170 : Math.round((c[2] / c[3]) * c[5]);
         return '<a class="client' + (wide ? ' wide' : '') + (wide ? ' is-wide' : '') + '" href="' + c[4] + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(c[0]) + '"><img src="' + A + 'logos/client-' + c[1] + '.svg" alt="" width="' + w + '"></a>';
       }).join('');
       return '<section class="page-head"><h1>projects</h1><p>Blending architecture, video games, and 8 years of product design experience.</p></section>' +
