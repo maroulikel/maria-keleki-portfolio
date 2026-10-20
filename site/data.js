@@ -54,8 +54,8 @@
       companySize: '~10 people',
       headline: 'Around 80% of early adopters paid online, and every tested manager finished onboarding.',
       summary: 'A web platform for shared expenses, digital payments, building communications and financial reporting.',
-      statsNote: 'Company figures from 2023 press: Fortune Greece (Feb) and OT.gr (Sep).',
-      stats: [['2,500+', 'users across Greece', 'Sep 2023'], ['€805k', 'first funding round', 'Feb 2023'], ['500,000', 'Greek buildings with 3+ apartments, the market', 'Feb 2023']],
+      // TODO(maria): month and year the Billys users and buildings figures were taken, then add statsNote: 'Figures as of <Month Year>'.
+      stats: [['3,000+', 'users'], ['250+', 'buildings'], ['€805k', 'first funding round', 'Feb 2023']],
       problem: ['Building management in Greece still runs on cash, paperwork and in-person visits.', 'Managers are buried in manual processes and legal obligations, so most hand it to management companies that are expensive and opaque to managers, owners and tenants alike.'],
       roleText: ['I joined in **August 2022**, before launch, as the founding product designer.', 'I worked directly with the CEO, CPO and CTO, and contributed to product strategy and roadmap prioritisation.'],
       approach: [['10 sessions before launch', 'Each combined a user interview and a moderated usability test with building managers, testing the onboarding.'], ['What they caught', 'Important issues in how heating bills are split between apartments, one of the most complicated areas. I iterated on the flow.'], ['After launch', 'Hotjar recordings helped us understand real behaviour.']],
