@@ -64,8 +64,7 @@
       challenge: ['In a market of cash, paper and distrust of digital tools, the product had to earn trust before it could change behaviour. Every feature had to be simpler than the manual process it replaced, or it wouldn’t get used.'],
       solution: ['Billys puts shared expenses, digital payments, building communications and financial reporting in one place, replacing manual back-and-forth with automated workflows.', 'Managers log expenses, send notifications and collect payments. Owners see where their money goes. Tenants get charges digitally and pay without showing up in person.', 'That brings transparency to all financial matters in every building, for managers, owners and tenants alike.'],
       shots: [['billys-3.png', 'Building details and shared expenses issued.']],
-      results: ['**All** managers in the tests completed onboarding, and around **80%** paid online.', 'These are early adopters, including some more tech-savvy managers and tenants.', 'The need was there for sure, but the market was not fully mature: tenants took longer to switch, as many of them were older.'],
-      context: ['MVP to a fully revamped production platform in under a year.', 'Billys raised €805k in its first funding round, expanded to Cyprus and grew to thousands of properties. Total funding has since surpassed €3M.']
+      results: ['**All** managers in the tests completed onboarding, and around **80%** paid online.', 'These are early adopters, including some more tech-savvy managers and tenants.', 'The need was there for sure, but the market was not fully mature: tenants took longer to switch, as many of them were older.']
       // TODO(maria): Billys next steps / what you were working on.
     },
     { slug: 'skroutz', name: 'Skroutz', year: '2020-2021', cat: 'Product Design', tl: '2 years', img: 'skroutz-1.png',
