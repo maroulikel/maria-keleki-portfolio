@@ -321,7 +321,6 @@ html:has(.lb[open]) { overflow: hidden; }
 }
 .steps, .states { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: step; }
 .steps li { display: grid; grid-template-columns: 40px 1fr; gap: 4px 0; padding: 18px 0; border-top: 1px solid var(--border); counter-increment: step; }
-.steps li:last-child { border-bottom: 1px solid var(--border); }
 .steps li::before { content: "0" counter(step); grid-row: span 2; font: 400 12px var(--font-label); color: var(--muted); padding-top: 4px; }
 .steps b { font-size: 17px; font-weight: 500; }
 .steps span { font-size: 16px; line-height: 1.6; color: var(--muted); }
