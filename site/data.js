@@ -101,7 +101,6 @@
       companySize: '~400 people',
       headline: 'Recruiters can now post jobs from their phone, a first for Workable.',
       summary: 'End-to-end job post creation, editing and publishing on iOS and Android, previously desktop-only.',
-      stats: [['20', 'users in unmoderated usability tests'], ['None', 'major problems found in testing']],
       problem: ['Recruiters don’t sit at a desk all day, but creating and editing job posts was desktop-only.', 'Users had been asking for mobile access for a long time.'],
       roleText: ['I joined in **January 2022** as the dedicated product designer for the native iOS and Android apps.', 'I worked in a product squad, and the whole mobile flow was mine, based on the existing desktop flow.'],
       approach: ['**20** users took unmoderated usability tests on UserTesting.com. The findings were fine, with no major problems.'],
