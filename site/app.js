@@ -344,7 +344,7 @@
       lbImg.hidden = true;
       lbDemo.hidden = false;
       lbDemo.innerHTML = DionDemo.fullHtml();
-      lb.classList.add('lb-solid');
+      lb.classList.add('lb-solid', 'lb-dark');
       lb.showModal();
       DionDemo.playFull(lbDemo);
       return;
@@ -360,7 +360,7 @@
     lbDemo.innerHTML = '';
     lbDemo.hidden = true;
     lbDemo.className = 'lb-demo';
-    lb.classList.remove('lb-solid', 'lb-light');
+    lb.classList.remove('lb-solid', 'lb-light', 'lb-dark');
     if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
     lbOpener = null;
   }
