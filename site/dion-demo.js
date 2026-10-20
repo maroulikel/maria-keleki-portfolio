@@ -17,22 +17,15 @@
   var SHOT = '/img/dion/';
   var SHOT_LABEL = 'Dion Drinks tab scrolling through pending drinks, drinks ready to redeem, upcoming plans and past drinks, next to the drink details screen with a Redeem your drink button.';
 
-  // the Drinks mockup: light grid background, two phones on one line. Sized in container units
-  // (no transforms), so the video is scaled once, by layout, and stays sharp
+  // the Drinks mockup: same light grid background as the still image, two phones on one line
   function shot(big) {
-    var notch = '<span class="mock-notch"></span>';
-    return '<div class="dd-mock" role="img" aria-label="' + SHOT_LABEL + '">' +
-      '<div class="mock-phone"><div class="mock-screen"><video class="mock-media" src="' + SHOT + (big ? 'drinks-scroll.mp4' : 'drinks-scroll-sm.mp4') + '#t=0.1" muted loop playsinline preload="auto" tabindex="-1"></video>' + notch + '</div></div>' +
-      '<div class="mock-phone"><div class="mock-screen"><img class="mock-media" src="' + SHOT + 'drink-detail.png" alt="" width="390" height="844">' + notch + '</div></div>' +
-      '</div>';
+    var notch = '<span class="dd-notch"></span>';
+    return '<div class="dd dd-light" role="img" aria-label="' + SHOT_LABEL + '"><div class="dd-stage" aria-hidden="true">' +
+      '<div class="dd-phone dd-l"><div class="dd-screen"><div class="scr"><video class="dd-video" src="' + SHOT + (big ? 'drinks-scroll.mp4' : 'drinks-scroll-sm.mp4') + '#t=0.1" width="390" height="844" muted loop playsinline preload="auto" tabindex="-1"></video>' + notch + '</div></div></div>' +
+      '<div class="dd-phone dd-r"><div class="dd-screen"><div class="scr"><img src="' + SHOT + 'drink-detail.png" alt="" width="390" height="844">' + notch + '</div></div></div>' +
+      '</div></div>';
   }
-  // play only while on screen (and never with reduced motion)
-  function mountMock(root) {
-    var vids = [].slice.call(root.querySelectorAll('video'));
-    if (reduce.matches) return;
-    function set(on) { vids.forEach(function (v) { if (on) v.play().catch(function () {}); else v.pause(); }); }
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) { set(es[0].isIntersecting); }, { threshold: 0.25 }).observe(root); else set(true);
-  }
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // full-screen viewer: the two screens as large as the viewport allows (swipe sideways when they do not fit)
@@ -83,5 +76,5 @@
     syncVideo();
   }
 
-  window.DionDemo = { html: html, shot: shot, mountMock: mountMock, mount: mount, fullHtml: fullHtml, playFull: playFull };
+  window.DionDemo = { html: html, shot: shot, mount: mount, fullHtml: fullHtml, playFull: playFull };
 })();

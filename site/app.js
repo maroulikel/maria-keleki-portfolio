@@ -271,7 +271,6 @@
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     app.focus({ preventScroll: true });
     if (r.route === 'contact') bindForm();
-    app.querySelectorAll('.dd-mock').forEach(DionDemo.mountMock);
     app.querySelectorAll('.dd').forEach(function (demo) {
       if (demo.closest('.card')) DionDemo.mount(demo, { cover: true, hover: true });
       else DionDemo.mount(demo);
@@ -329,7 +328,7 @@
       lbDemo.className = 'lb-demo lb-comp';
       lbDemo.innerHTML = DionDemo.shot(true);
       lb.showModal();
-      DionDemo.mountMock(lbDemo.firstChild);
+      DionDemo.mount(lbDemo.firstChild);
       return;
     }
     if (b.hasAttribute('data-demo')) {
