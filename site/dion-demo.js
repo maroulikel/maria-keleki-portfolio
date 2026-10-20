@@ -25,8 +25,8 @@
   };
   // each mockup: where its files live and the height of its screens (390 wide); anything not listed is a Dion mockup
   var KINDS = {
-    drinks: { dir: '/img/dion/', left: ['video', 'drinks-scroll', 844], right: ['img', 'drink-detail.png', 844] },
-    explore: { dir: '/img/dion/', left: ['img', 'explore-map.png', 844], right: ['video', 'explore-tour', 844] },
+    drinks: { dir: '/img/dion/', left: ['video', 'drinks-scroll', 844, true], right: ['img', 'drink-detail.png', 844] },
+    explore: { dir: '/img/dion/', left: ['img', 'explore-map.png', 844], right: ['video', 'explore-tour', 844, true] },
     modo: { dir: '/img/modo/', left: ['video', 'stay-walkthrough', 844, true], right: ['video', 'payments', 844, true] },
     requests: { dir: '/img/modo/', left: ['img', 'requests.png', 844], right: ['video', 'cleaning-request', 844] },
     access: { dir: '/img/modo/', left: ['img', 'booking-details.png', 844], right: ['img', 'access-details.png', 844] }
@@ -37,8 +37,8 @@
     var cls = full ? 'lb-video' : 'dd-video';
     var style = h !== 844 ? ' style="aspect-ratio: 390 / ' + h + (full ? '' : '; height: ' + h + 'px') + '"' : '';
     if (kind === 'img') return '<img' + (full ? ' class="lb-video"' : '') + ' src="' + dir + name + '" alt="" width="390" height="' + h + '"' + style + '>';
-    // videos with a poster (spec[3]) show a light still and load on demand when small; the rest preload their first frame
-    var poster = spec[3] && !big && !full ? ' poster="' + dir + name + '-poster.webp"' : '';
+    // videos with a poster (spec[3]) show a light still until they play, so a blocked or slow autoplay never leaves a blank screen
+    var poster = spec[3] ? ' poster="' + dir + name + '-poster.webp"' : '';
     return '<video class="' + cls + '" src="' + dir + name + (big || full ? '' : '-sm') + '.mp4#t=0.1"' + poster + ' width="390" height="' + h + '" muted loop playsinline preload="' + (poster ? 'metadata' : 'auto') + '" tabindex="-1"' + style + '></video>';
   }
 
