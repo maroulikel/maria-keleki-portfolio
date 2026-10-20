@@ -86,6 +86,8 @@
   // how the work got built: same layout as the solution, notes beside an annotated image
   function workflowHtml(p) {
     if (!has(p.workflow)) return '';
+    // no images: lay it out like the challenge section (heading left, text right)
+    if (!has(p.workflowImages)) return section('workflow', p.workflowTitle || 'Workflow highlights', paras(p.workflow, 't-body'));
     var img = has(p.workflowImages) ? '<div class="sol-shots">' + p.workflowImages.map(function (w) { return '<figure><div class="frame' + (w[3] === 'zoom' ? ' frame-zoom' : '') + '">' + zoomImg(w[0], w[2] || w[1], true) + '</div><figcaption>' + esc(w[1]) + '</figcaption></figure>'; }).join('') + '</div>' : '';
     return '<section class="sec-solution' + (img ? '' : ' solo') + '" aria-labelledby="s-workflow"><div class="sol-text"><h2 id="s-workflow">' + esc(p.workflowTitle || 'Workflow highlights') + '</h2>' + paras(p.workflow, 't-body') + '</div>' + img + '</section>';
   }  // design results first; company figures sit in a separate, labelled context block
