@@ -4,9 +4,9 @@
   // Content and metadata shared by the browser app (app.js) and the static page generator (scripts/build-static.mjs).
   var SITE = { url: 'https://mariakeleki.com', name: 'Maria Keleki', ogImage: '/assets/og-image.png', ogSize: [1024, 599] };
 
-  // Case study data. Optional fields (companySize, stats, approach, decisions, states, results, context, nextSteps) render only when present.
+  // Case study data. Optional fields (companySize, stats, approach, decisions, states, workflow, results, context, nextSteps) render only when present.
   // stats: [value, label, scopeTag?]; a scopeTag marks a caveat or a company-level figure rather than a plain result of the design work.
-  // Text may use **bold** for key numbers. decisions: [[title, [paragraphs]]]. nextStepsTitle overrides the "Next steps" heading.
+  // Text may use **bold** for key numbers. decisions: [[title, [paragraphs]]]. nextStepsTitle overrides the "Next steps" heading. workflow: [paragraphs] with workflowTitle and workflowImage: [file, caption].
   // Copy rule: only facts that are already published on the site or supplied by Maria. Anything missing is a TODO(maria) and renders nothing.
   // Order matters: the home page features the first three, and 'next project' follows this order.
   var PROJECTS = [
@@ -25,8 +25,11 @@
         ['Payments: from venue partnerships to virtual cards', ['Venue partnerships became a major bottleneck for scaling and operations, so we partnered with a card provider instead: each member gets a virtual card, topped up with the value of the drink at redemption.', 'Together with the team, I worked out how the new redemption would work, based on the provider’s guidelines and restrictions. Venues are now a curated list, handpicked by Dion for the community’s standards.']]
       ],
       challenge: ['Leading product with no PM meant making consequential decisions before the picture was clear: prioritising features, aligning engineering around a shifting roadmap and keeping quality high under pressure.', 'I worked in a lot of ambiguity, defining the problem first and understanding what led the founders to certain decisions.'],
-      solution: ['Instead of likes, swipes or DMs, members start a connection by sending a prepaid drink.', 'A drink adds the intent a message lacks: a small act of generosity that moves the conversation off the screen. The recipient redeems it at a curated venue, on their own terms, without the pressure of a planned meetup.'],
-      shots: [['dion-3.png', 'Drinks Tab: Pending drinks awaiting acceptance & drinks ready to enjoy & Drink details screen.', 'composition'], ['dion-4.png', 'Map discovery and user profile.'], ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.']],
+      solution: ['Instead of likes, swipes or DMs, members start a connection by sending a prepaid drink.', 'A drink adds the intent a message lacks: a small act of generosity that moves the conversation off the screen.', 'There are two kinds of drink. One is just for the receiver, who redeems it at a curated venue on their own terms. The other comes from the “grab a drink together” feature and is redeemed when both people meet up.', 'I was the only designer for **more than a year**, so I designed the whole app, from scratch or as improvements: signup and onboarding, the feed, sending and redeeming drinks, chats, profile and payments.'],
+      shots: [['dion-3.png', 'Drinks Tab: Pending drinks awaiting acceptance & drinks ready to enjoy & Drink details screen.', 'composition'], ['dion-4.png', 'Map discovery and user profile.']],
+      workflowTitle: 'Ways of working',
+      workflow: ['I used Claude for research and brainstorming, and to write and update the detailed product specs straight in Notion for the developers.', 'In Figma, I added annotations for anything that needed more detail, such as content, interactions and dev specs.', 'QA on staging played an important role in making sure everything worked as expected.'],
+      workflowImage: ['dion-6.png', 'Handoff-ready screens with layered annotations: interaction flows, content constraints, positional rules, and edge cases. Designed to give engineers clarity and reduce back-and-forth.'],
       results: ['**90%** of approved members who completed onboarding have sent at least 1 drink, with a **70%** unlock rate: a recipient accepts a drink by replying to the sender’s message.', 'The card-provider model made launching in **3** more cities easier, with less operations work, and it also supported **4** summer pop-up cities on top of the **5**.', 'City managers who asked users for feedback got very enthusiastic responses to the experience, and users also texted our founders directly to say so.'],
       context: ['$2M raised at a $20M valuation in summer 2025.']
     },

@@ -82,6 +82,12 @@
     }).join('') + '</div>' : '';
     return '<section class="sec-solution' + (shots ? '' : ' solo') + '" aria-labelledby="s-solution"><div class="sol-text"><h2 id="s-solution">Solution</h2>' + paras(p.solution, 't-body') + '</div>' + shots + '</section>';
   }
+  // how the work got built: short notes plus one annotated image
+  function workflowHtml(p) {
+    if (!has(p.workflow)) return '';
+    var img = p.workflowImage ? '<figure class="wf-fig"><div class="frame">' + zoomImg(p.workflowImage[0], p.workflowImage[1], true) + '</div><figcaption>' + esc(p.workflowImage[1]) + '</figcaption></figure>' : '';
+    return section('workflow', p.workflowTitle || 'Workflow highlights', paras(p.workflow, 't-body') + img);
+  }
   // design results first; company figures sit in a separate, labelled context block
   function resultsHtml(p) {
     var ctx = has(p.context) ? '<div class="ctx"><p class="label">' + esc(p.contextLabel || 'company context') + '</p>' + paras(p.context, 't-soft') + '</div>' : '';
@@ -133,7 +139,7 @@
         (has(p.problem) ? section('problem', 'Problem', paras(p.problem, 't-body')) : '') +
         role + approach +
         (has(p.challenge) ? section('challenge', 'Challenge', paras(p.challenge, 't-body')) : '') +
-        solutionHtml(p) + decisions + results +
+        solutionHtml(p) + decisions + workflowHtml(p) + results +
         (has(p.nextSteps) ? section('next-steps', p.nextStepsTitle || 'Next steps', paras(p.nextSteps, 't-body')) : '') +
         '<section class="next"><p class="label">next project</p><div class="stack">' + cardWide(next) + '</div></section>' +
         '<section class="also"><p class="label">see also</p><div class="also-grid">' + also + '</div></section>';
