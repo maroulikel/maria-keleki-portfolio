@@ -1,5 +1,6 @@
-// One-off helper: moves the right-hand phone in the Workable screens up so both phones sit level.
-// The grid behind the old phone position is rebuilt from the grid just outside it, so it stays continuous.
+// One-off helper: rebuilds the three Workable screen images with both phones level.
+// The background and its grid are generated from scratch (same 64.5px grid and soft fade as the Dion mockups),
+// and the two phones are cut out of the originals and placed on it, the right one moved up to match the left one.
 // Reads site/assets/workable-{1,3,4}.png (never modified), writes site/img/workable/workable-{1,3,4}.png.
 //   node scripts/align-workable-phones.mjs
 import { execFileSync } from 'node:child_process';
@@ -8,58 +9,60 @@ import { fileURLToPath } from 'node:url';
 import { mkdirSync } from 'node:fs';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
-const W = 2026, H = 1260, SHIFT = 84;
-// rebuilt background rectangle (covers the old and the new phone position)
-const RX0 = 1040, RX1 = 1455, RY0 = 205, RY1 = 1090;
-// phone cut-out (with its side buttons): crop box and rounded-rect mask
-const PX = 1043, PY = 300, PW = 406, PH = 768, HW = 201, HH = 382, RAD = 48;
+const W = 2026, H = 1260, SHIFT = 84, PERIOD = 64.5;
+// phone cut-outs (phone plus side buttons): [source x, source y, destination x, destination y]
+const PW = 406, PH = 768, BODY = 185.5, HH = 382, RAD = 58;
+const PHONES = [[573, 215, 573, 215], [1043, 300, 1043, 300 - SHIFT]];
+// where the grid lines sit in the originals, and how the grid fades out from the middle
+const GRID = { x0: 369.5, y0: 303.5, cx: 1013, cy: 645, rx: 800, ry: 560, t: 0.3 };
+// light screens: dark lines on #ededed; teal screen: pale lines on the brand green
+const THEMES = {
+  1: { bg: [0, 117, 106], line: [255, 255, 255], alpha: 0.13 },
+  3: { bg: [237, 237, 237], line: [0, 0, 0], alpha: 0.07 },
+  4: { bg: [237, 237, 237], line: [0, 0, 0], alpha: 0.07 }
+};
 
 mkdirSync(join(site, 'img', 'workable'), { recursive: true });
+const decode = (file) => execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1 << 28 });
+const encode = (buf, file) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', W + 'x' + H, '-i', '-', '-frames:v', '1', file], { input: buf, maxBuffer: 1 << 28 });
 
-function decode(file) {
-  return execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1 << 28 });
-}
-function encode(buf, file) {
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', W + 'x' + H, '-i', '-', '-frames:v', '1', file], { input: buf, maxBuffer: 1 << 28 });
-}
+// 1px line coverage of a pixel centre at distance from the nearest line centre
+const lineCover = (v, start) => {
+  const m = (((v + 0.5 - start) % PERIOD) + PERIOD) % PERIOD;
+  const d = Math.min(m, PERIOD - m);
+  return Math.max(0, 1 - d);
+};
 
 for (const n of [1, 3, 4]) {
   const src = decode(join(site, 'assets', `workable-${n}.png`));
-  const out = Buffer.from(src);
-  const at = (x, y, c) => src[(y * W + x) * 3 + c];
-  const base = [at(40, 40, 0), at(40, 40, 1), at(40, 40, 2)];
-  // the value closest to the plain background among a few samples, so a crossing line does not leak in
-  const calm = (list, c) => list.reduce((best, v) => (Math.abs(v - base[c]) < Math.abs(best - base[c]) ? v : best), list[0]);
-
-  // horizontal grid lines: deviation per row, from just left and just right of the rectangle
-  const devL = [], devR = [];
-  for (let y = RY0; y <= RY1; y++) {
-    devL[y] = [0, 1, 2].map((c) => calm(Array.from({ length: 9 }, (_, i) => at(RX0 - 2 - i, y, c)), c) - base[c]);
-    devR[y] = [0, 1, 2].map((c) => calm(Array.from({ length: 9 }, (_, i) => at(RX1 + 2 + i, y, c)), c) - base[c]);
+  const th = THEMES[n];
+  const out = Buffer.alloc(W * H * 3);
+  for (let y = 0; y < H; y++) {
+    const cy = lineCover(y, GRID.y0);
+    for (let x = 0; x < W; x++) {
+      const d = Math.hypot((x - GRID.cx) / GRID.rx, (y - GRID.cy) / GRID.ry);
+      const fade = Math.min(1, Math.max(0, (1 - d) / (1 - GRID.t)));
+      const a = th.alpha * fade * Math.max(cy, lineCover(x, GRID.x0));
+      for (let c = 0; c < 3; c++) out[(y * W + x) * 3 + c] = Math.round(th.bg[c] * (1 - a) + th.line[c] * a);
+    }
   }
-  // vertical grid lines: deviation per column, from just above and just below
-  const devT = [], devB = [];
-  for (let x = RX0; x <= RX1; x++) {
-    devT[x] = [0, 1, 2].map((c) => calm(Array.from({ length: 9 }, (_, i) => at(x, RY0 - 2 - i, c)), c) - base[c]);
-    devB[x] = [0, 1, 2].map((c) => calm(Array.from({ length: 9 }, (_, i) => at(x, RY1 + 2 + i, c)), c) - base[c]);
-  }
-  const bgAt = (x, y, c) => {
-    const tx = (x - RX0) / (RX1 - RX0), ty = (y - RY0) / (RY1 - RY0);
-    const h = devL[y][c] * (1 - tx) + devR[y][c] * tx;
-    const v = devT[x][c] * (1 - ty) + devB[x][c] * ty;
-    return base[c] + (Math.abs(h) >= Math.abs(v) ? h : v);
-  };
-  // 1) rebuild the background rectangle
-  for (let y = RY0; y <= RY1; y++) for (let x = RX0; x <= RX1; x++) for (let c = 0; c < 3; c++) out[(y * W + x) * 3 + c] = Math.round(bgAt(x, y, c));
-  // 2) put the phone back, higher, through a soft rounded mask
-  for (let j = 0; j < PH; j++) for (let i = 0; i < PW; i++) {
-    const dx = Math.max(Math.abs(i - (PW / 2 - 0.5 + 0.5)) - (HW - RAD), 0), dy = Math.max(Math.abs(j - PH / 2) - (HH - RAD), 0);
-    const a = Math.min(1, Math.max(0, 0.5 - (Math.hypot(dx, dy) - RAD)));
-    if (a <= 0) continue;
-    const x = PX + i, y = PY + j - SHIFT;
-    for (let c = 0; c < 3; c++) {
-      const o = (y * W + x) * 3 + c;
-      out[o] = Math.round(out[o] * (1 - a) + at(PX + i, PY + j, c) * a);
+  for (const [sx, sy, dx, dy] of PHONES) {
+    for (let j = 0; j < PH; j++) for (let i = 0; i < PW; i++) {
+      const ax = Math.abs(i - PW / 2);
+      const mx = Math.max(Math.min(ax, BODY) - (BODY - RAD), 0), my = Math.max(Math.abs(j - PH / 2) - (HH - RAD), 0);
+      let a = Math.min(1, Math.max(0, 0.5 - (Math.hypot(mx, my) - RAD)));
+      if (ax > BODY && a > 0) {
+        // beside the phone body: keep only the darker side buttons, never the old grid lines
+        const o = ((sy + j) * W + sx + i) * 3;
+        const lum = 0.3 * src[o] + 0.59 * src[o + 1] + 0.11 * src[o + 2];
+        const bgLum = 0.3 * th.bg[0] + 0.59 * th.bg[1] + 0.11 * th.bg[2];
+        a = lum < bgLum - 25 && ax < BODY + 14 ? 1 : 0;
+      }
+      if (a <= 0) continue;
+      for (let c = 0; c < 3; c++) {
+        const o = ((dy + j) * W + dx + i) * 3 + c;
+        out[o] = Math.round(out[o] * (1 - a) + src[((sy + j) * W + sx + i) * 3 + c] * a);
+      }
     }
   }
   encode(out, join(site, 'img', 'workable', `workable-${n}.png`));
