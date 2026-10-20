@@ -327,7 +327,7 @@
       lbDemo.hidden = false;
       lbDemo.innerHTML = DionDemo.fullShot(b.getAttribute('data-comp'));
       lb.classList.add('lb-solid', 'lb-light');
-      if (/^(modo|access)$/.test(b.getAttribute('data-comp'))) lb.classList.add('lb-modo');
+      if (/^(modo|access|requests)$/.test(b.getAttribute('data-comp'))) lb.classList.add('lb-modo');
       lb.showModal();
       DionDemo.playFull(lbDemo);
       return;

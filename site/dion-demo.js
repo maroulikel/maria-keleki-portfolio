@@ -19,6 +19,7 @@
     drinks: 'Dion Drinks tab scrolling through pending drinks, drinks ready to redeem, upcoming plans and past drinks, next to the drink details screen with a Redeem your drink button.',
     explore: 'Dion map of members in New York next to the Explore tab, which swipes through members and scrolls through the sections of the tab.',
     access: 'Mooving Doors booking details screen with check-in, check-out and the cancellation policy, next to the My Stays screen with the Property access details sheet open.',
+    requests: 'Mooving Doors Requests screen listing a booking cancelation request, a cleaning and housekeeping request, an issue report and a general inquiry, next to the flow for making a cleaning request: make, fill in, send and success.',
     modo: 'Mooving Doors My Stays screen walking through the stay, copy, details and access information, next to the Payments screen tapping through the balance and the payment timeline.'
   };
   // each mockup: where its files live and the height of its screens (390 wide); anything not listed is a Dion mockup
@@ -26,6 +27,7 @@
     drinks: { dir: '/img/dion/', left: ['video', 'drinks-scroll', 844], right: ['img', 'drink-detail.png', 844] },
     explore: { dir: '/img/dion/', left: ['img', 'explore-map.png', 844], right: ['video', 'explore-tour', 844] },
     modo: { dir: '/img/modo/', left: ['video', 'stay-walkthrough', 844], right: ['video', 'payments', 844] },
+    requests: { dir: '/img/modo/', left: ['img', 'requests.png', 844], right: ['video', 'cleaning-request', 844] },
     access: { dir: '/img/modo/', left: ['img', 'booking-details.png', 844], right: ['img', 'access-details.png', 844] }
   };
 
