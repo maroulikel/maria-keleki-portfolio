@@ -17,34 +17,37 @@
   var SHOT = '/img/dion/';
   var SHOT_LABELS = {
     drinks: 'Dion Drinks tab scrolling through pending drinks, drinks ready to redeem, upcoming plans and past drinks, next to the drink details screen with a Redeem your drink button.',
-    explore: 'Dion map of members in New York next to the Explore tab, which swipes through members and scrolls through the sections of the tab.'
+    explore: 'Dion map of members in New York next to the Explore tab, which swipes through members and scrolls through the sections of the tab.',
+    modo: 'Mooving Doors My Stays screen walking through the stay, copy, details and access information, next to the Payments screen tapping through the balance and the payment timeline.'
+  };
+  // each mockup: where its files live and the height of its screens (390 wide); anything not listed is a Dion mockup
+  var KINDS = {
+    drinks: { dir: '/img/dion/', left: ['video', 'drinks-scroll', 844], right: ['img', 'drink-detail.png', 844] },
+    explore: { dir: '/img/dion/', left: ['img', 'explore-map.png', 844], right: ['video', 'explore-tour', 844] },
+    modo: { dir: '/img/modo/', left: ['video', 'stay-walkthrough', 910], right: ['video', 'payments', 844] }
   };
 
-  function video(name, big) {
-    return '<video class="dd-video" src="' + SHOT + name + (big ? '' : '-sm') + '.mp4#t=0.1" width="390" height="844" muted loop playsinline preload="auto" tabindex="-1"></video>';
+  function media(spec, dir, big, full) {
+    var kind = spec[0], name = spec[1], h = spec[2];
+    var cls = full ? 'lb-video' : 'dd-video';
+    var style = h !== 844 ? ' style="aspect-ratio: 390 / ' + h + (full ? '' : '; height: ' + h + 'px') + '"' : '';
+    if (kind === 'img') return '<img' + (full ? ' class="lb-video"' : '') + ' src="' + dir + name + '" alt="" width="390" height="' + h + '"' + style + '>';
+    return '<video class="' + cls + '" src="' + dir + name + (big || full ? '' : '-sm') + '.mp4#t=0.1" width="390" height="' + h + '" muted loop playsinline preload="auto" tabindex="-1"' + style + '></video>';
   }
-  function still(file) { return '<img src="' + SHOT + file + '" alt="" width="390" height="844">'; }
 
-  // the light Solution mockups: two phones on one line. kind 'drinks' = scrolling video + drink screen,
-  // 'explore' = map screen + swiping video. big = the full-resolution video, used when opened full screen
+  // the light Solution mockups: two phones on one line, tops aligned. big = full-resolution video (used full screen)
   function shot(kind, big) {
-    var notch = '<span class="dd-notch"></span>';
-    var left = kind === 'explore' ? still('explore-map.png') : video('drinks-scroll', big);
-    var right = kind === 'explore' ? video('explore-tour', big) : still('drink-detail.png');
-    return '<div class="dd dd-light" role="img" aria-label="' + SHOT_LABELS[kind || 'drinks'] + '"><div class="dd-stage" aria-hidden="true">' +
-      '<div class="dd-phone dd-l"><div class="dd-screen"><div class="scr">' + left + notch + '</div></div></div>' +
-      '<div class="dd-phone dd-r"><div class="dd-screen"><div class="scr">' + right + notch + '</div></div></div>' +
+    var k = KINDS[kind || 'drinks'], notch = '<span class="dd-notch"></span>';
+    return '<div class="dd dd-light' + (kind === 'modo' ? ' dd-modo' : '') + '" role="img" aria-label="' + SHOT_LABELS[kind || 'drinks'] + '"><div class="dd-stage" aria-hidden="true">' +
+      '<div class="dd-phone dd-l"><div class="dd-screen"><div class="scr">' + media(k.left, k.dir, big) + notch + '</div></div></div>' +
+      '<div class="dd-phone dd-r"><div class="dd-screen"><div class="scr">' + media(k.right, k.dir, big) + notch + '</div></div></div>' +
       '</div></div>';
   }
   // phones: the two screens of a Solution mockup as a swipe row, same layout as the hero demo's full screen
   function fullShot(kind) {
-    function vid(name) { return '<video class="lb-video" src="' + SHOT + name + '.mp4#t=0.1" width="390" height="844" muted loop playsinline preload="auto" tabindex="-1"></video>'; }
-    function img(file) { return '<img class="lb-video" src="' + SHOT + file + '" alt="" width="390" height="844">'; }
-    var a = kind === 'explore' ? img('explore-map.png') : vid('drinks-scroll');
-    var b = kind === 'explore' ? vid('explore-tour') : img('drink-detail.png');
-    return '<div class="lb-phones" role="img" aria-label="' + SHOT_LABELS[kind || 'drinks'] + '">' + a + b + '</div>';
+    var k = KINDS[kind || 'drinks'];
+    return '<div class="lb-phones" role="img" aria-label="' + SHOT_LABELS[kind || 'drinks'] + '">' + media(k.left, k.dir, true, true) + media(k.right, k.dir, true, true) + '</div>';
   }
-
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // full-screen viewer: the two screens as large as the viewport allows (swipe sideways when they do not fit)
