@@ -96,7 +96,7 @@
       // TODO(maria): whether the Prosperty MVP launched and any results. Nothing is claimed about a launch until you confirm.
       // TODO(maria): Prosperty next steps.
     },
-    { slug: 'workable', name: 'Workable', year: '2022', cat: 'Product Design', tl: '6 months', img: 'workable-1.png',
+    { slug: 'workable', name: 'Workable', year: '2022', cat: 'Product Design', tl: '6 months', img: '/img/workable/workable-1.png',
       type: 'Android & iOS apps', role: 'Product Designer',
       companySize: '~400 people',
       headline: 'Recruiters can now post jobs from their phone, a first for Workable.',
@@ -106,7 +106,7 @@
       approach: ['**20** users took unmoderated usability tests on UserTesting.com. The findings were fine, with no major problems.'],
       challenge: ['Translating a form-heavy desktop workflow into a native mobile experience without losing functionality or overwhelming someone in the middle of their day, inside an established design system that had to be respected, not reinvented.'],
       solution: ['The full desktop capability (title, description, requirements, screening questions) rebuilt for native mobile.', 'Every interaction is designed for speed and clarity, since recruiters use it in moments between other tasks.'],
-      shots: [['workable-3.png', 'Text editor'], ['workable-4.png', 'Job post creation, publish status.']],
+      shots: [['/img/workable/workable-3.png', 'Text editor'], ['/img/workable/workable-4.png', 'Job post creation, publish status.']],
       // TODO(maria): measured results for Workable mobile job posts (share of posts created on mobile, completion rate, time to publish).
       results: ['Recruiters can create, edit and publish job posts from iOS and Android, a workflow that was previously desktop-only.'],
       context: ['Workable is trusted by 30,000+ companies across 100+ countries, with $85M raised and $69.5M in annual revenue.']
@@ -125,11 +125,14 @@
   };
 
   // title, description, canonical URL and share image for a route ('home', 'projects', 'about', 'contact') or a project ('detail')
+  // Workable screens with the two phones aligned (new files, site/assets is left as it was)
+  ['1', '3', '4'].forEach(function (n) { SIZES['/img/workable/workable-' + n + '.png'] = [2026, 1260]; });
+
   function pageMeta(route, p) {
     var m;
     if (route === 'detail') {
       var d = SIZES[p.img];
-      m = { path: '/work/' + p.slug, title: p.name + ' case study · Maria Keleki', description: p.headline, type: 'article', image: '/assets/' + p.img, size: d, imageAlt: p.name + ' screens' };
+      m = { path: '/work/' + p.slug, title: p.name + ' case study · Maria Keleki', description: p.headline, type: 'article', image: p.img.charAt(0) === '/' ? p.img : '/assets/' + p.img, size: d, imageAlt: p.name + ' screens' };
     } else {
       var pg = PAGES[route];
       m = { path: pg.path, title: pg.title, description: pg.description, ogDescription: pg.ogDescription, type: 'website', image: SITE.ogImage, size: SITE.ogSize, imageAlt: 'Maria Keleki, product designer' };
