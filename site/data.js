@@ -113,8 +113,7 @@
       solution: ['The full desktop capability (title, description, requirements, screening questions) rebuilt for native mobile.', 'Every interaction is designed for speed and clarity, since recruiters use it in moments between other tasks.'],
       shots: [['/img/workable/workable-3.png', 'Text editor'], ['/img/workable/workable-4.png', 'Job post creation, publish status.']],
       // TODO(maria): measured results for Workable mobile job posts (share of posts created on mobile, completion rate, time to publish).
-      results: ['Recruiters can create, edit and publish job posts from iOS and Android, a workflow that was previously desktop-only.'],
-      context: ['Workable is trusted by 30,000+ companies across 100+ countries, with $85M raised and $69.5M in annual revenue.']
+      results: ['Recruiters can create, edit and publish job posts from iOS and Android, a workflow that was previously desktop-only.']
       // TODO(maria): Workable next steps.
     }
   ];
