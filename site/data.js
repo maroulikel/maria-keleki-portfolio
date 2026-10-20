@@ -54,7 +54,7 @@
       companySize: '~10 people',
       headline: 'Around 80% of early adopters paid online, and every tested manager finished onboarding.',
       summary: 'A web platform for shared expenses, digital payments, building communications and financial reporting.',
-      // TODO(maria): month and year the Billys users and buildings figures were taken, then add statsNote: 'Figures as of <Month Year>'.
+      statsNote: 'Figures as of June 2024.',
       stats: [['3,000+', 'users'], ['250+', 'buildings'], ['€805k', 'first funding round', 'Feb 2023']],
       problem: ['Building management in Greece still runs on cash, paperwork and in-person visits.', 'Managers are buried in manual processes and legal obligations, so most hand it to management companies that are expensive and opaque to managers, owners and tenants alike.'],
       roleText: ['I joined in **August 2022**, before launch, as the founding product designer.', 'I worked directly with the CEO, CPO and CTO, and contributed to product strategy and roadmap prioritisation.'],
