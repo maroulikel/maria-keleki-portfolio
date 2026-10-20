@@ -226,8 +226,8 @@ h1, h2, h3, p { margin-top: 0; }
 .lb-video:last-child { margin-right: auto; }
 /* phones: open a little smaller, so the next video peeks in from the right and invites a swipe */
 @media (max-width: 719px) {
-  .lb-phones { padding: 0 16px; scroll-padding-inline: 16px; }
-  .lb-video { height: min(86dvh, calc(78vw * 844 / 390)); scroll-snap-align: start; }
+  .lb-phones { padding: 0 16px 0 32px; scroll-padding-inline: 32px 16px; }
+  .lb-video { height: min(86dvh, calc(74vw * 844 / 390)); scroll-snap-align: start; }
   .lb-video:first-child { margin-left: 0; }
   .lb-video:last-child { margin-right: 0; }
 }.lb::backdrop { background: transparent; }
