@@ -24,7 +24,7 @@
   var KINDS = {
     drinks: { dir: '/img/dion/', left: ['video', 'drinks-scroll', 844], right: ['img', 'drink-detail.png', 844] },
     explore: { dir: '/img/dion/', left: ['img', 'explore-map.png', 844], right: ['video', 'explore-tour', 844] },
-    modo: { dir: '/img/modo/', left: ['video', 'stay-walkthrough', 910], right: ['video', 'payments', 844] }
+    modo: { dir: '/img/modo/', left: ['video', 'stay-walkthrough', 844], right: ['video', 'payments', 844] }
   };
 
   function media(spec, dir, big, full) {

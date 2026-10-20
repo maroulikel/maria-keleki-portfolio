@@ -508,9 +508,5 @@ form { display: flex; flex-direction: column; gap: 20px; }
   }
 }
 
-/* Mooving Doors mockup: the Stay screen is taller (390x910), so its phone is narrower; both phones keep the same height and top */
-.dd-modo .dd-l { width: 373px; left: 555px; }
-.dd-modo .dd-r { left: 1068px; }
-.dd-modo .dd-l .dd-screen { width: 341px; }
-.dd-modo .dd-l .scr { width: 390px; height: 910px; transform: scale(.8744); }
+/* Mooving Doors mockup: same layout as the Dion ones, with a dynamic-island style notch */
 .dd-modo .dd-notch { top: 10px; width: 112px; height: 30px; margin-left: -56px; border-radius: 16px; }
