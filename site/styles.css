@@ -301,7 +301,7 @@ html:has(.lb[open]) { overflow: hidden; }
 /* phones: stat chips fill the row edge to edge, two per row; company-context chips take the whole row */
 @media (max-width: 719px) {
   .stat { flex: 1 1 calc(50% - 6px); min-width: 0; max-width: none; }
-  .stat-ctx { flex: 1 1 100%; }
+  .stat-ctx:nth-child(odd):last-child { flex: 1 1 100%; } /* a lone last chip takes the whole row; a pair stays side by side */
 }
 .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 48px; }
 .meta > div { padding: 20px 0; display: flex; flex-direction: column; gap: 6px; }
