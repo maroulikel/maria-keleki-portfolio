@@ -324,6 +324,7 @@
     var b = e.target.closest('.zoom');
     if (!b) return;
     lbOpener = b;
+    lbKeyboard = e.detail === 0; // opened with Enter/Space, not a pointer
     if (b.hasAttribute('data-comp') && b.getAttribute('data-comp') !== 'prosperty' && window.matchMedia('(max-width: 719px)').matches) {
       lbImg.hidden = true;
       lbDemo.hidden = false;
@@ -365,9 +366,14 @@
     lbDemo.className = 'lb-demo';
     if (typeof lbPause !== 'undefined') lbPause.classList.remove('on');
     lb.classList.remove('lb-solid', 'lb-light', 'lb-dark', 'lb-modo');
-    if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
+    // give focus back to the opener only for keyboard users; after a tap or click it would show a focus ring
+    if (lbKeyboard && lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
+    else if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
     lbOpener = null;
+    lbKeyboard = false;
   }
+  var lbKeyboard = false;
+  lb.addEventListener('keydown', function () { lbKeyboard = true; });
   // tapping a video pauses or resumes it; tapping anywhere else (or the x) closes the viewer
   lb.addEventListener('click', function (e) {
     var all = lb.querySelectorAll('video');
