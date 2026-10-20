@@ -44,7 +44,7 @@
       states: ['Pre-move-in', '24 hours before', 'Now staying', 'Ending soon', 'Past stays'],
       challenge: ['The same screen has to work for someone who has not moved in yet and for someone halfway through a long stay. The challenge was deciding what to show first in each state.', 'That made it an information architecture problem: organising access details, booking details, payments and requests so each state shows the right ones first and keeps the rest one tap away.'],
       solution: ['A tenant app built around the stay itself, with the home screen changing as the stay moves from moving in soon to now staying to ending soon.', 'Access details, Wi-Fi, booking details, a payment timeline and requests for issues or extensions are one tap away. Payments show the balance and timeline, with clear labels for paid, due now and upcoming.'],
-      shots: [['moving-doors-3.png', 'My Stays before move-in, and booking details.'], ['moving-doors-4.png', 'Payment timeline and balance.']],
+      shots: [['moving-doors-3.png', 'My Stays before move-in, and booking details.', 'composition:access'], ['moving-doors-4.png', 'Payment timeline and balance.']],
       // Expected, not measured: there are no results yet.
       // TODO(maria): once the app has launched, replace the expected impact with measured results (support tickets about the stay, on-time payments, check-in).
       resultsTitle: 'Expected impact & next steps',
