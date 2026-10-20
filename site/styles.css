@@ -289,6 +289,9 @@ html:has(.lb[open]) { overflow: hidden; }
 .decision:first-child { border-top: 0; padding-top: 0; }
 .decision h3 { margin: 0 0 12px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .decision .t-body:last-child { margin-bottom: 0; }
+.frame-zoom { aspect-ratio: 2026 / 1000; }
+.frame-zoom .zoom, .frame-zoom img { height: 100%; }
+.frame-zoom img { object-fit: cover; transform: scale(1.4); }
 .wf-fig { margin: 28px 0 0; }
 .wf-fig figcaption { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .frame-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
