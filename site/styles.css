@@ -227,7 +227,7 @@ h1, h2, h3, p { margin-top: 0; }
 .lb-dark { background-color: #101111; background-image: linear-gradient(to right, rgba(255,255,255,.105) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.105) 1px, transparent 1px); background-size: 64.5px 64.5px; background-position: 46px 44.5px; }
 .lb-light .lb-phones .lb-video { box-shadow: 0 30px 70px -24px rgba(0,0,0,.35); }
 .lb-demo { max-width: 100vw; }
-.lb-demo[hidden] { display: none; }
+.lb-demo[hidden], .lb img[hidden] { display: none; }
 .lb-comp { width: min(100vw, calc(100dvh * 2026 / 1260)); }
 .lb-comp .dd { width: 100%; }
 .lb-phones { display: flex; gap: clamp(16px, 3vw, 48px); align-items: center; height: 100dvh; max-width: 100vw; padding: 0 clamp(16px, 3vw, 48px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
