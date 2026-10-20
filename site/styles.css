@@ -505,12 +505,14 @@ form { display: flex; flex-direction: column; gap: 20px; }
 @media (max-width: 719px) {
   .lb-dark::before, .lb-light::before {
     content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background-size: 64.5px 64.5px; background-position: 46px 44.5px;
-    -webkit-mask-image: radial-gradient(circle 70vw at 90% 10%, #000 0%, transparent 78%), radial-gradient(circle 64vw at 4% 48%, #000 0%, transparent 78%), radial-gradient(circle 72vw at 88% 90%, #000 0%, transparent 78%);
-    mask-image: radial-gradient(circle 70vw at 90% 10%, #000 0%, transparent 78%), radial-gradient(circle 64vw at 4% 48%, #000 0%, transparent 78%), radial-gradient(circle 72vw at 88% 90%, #000 0%, transparent 78%);
+    background-size: 32px 32px; background-position: 14px 12px;
+    -webkit-mask-image: radial-gradient(ellipse 85vw 60dvh at 50% 50%, #000 0%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85vw 60dvh at 50% 50%, #000 0%, transparent 100%);
   }
-  .lb-dark::before { background-image: linear-gradient(to right, rgba(255,255,255,.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.2) 1px, transparent 1px); }
-  .lb-light::before { background-image: linear-gradient(to right, rgba(0,0,0,.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.14) 1px, transparent 1px); }
+  .lb-dark::before { background-image: linear-gradient(to right, rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.1) 1px, transparent 1px); }
+  .lb-light::before { background-image: linear-gradient(to right, rgba(0,0,0,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.07) 1px, transparent 1px); }
+  /* the base grid is replaced by the faded one above */
+  .lb-dark, .lb-light { background-image: none; }
   .lb-dark .lb-demo, .lb-light .lb-demo { position: relative; z-index: 1; }
   .lb-close { z-index: 2; }
 }
@@ -530,6 +532,10 @@ form { display: flex; flex-direction: column; gap: 20px; }
 .dd-modo .dd-stage::before { background-image: linear-gradient(to right, rgba(255,255,255,.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.45) 1px, transparent 1px); }
 .dd-modo .dd-notch { top: 10px; width: 112px; height: 30px; margin-left: -56px; border-radius: 16px; }
 .lb-modo { background-color: #e8e4fb; background-image: linear-gradient(to right, rgba(255,255,255,.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.45) 1px, transparent 1px); }
+@media (max-width: 719px) {
+  .lb-modo { background-image: none; }
+  .lb-modo::before { background-image: linear-gradient(to right, rgba(255,255,255,.3) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.3) 1px, transparent 1px); }
+}
 
 /* Prosperty: tablet (video) and phone on the purple of the original image, in container units */
 .dd-pro { container-type: size; position: relative; overflow: hidden; background: #613cf8; }
