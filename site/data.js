@@ -92,9 +92,8 @@
       approach: ['I reused Prosperty’s existing colours and text styles and extended them for data visualisation.', 'There was no testing: the company built the MVP to validate the need.'],
       challenge: ['The hardest part was grouping and structuring the data, and choosing the right visual in some cases. Too much data overwhelms and too little loses credibility.'],
       solution: ['Users enter a location or a specific property and get a tailored marketability report: demographics, land use, market highlights, pricing trends and price per square metre by floor and property type.', 'Clear, accessible data that turns uncertainty into confidence.'],
-      shots: [['prosperty-3.png', 'Marketability report output'], ['prosperty-4.png', 'Marketability reporting input']],
+      shots: [['prosperty-3.png', 'Marketability report output'], ['prosperty-4.png', 'Marketability reporting input']]
       // TODO(maria): whether the Prosperty MVP launched and any results. Nothing is claimed about a launch until you confirm.
-      context: ['Prosperty manages over €900M in active property portfolio and serves 500,000+ monthly users. One of Greece’s most funded proptech companies, with €9.9M raised.']
       // TODO(maria): Prosperty next steps.
     },
     { slug: 'workable', name: 'Workable', year: '2022', cat: 'Product Design', tl: '6 months', img: 'workable-1.png',
