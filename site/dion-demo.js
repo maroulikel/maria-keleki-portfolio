@@ -20,7 +20,7 @@
     explore: 'Dion map of members in New York next to the Explore tab, which swipes through members and scrolls through the sections of the tab.',
     access: 'Mooving Doors booking details screen with check-in, check-out and the cancellation policy, next to the My Stays screen with the Property access details sheet open.',
     requests: 'Mooving Doors Requests screen listing a booking cancelation request, a cleaning and housekeeping request, an issue report and a general inquiry, next to the flow for making a cleaning request: make, fill in, send and success.',
-    prosperty: 'Prosperty Marketability Report on a tablet, scrolling down through the input and the area sections and quickly back, with the mobile version of the report beside it.',
+    prosperty: 'Prosperty Marketability Report on a tablet, scrolling down through the input and the area sections and quickly back, with the mobile version of the report scrolling and tapping through the same sections beside it.',
     modo: 'Mooving Doors My Stays screen walking through the stay, copy, details and access information, next to the Payments screen tapping through the balance and the payment timeline.'
   };
   // each mockup: where its files live and the height of its screens (390 wide); anything not listed is a Dion mockup
@@ -49,7 +49,7 @@
     var P = '/img/prosperty/', poster = big ? '' : ' poster="' + P + 'report-poster.webp"';
     return '<div class="dd dd-pro" role="img" aria-label="' + SHOT_LABELS.prosperty + '"><div class="pro-stage" aria-hidden="true">' +
       '<div class="pro-tablet"><video class="dd-video" src="' + P + (big ? 'report' : 'report-sm') + '.mp4#t=0.1"' + poster + ' width="1080" height="702" muted loop playsinline preload="metadata" tabindex="-1"></video></div>' +
-      '<div class="pro-phone"><img src="' + P + 'phone-report.png" alt="" width="337" height="726"></div>' +
+      '<div class="pro-phone"><video class="dd-video" src="' + P + (big ? 'phone' : 'phone-sm') + '.mp4#t=0.1"' + (big ? '' : ' poster="' + P + 'phone-poster.webp"') + ' width="390" height="844" muted loop playsinline preload="metadata" tabindex="-1"></video><span class="pro-notch"></span></div>' +
       '</div></div>';
   }
 
