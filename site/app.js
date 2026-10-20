@@ -405,6 +405,8 @@
   // cursor spotlight, pointer devices only
   var spot = document.getElementById('spot');
   var hot = document.getElementById('gridhot');
+  // the grid layer follows the page on every device (phones show it as soft glowing spots, see styles.css)
+  window.addEventListener('scroll', function () { hot.style.setProperty('--sy', -window.scrollY + 'px'); }, { passive: true });
   if (window.matchMedia('(hover: hover)').matches) {
     window.addEventListener('mousemove', function (e) {
       hot.style.setProperty('--sy', -window.scrollY + 'px');
