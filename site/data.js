@@ -15,7 +15,7 @@
       companySize: '10 to 20 people',
       headline: 'From zero to 118k+ drinks sent across 5 cities in under 2 years.',
       summary: 'An invite-only iOS app where members send a prepaid drink that the recipient redeems at a curated venue.',
-      statsNote: 'Figures as of November 2026.',
+      statsNote: 'Figures as of September 2026.',
       stats: [['70k+', 'applications'], ['20k+', 'monthly subscribers'], ['118k+', 'drinks sent'], ['5', 'cities'], ['$2M', 'raised at a $20M valuation', 'Summer 2025']],
       problem: ['Social platforms optimize for engagement, not connection: more follows, messages and notifications, while meaningful relationships get harder to form.', 'A like or a message costs nothing, so it carries no intent, and the gap between online interaction and real-life connection keeps growing. Nothing in the market was built to close it.'],
       roleText: ['I joined in **July 2024**, before launch, as Product & Founding Designer. The MVP was already built and launched a month later.', 'I led product and design, working directly with the founders and the CTO.', 'I mentored **2** junior designers through regular design reviews and pairing, with lots of feedback and questions on their product decisions, pushing them to take ownership.'],
